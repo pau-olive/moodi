@@ -1,0 +1,18 @@
+# Configuración de gen-l10n (Flutter). Vive en la raíz del paquete (app/).
+#
+# El castellano es el idioma de origen: app_es.arb es la PLANTILLA y la única
+# que lleva descripciones y placeholders declarados. Los demás .arb solo
+# traducen; si a uno le falta una clave, cae al castellano en vez de romper.
+arb-dir: lib/l10n
+template-arb-file: app_es.arb
+output-dir: lib/l10n
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+
+# `AppLocalizations.of(context)` devuelve no-nulo: dentro de MaterialApp siempre
+# existe, y así en las pantallas no hay que ir poniendo `!` en cada línea.
+nullable-getter: false
+
+# Las claves que falten en algún idioma se listan aquí en cada generación.
+# Es un artefacto de trabajo, no se commitea (ver .gitignore).
+untranslated-messages-file: untranslated_messages.json

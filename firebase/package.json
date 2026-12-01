@@ -1,0 +1,15 @@
+{
+  "name": "moodi-firebase",
+  "private": true,
+  "description": "Emuladores de Firebase y datos de ejemplo de moodi",
+  "scripts": {
+    "postinstall": "npm --prefix functions install --no-audit --no-fund",
+    "emuladores": "firebase emulators:start --project demo-moodi",
+    "demo": "bash demo.sh",
+    "demo:sin-fotos": "bash demo.sh --sin-fotos",
+    "emuladores:guardar": "firebase emulators:start --project demo-moodi --import=./data --export-on-exit=./data"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.26.0"
+  }
+}

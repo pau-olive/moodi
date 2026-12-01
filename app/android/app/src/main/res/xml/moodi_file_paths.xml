@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo único que este FileProvider deja ver: la carpeta de la caché donde
+     `MetaShare.kt` escribe la imagen justo antes de pasársela a Instagram o a
+     Facebook. Nada más del móvil queda expuesto, y el permiso se concede a un
+     paquete concreto y por un intent. -->
+<paths>
+    <cache-path name="moodi_share" path="moodi_share/" />
+</paths>

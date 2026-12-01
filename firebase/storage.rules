@@ -1,0 +1,124 @@
+rules_version = "2";
+
+// moodi — reglas de Cloud Storage. Mismo criterio que Firestore: por defecto
+// denegar, y conceder lo mínimo.
+//
+// Todo lo que sube un usuario cuelga de `users/{uid}/…`, así que la propiedad
+// se lee en la propia ruta: no hace falta ir a buscar metadatos para saber de
+// quién es un fichero. Sólo su dueño escribe y borra ahí.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(u) { return signedIn() && request.auth.uid == u; }
+
+    // Una foto de verdad y de un tamaño razonable. El tope es de producto, no
+    // técnico: 8 MB es más que suficiente para una foto de móvil ya comprimida
+    // (la app además la reescala antes de subir) y evita que alguien use el
+    // bucket de disco duro.
+    function esFoto() {
+      return request.resource.size <= 8 * 1024 * 1024
+          && request.resource.contentType.matches("image/(jpeg|jpg|png|webp)");
+    }
+
+    // Un VÍDEO de verdad y de un tamaño razonable. Mismo criterio que `esFoto`
+    // y las mismas garantías: quien escribe sigue siendo el dueño de la
+    // carpeta, sólo cambian el tope y la lista de tipos. 32 MB porque un vídeo
+    // no se puede reescalar en el cliente como una foto, y la cámara graba 20 s
+    // como mucho (`kVideoDura`): 20 s de 720p rondan los 10-15 MB.
+    //
+    // `mp4` es Android, `quicktime` el `.mov` de iOS y `webm` lo que devuelve
+    // el `MediaRecorder` del navegador. `matches` es coincidencia COMPLETA, así
+    // que un `video/webm;codecs=vp8` NO pasa: el cliente manda el tipo ya
+    // normalizado (ver `Fotos.tipoNormalizado`), que es lo que se quiere —
+    // nada de `video/.*` abierto.
+    // Una nota de voz de verdad. El tope es el de las fotos y no el de los
+    // vídeos: con el máximo de 2 minutos que impone el compositor, un opus o un
+    // AAC de voz no llega al megabyte, así que 8 MB es techo de sobra y a la
+    // vez impide usar el bucket de disco duro.
+    function esAudio() {
+      return request.resource.size <= 8 * 1024 * 1024
+          && request.resource.contentType.matches("audio/.*");
+    }
+
+    function esVideo() {
+      return request.resource.size <= 32 * 1024 * 1024
+          && request.resource.contentType.matches("video/(mp4|webm|quicktime)");
+    }
+
+    // Fotos de perfil e historias. La lectura es para cualquiera con sesión:
+    // son fotos pensadas para enseñarse (el perfil propio, la ficha que ven los
+    // demás). Lo que no se puede es escribir en carpeta ajena.
+    match /users/{uid}/perfil/{fichero} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid) && esFoto();
+      allow delete: if isSelf(uid);
+    }
+
+    // Aquí caen las historias y, desde S·Vídeo, también el VÍDEO y su portada:
+    // los dos ficheros van a la misma carpeta y con las mismas garantías (sólo
+    // el dueño escribe, tope de tamaño, lista cerrada de tipos). No se abre
+    // nada más: el vídeo de perfil no existe, y el avatar sigue siendo foto.
+    match /users/{uid}/historias/{fichero} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid) && (esFoto() || esVideo());
+      allow delete: if isSelf(uid);
+    }
+
+    // Fotos NORMALES enviadas dentro de una conversación.
+    //
+    // `read` cerrado a TODOS los clientes, y no es una errata: lo que sirve la
+    // foto es su URL de descarga con `token`, que se salta las reglas (así
+    // funciona Firebase, en el emulador y en producción — comprobado). Esa URL
+    // sólo está dentro del mensaje, que ya sólo leen los dos de la
+    // conversación. Dejar además `read: if signedIn()` no añadiría nada y sí
+    // abriría la puerta a que cualquiera con sesión pescara ficheros probando
+    // rutas: son `users/{uid}/chat/{microsegundos}.jpg`, que se pueden intentar
+    // a fuerza bruta. Cerrado, no hay nada que probar.
+    // NOTAS DE VOZ enviadas dentro de una conversación.
+    //
+    // Mismo reparto exacto que la carpeta `chat/` de aquí abajo y por las
+    // mismas razones: `read` cerrado para TODOS los clientes —lo que sirve el
+    // audio es su URL de descarga con `token`, que sólo está dentro del
+    // mensaje, y ése ya sólo lo leen los dos de la conversación— y sólo su
+    // dueño crea y limpia. Ya enviada no se sustituye: si se pudiera reescribir
+    // el fichero, lo que el otro ya escuchó podría cambiar debajo.
+    match /users/{uid}/audio/{fichero} {
+      allow read: if false;
+      allow create: if isSelf(uid) && esAudio();
+      allow update: if false;
+      allow delete: if isSelf(uid);
+    }
+
+    match /users/{uid}/chat/{fichero} {
+      allow read: if false;
+      allow create: if isSelf(uid) && (esFoto() || esVideo());
+      // Ya enviada no se sustituye: si se pudiera reescribir el fichero, la
+      // foto que el otro ya vio podría cambiar debajo.
+      allow update: if false;
+      // Para el camino de vuelta: si el mensaje no llega a escribirse, quien
+      // subió limpia su fichero (ver `Repo.enviarFotoNormal`).
+      allow delete: if isSelf(uid);
+    }
+
+    // Fotos de VER UNA VEZ. Cerradas a cal y canto para cualquier cliente.
+    //
+    // Aquí NO sube el móvil: los bytes van dentro de la callable
+    // `enviarFotoUnaVez` y es el servidor quien escribe el fichero. Por eso el
+    // cliente nunca recibe el `downloadToken` —lo único que se salta estas
+    // reglas— y por eso se puede cerrar del todo. Los bytes sólo salen por
+    // `abrirFotoUnaVez`, que comprueba que quien llama es el destinatario, que
+    // no se ha abierto ya, y borra el fichero en la misma llamada.
+    //
+    // El bloque es redundante con el comodín de abajo y está a propósito: es la
+    // regla que sostiene toda la función y tiene que verse.
+    match /unavez/{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Cualquier otra ruta, cerrada.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

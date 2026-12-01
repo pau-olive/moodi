@@ -1,0 +1,43 @@
+# Flutter
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/untranslated_messages.json
+app/android/key.properties
+app/android/local.properties
+app/android/.gradle/
+app/ios/Pods/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Flutter/ephemeral/
+*.iml
+.idea/
+
+# Firebase
+firebase/node_modules/
+firebase/functions/node_modules/
+firebase/data/
+firebase/firebase-export-*/
+firebase/.resumen-antes.json
+*.log
+
+# Bancos de fotos y vídeos de la demo (se descargan con banco-fotos.js / banco-videos.js)
+banco-fotos/
+banco-videos/
+
+# Credenciales y binarios firmados: nunca al repositorio
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+*.p8
+*.p12
+*.aab
+*.apk
+*.ipa
+*.mobileprovision
+.env
+.env.*
+!.env.example
+__pycache__/

@@ -1,0 +1,244 @@
+name: moodi
+description: "moodi: comparte tu mood con la gente que tienes cerca."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.3
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Lo exige el código que genera gen-l10n (plurales y formatos ICU).
+  # Versión "any": la fija el propio SDK de Flutter, y clavarla aquí rompe
+  # `flutter pub get` en cada actualización del SDK.
+  intl: any
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  firebase_core: ^4.13.0
+  firebase_auth: ^6.5.7
+  cloud_firestore: ^6.8.0
+  cloud_functions: ^6.3.6
+  flutter_riverpod: ^3.3.2
+  geolocator: ^14.0.3
+  flutter_blue_plus: ^2.3.11
+  flutter_ble_peripheral: ^2.1.1
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.5.5
+  flutter_svg: ^2.3.0
+  # Selector de fotos del sistema (galeria o camara). Reescala y comprime el
+  # tambien en web (por canvas), asi no hace falta un paquete de imagen aparte.
+  image_picker: ^1.1.2
+  # Se habla con el emulador de Storage por su API REST (ver data/fotos.dart),
+  # asi que hace falta un cliente HTTP. Es Dart puro: sin codigo nativo.
+  http: ^1.2.2
+  # Visor de la camara de S70. Funciona en Android y en web, pero el navegador
+  # solo da camara en contexto seguro (HTTPS): por HTTP la pantalla lo dice y
+  # el disparador cae al selector del sistema. Ver screens/camara.dart.
+  camera: ^0.12.0
+  # Deteccion facial en el dispositivo (gratis, sin coste recurrente) para
+  # los filtros de realidad aumentada de S70 (orejas, corazones, gafas...).
+  # Solo Android/iOS: en web se cae a los filtros de imagen. Ver core/filtros.dart.
+  google_mlkit_face_detection: ^0.14.0
+
+  # Mapa de verdad (calles, nombres, toda la ciudad) con teselas de
+  # OpenStreetMap. Se eligio sobre Google Maps porque no pide clave de API ni
+  # facturacion, y funciona igual en web y en Android. La atribucion de OSM es
+  # obligatoria por licencia y se pinta sobre el mapa: ver core/radar.dart.
+  flutter_map: ^8.3.1
+  # Música de fondo en historias (S·Pixabay Music). Funciona en Android, iOS y
+  # web (HTML5 audio por debajo), que es lo que necesita moodi al servirse
+  # también como PWA. Ver core/pixabay.dart y screens/musica.dart.
+  audioplayers: ^6.1.0
+  # Grabacion de las NOTAS DE VOZ del chat. En web tira de MediaRecorder (el
+  # mismo que usa la camara para el video) y en Android del grabador nativo, asi
+  # que no hace falta un paquete por plataforma. La 6.2.1 y no la 7: la 7 pide
+  # Flutter 3.44 y el proyecto va con la 3.38. Ver screens/chat_voz.dart.
+  record: ^6.2.1
+  # Para "Guardar en el dispositivo" del editor de envio del chat: en movil hay
+  # que saber en que carpeta escribir. En web no se usa (ahi la descarga la hace
+  # el navegador). Ver screens/chat_editor.dart.
+  path_provider: ^2.1.4
+  # Reproduccion de VIDEO (historias y chat). Es el paquete estandar del equipo
+  # de Flutter y el unico que funciona en Android, iOS y web a la vez: en web
+  # monta un <video> del navegador por debajo, que es lo que necesita moodi al
+  # servirse tambien como PWA. Ver core/models.dart -> Foto.esVideo.
+  video_player: ^2.9.2
+  # El tipo LatLng que usa flutter_map. Lo trae el como dependencia, pero hay
+  # que declararlo para poder importarlo desde nuestro codigo.
+  latlong2: ^0.9.1
+  # Código QR del enlace de un destacado ("Mostrar código QR"), pintado en el
+  # propio dispositivo: no hay servicio externo de por medio.
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # Genera AppLocalizations a partir de lib/l10n/*.arb en cada `pub get`.
+  # Ver l10n.yaml y docs/i18n.md.
+  generate: true
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+
+    # Las fuentes del editor de TEXTO de las historias (carrusel "Modern ·
+    # Classic · Signature · Edit · Type"). Van como assets y no con el paquete
+    # `google_fonts` porque ese las descarga de fonts.gstatic.com la primera
+    # vez que se usan: la letra cambiaria sola un segundo despues de escribirla
+    # y sin red no llegaria nunca. Todas con licencia SIL Open Font
+    # (assets/fonts/OFL-*.txt), que permite uso comercial e incrustarlas.
+    # LA FUENTE DE EMOJI. Sin ella, en web (CanvasKit no usa las fuentes del
+    # sistema) los emojis salen como cuadraditos: los stickers del chat, los de
+    # las historias y cualquier otro. Es NotoColorEmoji de Google, con licencia
+    # SIL Open Font (OFL-NotoColorEmoji.txt), RECORTADA a los emojis que la app
+    # usa de verdad — la entera son 10,6 MB y esta pesa 330 KB. Se regenera con
+    # `tools/emoji-subset.sh`. Ver screens/chat_emoji.dart.
+    - family: NotoColorEmoji
+      fonts:
+        - asset: assets/fonts/NotoColorEmoji-moodi.ttf
+
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-Regular.ttf
+    - family: DancingScript
+      fonts:
+        - asset: assets/fonts/DancingScript-Regular.ttf
+    - family: BebasNeue
+      fonts:
+        - asset: assets/fonts/BebasNeue-Regular.ttf
+    - family: CourierPrime
+      fonts:
+        - asset: assets/fonts/CourierPrime-Bold.ttf
+          weight: 700
+
+  # Las canciones que viajan dentro de la app: la predeterminada de una
+  # historia y la pestana "De moodi" del selector. Procedencia y licencia
+  # (todas CC0) en assets/musica/README.md.
+  assets:
+    # La TIERRA del globo: las siluetas de los continentes, de Natural Earth
+    # (dominio publico), simplificadas. 22 KB para el mundo entero. Una esfera
+    # no se puede dibujar con teselas -una rejilla plana no se curva-, asi que
+    # se pinta con poligonos. Ver core/globo.dart y tools/mapa-propio/globo_datos.py.
+    - assets/mapa/tierra.json
+    - assets/musica/
+    # Los adornos de los filtros de la camara (corona, gafas, orejas...).
+    # Son renders 3D de Fluent Emoji (Microsoft, licencia MIT); procedencia,
+    # recortes y atribucion en assets/filtros/README.md, y el generador es
+    # tools/filtros-assets.py.
+    - assets/filtros/
+    # Las PEGATINAS del editor de historia. Son imagenes y no emoji escritos
+    # como texto porque Flutter web no trae fuente de emoji en color y los
+    # emoji de texto salian invisibles. Renders 3D de Fluent Emoji (Microsoft,
+    # licencia MIT); procedencia en assets/stickers/README.md y generador en
+    # tools/stickers-assets.py.
+    - assets/stickers/
+    # El CATALOGO DE EMOJIS 3D del creador de mood: ~430 emojis con volumen,
+    # para que un mood propio pueda ser un cafe, un gato o una ola y no solo
+    # una bola compuesta. Mismos renders de Fluent Emoji (Microsoft, MIT) que
+    # los filtros y las pegatinas, asi que no suman licencia ni dependencia.
+    # Van en WEBP de 160 px y no en PNG: son cientos de ficheros y en PNG el
+    # paquete pasaba de 9 MB, mientras que asi se queda en ~2,8 MB. Los genera
+    # tools/moods3d-assets.py, que tambien escribe lib/core/emojis3d.dart.
+    - assets/moods3d/
+
+
+  # To add assets to your application, add an assets section, like this:
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+# Copia local de firebase_auth_web con una sola linea cambiada: el paquete
+# construye la URL del emulador con "http://" a fuego, y servida la app por
+# HTTPS el navegador la bloquea (mixed content). Ver vendor/firebase_auth_web.
+dependency_overrides:
+  firebase_auth_web:
+    path: vendor/firebase_auth_web
+  # Copiado y parcheado: el rango de teselas que se PINTA lleva una tesela de
+  # margen. Sin eso, con un `devicePixelRatio` fraccionario el redondeo se queda
+  # corto por arriba y por la izquierda y se ve un rectangulo del color del
+  # papel. El porque, entero, en `vendor/flutter_map/lib/src/layer/tile_layer/
+  # tile_layer.dart` (buscar PARCHE DE MOODI). Al actualizar el paquete hay que
+  # rehacer el parche.
+  flutter_map:
+    path: vendor/flutter_map

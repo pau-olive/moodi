@@ -1,0 +1,4499 @@
+{
+  "@@locale": "es",
+  "appTitle": "moodi",
+  "@appTitle": {
+    "description": "Nombre de la app. Es marca: NO se traduce en ningún idioma."
+  },
+  "splashError": "No se pudo iniciar.\n{error}",
+  "@splashError": {
+    "description": "Pantalla de arranque cuando Firebase o la sesión fallan. {error} es el mensaje técnico, no traducible.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "commonCancel": "Cancelar",
+  "@commonCancel": {
+    "description": "Botón de cancelar, en hojas y diálogos."
+  },
+  "commonAccept": "Aceptar",
+  "@commonAccept": {
+    "description": "Botón de aceptar una solicitud de mood entrante."
+  },
+  "commonIgnore": "Ignorar",
+  "@commonIgnore": {
+    "description": "Botón de ignorar una solicitud de mood entrante. No avisa a la otra persona."
+  },
+  "commonSave": "Guardar cambios",
+  "@commonSave": {
+    "description": "Botón de guardar en Editar perfil."
+  },
+  "commonSendMessage": "Enviar mensaje",
+  "@commonSendMessage": {
+    "description": "Botón para abrir la conversación con alguien."
+  },
+  "commonDelete": "Eliminar",
+  "@commonDelete": {
+    "description": "Botón rojo de borrar una foto en el visor."
+  },
+  "commonClose": "Cerrar",
+  "@commonClose": {
+    "description": "Etiqueta de accesibilidad de la X que cierra la pantalla de solicitud aceptada."
+  },
+  "commonMeters": "{meters} m",
+  "@commonMeters": {
+    "description": "Distancia en metros suelta (extremos del deslizador, valor del filtro). Se traduce por si algún idioma cambia el separador.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Pestaña 1 de la barra inferior. Anglicismo aceptado en el tono de la app."
+  },
+  "navNearby": "Cerca",
+  "@navNearby": {
+    "description": "Pestaña 2: la gente que tienes al lado ahora mismo."
+  },
+  "navChats": "Chat",
+  "@navChats": {
+    "description": "Pestaña 4: las conversaciones abiertas."
+  },
+  "navProfile": "Perfil",
+  "@navProfile": {
+    "description": "Pestaña 5: tu perfil."
+  },
+  "weekdayMonday": "Lunes",
+  "@weekdayMonday": {
+    "description": "Día de la semana. Se usa en la píldora de Home y en la bandeja de corazones. Con mayúscula inicial: en algún sitio se pinta en mayúsculas enteras y en otro dentro de una frase."
+  },
+  "weekdayTuesday": "Martes",
+  "@weekdayTuesday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "weekdayWednesday": "Miércoles",
+  "@weekdayWednesday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "weekdayThursday": "Jueves",
+  "@weekdayThursday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "weekdayFriday": "Viernes",
+  "@weekdayFriday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "weekdaySaturday": "Sábado",
+  "@weekdaySaturday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "weekdaySunday": "Domingo",
+  "@weekdaySunday": {
+    "description": "Día de la semana. Ver weekdayMonday."
+  },
+  "monthJanuary": "enero",
+  "@monthJanuary": {
+    "description": "Mes. Sólo se usa en el encabezado de un día pasado de la bandeja de corazones, que se pinta en MAYÚSCULAS, así que la caja da igual."
+  },
+  "monthFebruary": "febrero",
+  "@monthFebruary": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthMarch": "marzo",
+  "@monthMarch": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthApril": "abril",
+  "@monthApril": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthMay": "mayo",
+  "@monthMay": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthJune": "junio",
+  "@monthJune": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthJuly": "julio",
+  "@monthJuly": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthAugust": "agosto",
+  "@monthAugust": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthSeptember": "septiembre",
+  "@monthSeptember": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthOctober": "octubre",
+  "@monthOctober": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthNovember": "noviembre",
+  "@monthNovember": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "monthDecember": "diciembre",
+  "@monthDecember": {
+    "description": "Mes. Ver monthJanuary."
+  },
+  "moodConocerGente": "Quiero conocer gente",
+  "@moodConocerGente": {
+    "description": "Mood 1 de 6. Estado abierto: te apetece que se te acerquen."
+  },
+  "moodFiesta": "Fiesta",
+  "@moodFiesta": {
+    "description": "Mood 2 de 6. Salir de fiesta, marcha."
+  },
+  "moodBuenRollo": "Buen rollo",
+  "@moodBuenRollo": {
+    "description": "Mood 3 de 6. Ambiente tranquilo y amistoso, sin más pretensiones."
+  },
+  "moodAfter": "After",
+  "@moodAfter": {
+    "description": "Mood 4 de 6. El after, seguir después de cerrar el local. Palabra de uso corriente en la noche española; mantenerla si en el idioma destino también se dice."
+  },
+  "moodRelax": "Relax",
+  "@moodRelax": {
+    "description": "Mood 5 de 6. Plan tranquilo."
+  },
+  "moodNoMolestar": "No molestar",
+  "@moodNoMolestar": {
+    "description": "Mood 6 de 6. El único que te oculta de Cerca."
+  },
+  "moodNone": "Sin mood",
+  "@moodNone": {
+    "description": "Cabecera de la conversación cuando la otra persona no tiene mood activo."
+  },
+  "extraMoodConAmigos": "Con mis amigos",
+  "@extraMoodConAmigos": {
+    "description": "Etiqueta secundaria de 'Más moods' (Home). Sin color propio, es solo un matiz."
+  },
+  "extraMoodCumple": "Cumpleaños",
+  "@extraMoodCumple": {
+    "description": "Etiqueta secundaria de 'Más moods': hoy es tu cumple."
+  },
+  "extraMoodSoloMirando": "Solo mirando",
+  "@extraMoodSoloMirando": {
+    "description": "Etiqueta secundaria de 'Más moods': estás de observador, sin plan."
+  },
+  "extraMoodMeVoy": "Me voy en breve",
+  "@extraMoodMeVoy": {
+    "description": "Etiqueta secundaria de 'Más moods': te queda poco en el sitio."
+  },
+  "extraMoodFotos": "Haciendo fotos",
+  "@extraMoodFotos": {
+    "description": "Etiqueta secundaria de 'Más moods'."
+  },
+  "distanceBucketShort": "a {meters} m",
+  "@distanceBucketShort": {
+    "description": "Distancia por tramos en la fila de la lista (50/200/500). Nunca es la distancia exacta.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceBucketLong": "A menos de {meters} m",
+  "@distanceBucketLong": {
+    "description": "Mismo tramo, versión larga de la ficha de persona (50/200/500).",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceHereShort": "aquí",
+  "@distanceHereShort": {
+    "description": "El Bluetooth sólo llega a unas decenas de metros: si te ve, está contigo. Versión corta de la lista, en minúscula."
+  },
+  "distanceHereLong": "Aquí mismo",
+  "@distanceHereLong": {
+    "description": "Igual que distanceHereShort pero en la ficha de persona."
+  },
+  "activityNow": "Activa ahora",
+  "@activityNow": {
+    "description": "Última actividad: hace menos de un minuto. En castellano va en femenino porque el sujeto tácito es 'la persona'. Ojo: la ficha de persona la pinta en minúsculas dentro de una frase."
+  },
+  "activityWhileAgo": "Activa hace un rato",
+  "@activityWhileAgo": {
+    "description": "Última actividad desconocida: no tenemos marca de tiempo."
+  },
+  "activityMinutesAgo": "{minutes, plural, =1{Activa hace 1 min} other{Activa hace {minutes} min}}",
+  "@activityMinutesAgo": {
+    "description": "Última actividad en minutos (menos de una hora).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "activityHoursAgo": "{hours, plural, =1{Activa hace 1 h} other{Activa hace {hours} h}}",
+  "@activityHoursAgo": {
+    "description": "Última actividad en horas.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeTagline": "Descubre quién está en tu mismo mood.",
+  "@welcomeTagline": {
+    "description": "Frase de la pantalla de bienvenida, bajo el logo. Es el pitch de la app."
+  },
+  "welcomeContinueApple": "Continuar con Apple",
+  "@welcomeContinueApple": {
+    "description": "Botón de entrar con Apple. 'Apple' no se traduce."
+  },
+  "welcomeContinueGoogle": "Continuar con Google",
+  "@welcomeContinueGoogle": {
+    "description": "Botón de entrar con Google. 'Google' no se traduce."
+  },
+  "welcomeSignInError": "No se pudo iniciar sesión.",
+  "@welcomeSignInError": {
+    "description": "Aviso flotante cuando falla el inicio de sesión."
+  },
+  "welcomeLegalNotice": "Al continuar aceptas los [[terms]] y la [[privacy]].",
+  "@welcomeLegalNotice": {
+    "description": "Aviso legal de la bienvenida. IMPORTANTE: [[terms]] y [[privacy]] son marcadores que la app sustituye por enlaces pulsables (ver core/i18n.dart). Hay que dejarlos tal cual, sin traducir, y colocarlos donde toque en cada idioma."
+  },
+  "legalTermsLink": "Términos",
+  "@legalTermsLink": {
+    "description": "Texto del enlace a los términos dentro de los avisos legales. Corto: es un enlace embebido en una frase."
+  },
+  "legalPrivacyLink": "Política de privacidad",
+  "@legalPrivacyLink": {
+    "description": "Texto del enlace a la política de privacidad dentro de los avisos legales."
+  },
+  "profileCreateTitle": "Crea tu perfil",
+  "@profileCreateTitle": {
+    "description": "Título de la pantalla de alta."
+  },
+  "profileCreateSubtitle": "Rápido. En 30 segundos estás dentro.",
+  "@profileCreateSubtitle": {
+    "description": "Subtítulo del alta: promete que es corto."
+  },
+  "profilePhotoPlaceholder": "foto",
+  "@profilePhotoPlaceholder": {
+    "description": "Marcador dentro del círculo del avatar mientras no hay foto. En minúscula."
+  },
+  "profileNameHint": "Tu nombre",
+  "@profileNameHint": {
+    "description": "Pista del campo de nombre en el alta."
+  },
+  "profileBirthDateHint": "Fecha de nacimiento",
+  "@profileBirthDateHint": {
+    "description": "Pista del campo de fecha de nacimiento en el alta."
+  },
+  "profileBirthDateHelp": "Fecha de nacimiento",
+  "@profileBirthDateHelp": {
+    "description": "Título del calendario nativo al elegir la fecha de nacimiento."
+  },
+  "profileBioHint": "Tu descripción",
+  "@profileBioHint": {
+    "description": "Pista del campo de descripción en el alta."
+  },
+  "profileBioHelp": "Esto sí lo ve la gente que te encuentre.",
+  "@profileBioHelp": {
+    "description": "Aclaración bajo la descripción: es el único texto libre que se muestra a los demás."
+  },
+  "profileConsentNotice": "Acepto los [[terms]] y la [[privacy]].",
+  "@profileConsentNotice": {
+    "description": "Texto de la casilla de consentimiento del alta. [[terms]] y [[privacy]] son marcadores de enlace: dejarlos tal cual."
+  },
+  "profileCreateSubmit": "Entrar",
+  "@profileCreateSubmit": {
+    "description": "Botón que crea el perfil y entra en la app."
+  },
+  "profileCreateError": "No se pudo crear el perfil.",
+  "@profileCreateError": {
+    "description": "Aviso flotante si falla la creación del perfil."
+  },
+  "profileSwitchAccount": "Entrar con otra cuenta",
+  "@profileSwitchAccount": {
+    "description": "Salida del alta: cerrar sesión y volver a la bienvenida si entraste con la cuenta equivocada."
+  },
+  "profileMissing": "Te falta: {campos}",
+  "@profileMissing": {
+    "description": "Debajo del botón Entrar del alta, cuando está apagado: lista de lo que queda por rellenar, separado por puntos.",
+    "placeholders": {
+      "campos": {
+        "type": "String"
+      }
+    }
+  },
+  "profileConsentShort": "aceptar los Términos",
+  "@profileConsentShort": {
+    "description": "Cómo se nombra la casilla legal en la lista de lo que falta. En minúscula: va dentro de una enumeración."
+  },
+  "profilePhoneHint": "Tu teléfono (opcional)",
+  "@profilePhoneHint": {
+    "description": "Marca de agua del campo de teléfono en el alta. El teléfono se pide pero no bloquea: por eso el (opcional) va en el propio campo."
+  },
+  "profilePhoneHelp": "Nos sirve para avisarte si hay un problema con tu cuenta. No sale en tu perfil y no lo ve nadie más.",
+  "@profilePhoneHelp": {
+    "description": "Aclaración debajo del campo de teléfono: para qué se pide y quién lo ve."
+  },
+  "profilePhoneInvalid": "Ese número no encaja con el país elegido.",
+  "@profilePhoneInvalid": {
+    "description": "Error del campo de teléfono: el número no tiene los dígitos que le tocan al prefijo elegido."
+  },
+  "profileNameFromProvider": "Lo hemos traído de tu cuenta. Cámbialo si quieres.",
+  "@profileNameFromProvider": {
+    "description": "Aclaración bajo el nombre cuando venía ya relleno desde Google o Apple."
+  },
+  "profileSignedInAs": "Entras con {email}",
+  "@profileSignedInAs": {
+    "description": "Con qué correo has entrado. El correo lo da el proveedor y no se pide a mano.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneCountryTitle": "Prefijo de país",
+  "@phoneCountryTitle": {
+    "description": "Título de la hoja donde se elige el prefijo telefónico del país."
+  },
+  "phoneCountrySearch": "Busca un país o un prefijo",
+  "@phoneCountrySearch": {
+    "description": "Marca de agua del buscador de la hoja de prefijos."
+  },
+  "locationTitle": "Encuentra gente cerca",
+  "@locationTitle": {
+    "description": "Título de la pantalla que pide el permiso de ubicación."
+  },
+  "locationBody": "Usamos tu ubicación solo para ordenar quién está cerca. Nunca mostramos tu posición exacta a nadie.",
+  "@locationBody": {
+    "description": "Explicación del permiso de ubicación. El compromiso de no enseñar la posición exacta es literal: solo se muestran tramos."
+  },
+  "locationAllow": "Permitir ubicación",
+  "@locationAllow": {
+    "description": "Botón que lanza la petición de permiso de ubicación."
+  },
+  "locationHint": "Sin ubicación activada no ves a nadie ni apareces para los demás.",
+  "@locationHint": {
+    "description": "Aclaración bajo el botón: la reciprocidad es obligatoria."
+  },
+  "locationDenied": "Sin ubicación no puedes ver a nadie. Actívala en los ajustes del navegador.",
+  "@locationDenied": {
+    "description": "Mismo hueco que locationHint, pero cuando el permiso está denegado. Se muestra en rojo."
+  },
+  "notifPrimingTitle": "Entérate al momento",
+  "@notifPrimingTitle": {
+    "description": "Título de la pantalla que pide el permiso de avisos."
+  },
+  "notifPrimingBody": "Te avisamos solo cuando alguien te da un corazón, te manda una solicitud de mood, la acepta o te escribe. Nada más.",
+  "@notifPrimingBody": {
+    "description": "Explicación del permiso de notificaciones: promete que no habrá spam. Enumera los cuatro casos que avisan."
+  },
+  "notifPrimingAllow": "Activar avisos",
+  "@notifPrimingAllow": {
+    "description": "Botón que activa las notificaciones."
+  },
+  "notifPrimingSkip": "Prefiero mirarlo yo",
+  "@notifPrimingSkip": {
+    "description": "Salida sin activar avisos. Tono relajado, nada de 'Ahora no'."
+  },
+  "homeGreeting": "Hola, {name}",
+  "@homeGreeting": {
+    "description": "Saludo de Home con el nombre de pila.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuestion": "¿Cuál es tu mood?",
+  "@homeQuestion": {
+    "description": "Titular de Home, encima de la rejilla de moods."
+  },
+  "homeChooseState": "Elige tu mood",
+  "@homeChooseState": {
+    "description": "Subtítulo de Home."
+  },
+  "homeMoodUntil": "· hasta las {time}",
+  "@homeMoodUntil": {
+    "description": "Coletilla al lado de 'Elige tu estado': hasta qué hora dura el mood. OJO: empieza con el punto medio, hay que conservarlo. {time} es una hora tipo 6:00.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearchMoods": "Buscar moods",
+  "@homeSearchMoods": {
+    "description": "Pista del buscador de Home. Abre el catálogo de estados."
+  },
+  "homeMoreMoods": "Más moods",
+  "@homeMoreMoods": {
+    "description": "Encabezado de la fila de etiquetas secundarias. Se pinta en mayúsculas por estilo, no hace falta escribirlo así."
+  },
+  "homeMoodOther": "+ Otro",
+  "@homeMoodOther": {
+    "description": "Pastilla de puntos suspendidos para abrir el catálogo entero de estados."
+  },
+  "homeNearYou": "Cerca de ti",
+  "@homeNearYou": {
+    "description": "Encabezado del bloque de contadores de Home."
+  },
+  "homeDndNotice": "No apareces para los demás mientras estés en No molestar.",
+  "@homeDndNotice": {
+    "description": "Aviso de Home cuando tienes el mood 'No molestar'. Debe usar exactamente la misma palabra que moodNoMolestar."
+  },
+  "homeStatPeople": "personas",
+  "@homeStatPeople": {
+    "description": "Etiqueta del contador de Home: cuánta gente hay en el radio. Va debajo del número, siempre en plural."
+  },
+  "homeStatSameMood": "con tu mood",
+  "@homeStatSameMood": {
+    "description": "Etiqueta del contador de Home: cuántos están en tu mismo mood."
+  },
+  "homeStatBirthdays": "cumpleaños",
+  "@homeStatBirthdays": {
+    "description": "Etiqueta del contador de Home: cuántos cumplen años."
+  },
+  "homeStatAfters": "afters",
+  "@homeStatAfters": {
+    "description": "Etiqueta del contador de Home: cuántos están en mood After."
+  },
+  "homePillNoMood": "{day} · aún sin mood · tienes hasta las {time} para elegirlo",
+  "@homePillNoMood": {
+    "description": "Píldora rosa de Home cuando todavía no has elegido mood hoy (S13). {day} es el día de la semana ya traducido y {time} es la hora del amanecer (06:00), que es hasta cuándo se puede elegir el mood del día. NO es la caducidad de un mood ya puesto.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoMoodTitle": "Empieza el día con tu mood",
+  "@homeNoMoodTitle": {
+    "description": "Titular de Home sin mood de hoy (S13)."
+  },
+  "homeNoMoodBody": "Cada día empiezas de cero. Elige cómo estás hoy y vuelves a aparecer para quien tenga tu mismo plan.",
+  "@homeNoMoodBody": {
+    "description": "Cuerpo de Home sin mood: el mood caduca cada noche y hay que volver a ponerlo."
+  },
+  "homeLockedTitle": "{count, plural, =0{Hay gente a menos de 500 m} =1{1 persona a menos de 500 m} other{{count} personas a menos de 500 m}}",
+  "@homeLockedTitle": {
+    "description": "Fila con candado de Home sin mood: dice cuánta gente hay pero no quién. El caso 0 es 'no lo sabemos' (el servidor niega la lista sin mood), no 'no hay nadie'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLockedBody": "Elige tu mood para verlas. Mientras no lo tengas, tú tampoco apareces.",
+  "@homeLockedBody": {
+    "description": "Cuerpo de la fila con candado: la reciprocidad es obligatoria."
+  },
+  "homeLockedWaiting": "{count, plural, =1{Y 1 solicitud de mood esperando a que elijas} other{Y {count} solicitudes de mood esperando a que elijas}}",
+  "@homeLockedWaiting": {
+    "description": "Fila con candado de Home: solicitudes de mood que han llegado y esperan a que elijas mood. No se dice de quién son.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoLocationTitle": "Falta tu ubicación",
+  "@homeNoLocationTitle": {
+    "description": "Tarjeta de 'Cerca de ti' en Home cuando falta la ubicación: sin ella los contadores serían cuatro ceros sin explicación."
+  },
+  "homeNoLocationBody": "Sin ella no podemos decirte quién hay a menos de 500 m.",
+  "@homeNoLocationBody": {
+    "description": "Cuerpo de esa tarjeta: qué falta y dónde se arregla."
+  },
+  "estadosSheetTitle": "Moods",
+  "@estadosSheetTitle": {
+    "description": "Título de la hoja con el catálogo de estados (las frases cortas que matizan el mood)."
+  },
+  "estadosSheetCount": "{shown} resultados",
+  "@estadosSheetCount": {
+    "description": "Cuántos moods ha encontrado la búsqueda. Sólo sale cuando se está buscando o filtrando: con la lista entera decía \"1439 de 1439\", que no le dice nada a nadie.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      }
+    }
+  },
+  "estadosSearchHint": "Buscar mood",
+  "@estadosSearchHint": {
+    "description": "Pista del buscador de la hoja de estados cuando se abre desde la fila de 'Más moods'."
+  },
+  "estadosEmptyTitle": "Sin resultados",
+  "@estadosEmptyTitle": {
+    "description": "La búsqueda de estados no encontró nada."
+  },
+  "estadosEmptyBody": "Prueba con otra palabra.",
+  "@estadosEmptyBody": {
+    "description": "Cuerpo del estado vacío de la búsqueda de estados."
+  },
+  "notificationsTitle": "Avisos",
+  "@notificationsTitle": {
+    "description": "Título del centro de notificaciones."
+  },
+  "notificationsMarkRead": "Marcar leídos",
+  "@notificationsMarkRead": {
+    "description": "Acción del header: marcar todos los avisos como leídos."
+  },
+  "notificationsEmptyTitle": "Sin avisos todavía",
+  "@notificationsEmptyTitle": {
+    "description": "Estado vacío del centro de notificaciones."
+  },
+  "notificationsEmptyBody": "Aquí verás quién te da un corazón y quién te envía una solicitud de mood.",
+  "@notificationsEmptyBody": {
+    "description": "Cuerpo del estado vacío de avisos."
+  },
+  "notificationsToday": "Hoy",
+  "@notificationsToday": {
+    "description": "Separador de los avisos de las últimas 12 h."
+  },
+  "notificationsEarlier": "Ayer",
+  "@notificationsEarlier": {
+    "description": "Separador de los avisos más antiguos."
+  },
+  "notificationsView": "Ver",
+  "@notificationsView": {
+    "description": "Botón de la fila de aviso para abrir la solicitud de mood entrante."
+  },
+  "nearbyTitle": "Cerca de ti",
+  "@nearbyTitle": {
+    "description": "Título de la pantalla Cerca."
+  },
+  "nearbyTabList": "Lista",
+  "@nearbyTabList": {
+    "description": "Pestaña de Cerca: la gente en lista."
+  },
+  "nearbyTabRadar": "Radar",
+  "@nearbyTabRadar": {
+    "description": "Pestaña de Cerca: la gente colocada en círculos por distancia."
+  },
+  "nearbySearching": "Buscando…",
+  "@nearbySearching": {
+    "description": "Mientras la lista carga."
+  },
+  "nearbyCount": "{count, plural, =0{Nadie a menos de {meters} m} =1{1 persona a menos de {meters} m} other{{count} personas a menos de {meters} m}}",
+  "@nearbyCount": {
+    "description": "Resumen de cuánta gente hay dentro del radio elegido.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyViaBleSuffix": "{count, plural, =1{ · 1 por Bluetooth} other{ · {count} por Bluetooth}}",
+  "@nearbyViaBleSuffix": {
+    "description": "Coletilla que se pega detrás de nearbyCount. OJO: empieza con espacio + punto medio, hay que conservarlos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyDemoLocation": "Ubicación de referencia de la beta (Barcelona): el navegador no pudo darnos la tuya.",
+  "@nearbyDemoLocation": {
+    "description": "Aviso cuando no hay GPS y se cae al punto fijo de la beta."
+  },
+  "nearbyEmptyTitle": "Aún no hay nadie cerca",
+  "@nearbyEmptyTitle": {
+    "description": "Estado vacío de Cerca sin filtros puestos."
+  },
+  "nearbyNoMoodTitle": "Sin mood no ves a nadie",
+  "@nearbyNoMoodTitle": {
+    "description": "Estado vacío de Cerca cuando la lista está vacía porque no tienes mood, no porque no haya nadie."
+  },
+  "nearbyNoMoodCta": "Elegir mi mood",
+  "@nearbyNoMoodCta": {
+    "description": "Botón de ese estado vacío: abre la hoja para elegir mood sin salir de Cerca."
+  },
+  "nearbyEmptyBody": "Vuelve cuando salgas",
+  "@nearbyEmptyBody": {
+    "description": "Cuerpo del estado vacío: la app es para cuando estás en la calle."
+  },
+  "nearbyEmptyCta": "Compartir moodi",
+  "@nearbyEmptyCta": {
+    "description": "Botón del estado vacío: invitar gente."
+  },
+  "nearbyEmptyFilteredTitle": "Nadie encaja con el filtro",
+  "@nearbyEmptyFilteredTitle": {
+    "description": "Estado vacío de Cerca cuando hay filtros puestos: el problema es el filtro, no la gente."
+  },
+  "nearbyEmptyFilteredBody": "Prueba a ampliarlo",
+  "@nearbyEmptyFilteredBody": {
+    "description": "Cuerpo del estado vacío con filtros."
+  },
+  "nearbyA11ySendRequest": "Enviar solicitud de mood a {name}",
+  "@nearbyA11ySendRequest": {
+    "description": "Etiqueta de accesibilidad del botón de enviar la solicitud de mood en la fila de Cerca.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyA11yRequestSent": "Solicitud de mood enviada a {name}. Ver estado",
+  "@nearbyA11yRequestSent": {
+    "description": "Etiqueta de accesibilidad del mismo botón cuando la solicitud ya está mandada: sigue pulsándose para ver en qué punto está.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyA11yHeartGive": "Dar un corazón a {name}",
+  "@nearbyA11yHeartGive": {
+    "description": "Etiqueta de accesibilidad del corazón de la fila de Cerca.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyA11yHeartRemove": "Quitar el corazón a {name}",
+  "@nearbyA11yHeartRemove": {
+    "description": "Etiqueta de accesibilidad del corazón ya dado, que se puede retirar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "radarYou": "Tú",
+  "@radarYou": {
+    "description": "Punto central del radar: eres tú. Muy corto, cabe en un círculo pequeño. También es el nombre de autor de tu propia historia recién publicada."
+  },
+  "radarScopeNear": "Cerca",
+  "@radarScopeNear": {
+    "description": "Conmutador del radar: tu radio de 500 m, la vista con nombres y fotos."
+  },
+  "radarScopeFar": "Alrededor",
+  "@radarScopeFar": {
+    "description": "Conmutador del radar: la vista amplia (2 km) y ANÓNIMA. No dice 'lejos' porque no es una distancia, es otro modo de mirar."
+  },
+  "radarFarNote": "Más allá de tus 500 m solo se ve el ambiente: cuánta gente hay por zonas y con qué mood. Sin nombres, sin fotos y sin poder escribir.",
+  "@radarFarNote": {
+    "description": "Nota fija bajo la vista amplia. Va siempre, también sin datos: es lo que evita leer el dibujo como un mapa."
+  },
+  "radarFarEmpty": "Por aquí no hay bastante gente como para contar nada sin señalar a nadie.",
+  "@radarFarEmpty": {
+    "description": "Vacío de la vista amplia. No se dice 'no hay nadie' sino que no se puede contar: una zona con una o dos personas se calla a propósito."
+  },
+  "radarFarCount": "{count}+",
+  "@radarFarCount": {
+    "description": "Recuento de una zona de la vista amplia, SIEMPRE a la baja (3+, 6+, 15+). Nunca el número exacto.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "radarFarRing": "Hasta {meters} m",
+  "@radarFarRing": {
+    "description": "Etiqueta de un anillo de la vista amplia cuando va agregado y sin dirección.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyTabMap": "Mapa",
+  "@nearbyTabMap": {
+    "description": "Conmutador de Cerca: la vista de MAPA. Sustituye a la pestaña Radar y a la vista Alrededor, que eran dos dibujos del mismo sitio."
+  },
+  "mapNorth": "N",
+  "@mapNorth": {
+    "description": "Inicial del norte en la brújula del mapa. Una sola letra."
+  },
+  "mapRingKm": "{km} km",
+  "@mapRingKm": {
+    "description": "Rótulo de un anillo del mapa en kilómetros.",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLegendNear": "Cerca · se abre su ficha",
+  "@mapLegendNear": {
+    "description": "Leyenda del mapa: lo que hay dentro de tu radio se puede tocar y abre la ficha."
+  },
+  "mapLegendFar": "Lejos · solo el ambiente",
+  "@mapLegendFar": {
+    "description": "Leyenda del mapa: fuera del radio solo hay zonas anónimas."
+  },
+  "mapFarTapNote": "Ahí no hay ficha que abrir: fuera de tus 500 m solo se ve el ambiente, sin nombres ni distancias.",
+  "@mapFarTapNote": {
+    "description": "Aviso al tocar una zona lejana. Explica por qué no se abre SIN dar ningún dato de quien está dentro."
+  },
+  "mapCoarseNote": "Fuera de tus 500 m la posición es aproximada: se redondea a una zona de 250 m, nunca el punto exacto de nadie.",
+  "@mapCoarseNote": {
+    "description": "Nota fija bajo el mapa. El mapa YA es real (OpenStreetMap): lo que dice es que la posición de fuera del radio va redondeada a una celda de 250 m. Sustituye a mapSchematicNote, que decía que el plano era un esquema."
+  },
+  "mapRecenter": "Volver a mi posición",
+  "@mapRecenter": {
+    "description": "Botón del mapa que devuelve la vista a tu posición después de haber paseado por la ciudad."
+  },
+  "mapZoomIn": "Acercar",
+  "@mapZoomIn": {
+    "description": "Botón del mapa: acercar."
+  },
+  "mapZoomOut": "Alejar",
+  "@mapZoomOut": {
+    "description": "Botón del mapa: alejar."
+  },
+  "mapA11yYou": "Tú, aquí",
+  "@mapA11yYou": {
+    "description": "Accesibilidad: el punto que te marca a ti en el mapa."
+  },
+  "mapA11yAmbiente": "{count, plural, =1{Alguien por esta zona. Sin identidad: tócalo para ver su mood.} other{{count} personas por esta zona. Sin identidad: tócalo para ver sus moods.}}",
+  "@mapA11yAmbiente": {
+    "description": "Accesibilidad de un punto de ambiente (fuera de tu radio). Dice cuánta gente hay en esa celda de 250 m y que SÍ se puede tocar para ver sus moods; nunca un nombre. Decía \"no se puede abrir\" y era falso: el punto se anuncia como botón y abre su popover.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapA11yMap": "Mapa de la zona",
+  "@mapA11yMap": {
+    "description": "Etiqueta de accesibilidad del mapa entero."
+  },
+  "mapA11yPerson": "Ver la ficha de {name}",
+  "@mapA11yPerson": {
+    "description": "Accesibilidad: abrir la ficha de una persona desde el mapa.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapA11yZone": "{count, plural, =1{Zona con 1 persona o más. Sin identidad: tócala para ver su mood.} other{Zona con {count} personas o más. Sin identidad: tócala para ver sus moods.}}",
+  "@mapA11yZone": {
+    "description": "Accesibilidad de una zona lejana del mapa. Dice el recuento a la baja y que SÍ se puede tocar; nunca un nombre. Mismo arreglo que mapA11yAmbiente: decía que no se abría y sí se abre.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterTitle": "Filtrar",
+  "@filterTitle": {
+    "description": "Título de la hoja de filtros y etiqueta de accesibilidad del botón."
+  },
+  "filterTitleWithCount": "Filtrar · {count}",
+  "@filterTitleWithCount": {
+    "description": "Título de la hoja de filtros cuando hay criterios puestos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterA11yWithCount": "{count, plural, =1{Filtrar · 1 activo} other{Filtrar · {count} activos}}",
+  "@filterA11yWithCount": {
+    "description": "Etiqueta de accesibilidad del botón de filtrar cuando hay filtros puestos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterReset": "Restablecer",
+  "@filterReset": {
+    "description": "Acción de la hoja: devolver el borrador de filtros a su estado inicial."
+  },
+  "filterClear": "Quitar filtros",
+  "@filterClear": {
+    "description": "Acción de la pantalla Cerca: aplicar el filtro vacío de golpe."
+  },
+  "filterActiveCount": "{count, plural, =1{1 filtro activo} other{{count} filtros activos}}",
+  "@filterActiveCount": {
+    "description": "Cuántos criterios de filtro hay puestos, encima de la lista.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterSectionMood": "Mood",
+  "@filterSectionMood": {
+    "description": "Encabezado del bloque de moods de la hoja de filtros."
+  },
+  "filterSectionDistance": "Distancia",
+  "@filterSectionDistance": {
+    "description": "Encabezado del bloque de distancia de la hoja de filtros."
+  },
+  "filterDistanceNote": "moodi nunca dice a cuántos metros exactos está nadie: solo el tramo.",
+  "@filterDistanceNote": {
+    "description": "Aclaración bajo los tramos de distancia: la app enseña tramos (50/200/500 m), nunca la distancia exacta."
+  },
+  "filterSectionAge": "Edad",
+  "@filterSectionAge": {
+    "description": "Encabezado del bloque de edad de la hoja de filtros."
+  },
+  "filterSectionActivity": "Actividad",
+  "@filterSectionActivity": {
+    "description": "Encabezado del bloque de actividad reciente de la hoja de filtros."
+  },
+  "filterAll": "Todos",
+  "@filterAll": {
+    "description": "Pastilla de 'cualquier mood', en la hoja de filtros y en la de estados."
+  },
+  "filterSameMood": "Solo con mi mismo mood",
+  "@filterSameMood": {
+    "description": "Interruptor: enseñar solo a quien esté en el mismo mood que yo."
+  },
+  "filterOnlyWithMood": "Solo con mood puesto",
+  "@filterOnlyWithMood": {
+    "description": "Interruptor: descartar a quien no tenga ningún mood puesto ahora."
+  },
+  "filterOnlyWithMoodSubtitle": "Esconde a quien no haya elegido mood o se le haya caducado",
+  "@filterOnlyWithMoodSubtitle": {
+    "description": "Aclaración del interruptor 'Solo con mood puesto'. El mood caduca a las 8 h o al amanecer."
+  },
+  "filterAgeOpen": "{age}+",
+  "@filterAgeOpen": {
+    "description": "Tope de edad abierto: a partir de esa edad ya no corta.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "filterAgeNoMin": "Sin mínimo",
+  "@filterAgeNoMin": {
+    "description": "Extremo inferior del filtro de edad: no hay edad mínima. Se escribe así en vez de '0', que en un selector se lee como un error."
+  },
+  "filterAgeRange": "{min} – {max}",
+  "@filterAgeRange": {
+    "description": "Rango de edad elegido, al lado del encabezado 'Edad'. Los dos extremos vienen ya escritos: un número, el tope abierto ('60+') o 'Sin mínimo'.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "filterShow": "{count, plural, =1{Ver 1 persona} other{Ver {count} personas}}",
+  "@filterShow": {
+    "description": "Botón que aplica los filtros, con el recuento en vivo de a cuánta gente dejaría. El caso 0 tiene texto propio (filterShowNone).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterShowNone": "Nadie encaja",
+  "@filterShowNone": {
+    "description": "El mismo botón cuando el borrador de filtros no deja a nadie."
+  },
+  "activityWindowAny": "Cualquiera",
+  "@activityWindowAny": {
+    "description": "Ventana de actividad: sin corte."
+  },
+  "activityWindowNow": "Ahora mismo",
+  "@activityWindowNow": {
+    "description": "Ventana de actividad: últimos 15 minutos."
+  },
+  "activityWindowHour": "Última hora",
+  "@activityWindowHour": {
+    "description": "Ventana de actividad: última hora."
+  },
+  "activityWindowToday": "Hoy",
+  "@activityWindowToday": {
+    "description": "Ventana de actividad: desde medianoche."
+  },
+  "personNameAge": "{name}, {age}",
+  "@personNameAge": {
+    "description": "Nombre y edad juntos en la ficha de persona y en el perfil propio.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "personAgeYears": "{age} años",
+  "@personAgeYears": {
+    "description": "La edad sola, en la tarjeta de datos de la ficha y bajo el nombre del perfil propio.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "personAgeCity": "{age} años · {city}",
+  "@personAgeCity": {
+    "description": "Edad y ciudad en el perfil propio, cuando la ciudad no está vacía.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "personCityLabel": "Ciudad",
+  "@personCityLabel": {
+    "description": "Etiqueta de la tarjeta de ciudad en la ficha de persona."
+  },
+  "personCanTalk": "Ya podéis hablar.",
+  "@personCanTalk": {
+    "description": "Pie de la ficha cuando la solicitud de mood ya está aceptada."
+  },
+  "personMutualNotice": "Solo podréis escribiros si los dos aceptáis.",
+  "@personMutualNotice": {
+    "description": "Pie de la ficha antes de la mutualidad. La regla es dura: sin aceptación no hay chat."
+  },
+  "personRequestPending": "Solicitud enviada. Se abrirá la conversación en cuanto la acepte.",
+  "@personRequestPending": {
+    "description": "Pie de la ficha cuando ya mandaste la solicitud y esperas respuesta."
+  },
+  "personSendRequest": "Enviar solicitud de mood",
+  "@personSendRequest": {
+    "description": "Botón principal de la ficha de persona."
+  },
+  "personRequestSentPill": "Solicitud enviada",
+  "@personRequestSentPill": {
+    "description": "Etiqueta gris que sustituye al botón cuando la solicitud ya está mandada. Es información, no una acción."
+  },
+  "personPhotosToday": "Sus fotos de hoy",
+  "@personPhotosToday": {
+    "description": "Encabezado de las historias vivas en la ficha de OTRA persona. En el perfil propio es 'Tus fotos de hoy'."
+  },
+  "personA11yOpenStories": "Ver las historias de {name}",
+  "@personA11yOpenStories": {
+    "description": "Etiqueta de accesibilidad de lo que abre el visor de historias en la ficha de otra persona: el avatar de doble anillo, los círculos de destacadas y sus fotos de hoy.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personHeartGive": "Dar un corazón",
+  "@personHeartGive": {
+    "description": "Etiqueta de accesibilidad del botón cuadrado del corazón en la ficha de persona."
+  },
+  "personHeartRemove": "Quitar el corazón",
+  "@personHeartRemove": {
+    "description": "Igual que personHeartGive cuando el corazón ya está dado."
+  },
+  "requestSheetTitle": "Solicitud de mood enviada",
+  "@requestSheetTitle": {
+    "description": "Título de la hoja que explica en qué punto está una solicitud ya enviada."
+  },
+  "requestSheetBody": "Esperando a que {name} la acepte. Podréis escribiros en cuanto lo haga.",
+  "@requestSheetBody": {
+    "description": "Cuerpo de la hoja de solicitud enviada.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestWithdraw": "Retirar solicitud",
+  "@requestWithdraw": {
+    "description": "Botón que cancela una solicitud de mood ya enviada."
+  },
+  "requestWithdrawNote": "Si la retiras, {name} no se entera.",
+  "@requestWithdrawNote": {
+    "description": "Tranquiliza al usuario: retirar es silencioso, igual que ignorar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMessageTitle": "Enviar mood a {name}",
+  "@requestMessageTitle": {
+    "description": "Título de la hoja para mandar la solicitud de mood con un mensaje opcional.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMessageBody": "Puedes añadir un mensaje corto, si quieres. Es opcional.",
+  "@requestMessageBody": {
+    "description": "Explica que el campo de mensaje de la solicitud es opcional."
+  },
+  "requestMessageHint": "Escribe algo (opcional)",
+  "@requestMessageHint": {
+    "description": "Hint del campo de mensaje opcional de la solicitud de mood."
+  },
+  "incomingTitle": "{name} te ha enviado una solicitud de mood",
+  "@incomingTitle": {
+    "description": "Hoja que salta cuando alguien te manda su solicitud de mood.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "incomingIgnoreNote": "Si ignoras, {name} no se entera.",
+  "@incomingIgnoreNote": {
+    "description": "Tranquiliza al usuario: ignorar es silencioso.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptedTitle": "Solicitud aceptada",
+  "@acceptedTitle": {
+    "description": "Pantalla de celebración. Prohibido usar la palabra 'match'."
+  },
+  "blockSheetMute": "Silenciar avisos",
+  "@blockSheetMute": {
+    "description": "Fila de la hoja de moderación: dejar de recibir avisos de esa persona."
+  },
+  "blockSheetReport": "Reportar perfil",
+  "@blockSheetReport": {
+    "description": "Fila de la hoja de moderación: denunciar el perfil."
+  },
+  "blockSheetBlock": "Bloquear a {name}",
+  "@blockSheetBlock": {
+    "description": "Fila de la hoja de moderación: bloquear. Se pinta en rojo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockSheetNotice": "Si la bloqueas dejaréis de veros en Cerca y se borrará vuestra conversación. No se le avisa.",
+  "@blockSheetNotice": {
+    "description": "Explica las consecuencias del bloqueo antes de hacerlo."
+  },
+  "chatsTitle": "Chats",
+  "@chatsTitle": {
+    "description": "Título de la lista de conversaciones."
+  },
+  "chatsEmptyTitle": "Cuando haya conversación,\naquí empieza.",
+  "@chatsEmptyTitle": {
+    "description": "Estado vacío de Chats. El salto de línea es intencionado: parte la frase en dos renglones."
+  },
+  "chatsEmptyBody": "Envía tu mood a alguien que esté cerca y espera a que lo acepte.",
+  "@chatsEmptyBody": {
+    "description": "Cuerpo del estado vacío de Chats."
+  },
+  "chatsEmptyCta": "Descubrir gente",
+  "@chatsEmptyCta": {
+    "description": "Botón del estado vacío de Chats: lleva a Cerca."
+  },
+  "chatPreviewMine": "Tú: {message}",
+  "@chatPreviewMine": {
+    "description": "Vista previa cuando el último mensaje es tuyo.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNewBadge": "NUEVO",
+  "@chatNewBadge": {
+    "description": "Pastilla de conversación recién abierta. Se pinta en mayúsculas."
+  },
+  "conversationOpened": "{name} ha aceptado tu mood. Ya podéis hablar.",
+  "@conversationOpened": {
+    "description": "Cartelito del principio de la conversación.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationOpenedByMe": "Has aceptado el mood de {name}. Ya podéis hablar.",
+  "@conversationOpenedByMe": {
+    "description": "Cartelito del principio de una conversación nacida de SOLICITUD, del lado de quien ACEPTÓ. La de siempre (conversationOpened) dice que ha aceptado el otro, y a este le mentiría: el que aceptó fue él.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationOpenedDirectMine": "Sigues a {name}: podéis hablar sin solicitud.",
+  "@conversationOpenedDirectMine": {
+    "description": "Cartelito del principio de una conversación DIRECTA, del lado de quien la abrió: la ve quien sigue al otro y por eso ha podido escribir sin pedir permiso.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationOpenedDirectTheirs": "{name} te sigue y te ha escrito.",
+  "@conversationOpenedDirectTheirs": {
+    "description": "Cartelito del principio de una conversación DIRECTA, del lado de quien la recibe: no ha aceptado nada ni ha pedido nada, así que explica por qué le aparece esta conversación.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastChatOpenError": "No se pudo abrir la conversación. Inténtalo otra vez.",
+  "@toastChatOpenError": {
+    "description": "Aviso cuando el botón de escribir a alguien a quien sigues no consigue abrir el chat."
+  },
+  "conversationStatus": "{mood} · En línea",
+  "@conversationStatus": {
+    "description": "Subtítulo de la cabecera de la conversación. {mood} es la etiqueta del mood o 'Sin mood'.",
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationInputHint": "Envía un mensaje…",
+  "@conversationInputHint": {
+    "description": "Pista del campo de escribir."
+  },
+  "chatsSearchHint": "Buscar en tus chats",
+  "@chatsSearchHint": {
+    "description": "Pista del buscador de la lista de conversaciones."
+  },
+  "chatsSearchEmptyTitle": "Sin resultados",
+  "@chatsSearchEmptyTitle": {
+    "description": "Estado vacío del buscador de conversaciones."
+  },
+  "chatsSearchEmptyBody": "No hay ninguna conversación que se llame así.",
+  "@chatsSearchEmptyBody": {
+    "description": "Cuerpo del estado vacío del buscador de conversaciones."
+  },
+  "chatPreviewTemporalEmpty": "Modo temporal · no queda nada guardado",
+  "@chatPreviewTemporalEmpty": {
+    "description": "Vista previa de un chat temporal sin mensajes: en temporal el servidor no guarda el texto. Empieza con el nombre del modo y el punto medio."
+  },
+  "chatPreviewTemporalMine": "Tú: mensaje temporal",
+  "@chatPreviewTemporalMine": {
+    "description": "Vista previa de un chat temporal cuando el último mensaje es tuyo. Nunca se enseña el contenido."
+  },
+  "chatPreviewTemporal": "Mensaje temporal",
+  "@chatPreviewTemporal": {
+    "description": "Vista previa de un chat temporal cuando el último mensaje es del otro."
+  },
+  "chatTemporalBadge": "TEMPORAL",
+  "@chatTemporalBadge": {
+    "description": "Pastilla negra de la lista de chats: esa conversación está en modo temporal. Se pinta en mayúsculas y va muy justa de sitio."
+  },
+  "conversationHeaderTemporal": "Modo temporal · desaparece al leerse",
+  "@conversationHeaderTemporal": {
+    "description": "Subtítulo de la cabecera de la conversación en modo temporal; sustituye a conversationStatus. Se trunca si es largo."
+  },
+  "conversationInputHintTemporal": "Mensaje temporal…",
+  "@conversationInputHintTemporal": {
+    "description": "Pista del campo de escribir cuando la conversación está en modo temporal."
+  },
+  "conversationHintToTemporal": "Desliza hacia arriba para el modo temporal",
+  "@conversationHintToTemporal": {
+    "description": "Pista del gesto encima del campo de escribir, en modo fijo. El gesto es SIEMPRE hacia arriba: no cambiar la dirección al traducir."
+  },
+  "conversationHintToFixed": "Desliza hacia arriba para volver al modo fijo",
+  "@conversationHintToFixed": {
+    "description": "Pista del gesto en modo temporal. Se sale del modo con el MISMO gesto hacia arriba con el que se entra: no cambiar la dirección al traducir."
+  },
+  "conversationOpenProfile": "Ver el perfil de {name}",
+  "@conversationOpenProfile": {
+    "description": "Etiqueta de accesibilidad del avatar y el nombre de la cabecera de la conversación: abren la ficha de esa persona.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationSendPhoto": "Enviar una foto",
+  "@conversationSendPhoto": {
+    "description": "Botón de la cámara del compositor (etiqueta de accesibilidad) y título de la hoja que pregunta de dónde sale la foto."
+  },
+  "conversationCallVoice": "Llamada de voz",
+  "@conversationCallVoice": {
+    "description": "Etiqueta de accesibilidad del botón de llamada de voz en la cabecera de la conversación."
+  },
+  "conversationCallVideo": "Videollamada",
+  "@conversationCallVideo": {
+    "description": "Etiqueta de accesibilidad del botón de videollamada en la cabecera de la conversación."
+  },
+  "conversationOpenCamera": "Abrir la cámara",
+  "@conversationOpenCamera": {
+    "description": "Etiqueta de accesibilidad del botón de cámara del compositor del chat (círculo de color); abre la cámara propia directamente."
+  },
+  "conversationOpenGallery": "Elegir de la galería",
+  "@conversationOpenGallery": {
+    "description": "Etiqueta de accesibilidad del icono de galería del compositor del chat."
+  },
+  "conversationVoiceNote": "Nota de voz",
+  "@conversationVoiceNote": {
+    "description": "Etiqueta de accesibilidad del icono de micrófono del compositor del chat."
+  },
+  "conversationStickers": "Stickers",
+  "@conversationStickers": {
+    "description": "Etiqueta de accesibilidad del icono de stickers del compositor y título de su hoja."
+  },
+  "chatVoiceTapHint": "Toca para grabar; la flecha envía",
+  "@chatVoiceTapHint": {
+    "description": "Pista del micro del compositor: un toque empieza a grabar y sigue solo."
+  },
+  "chatVoiceTapToSend": "La flecha envía",
+  "@chatVoiceTapToSend": {
+    "description": "Aviso de la barra de grabar en manos libres: la flecha envía."
+  },
+  "chatVoiceCancel": "Descartar la nota de voz",
+  "@chatVoiceCancel": {
+    "description": "Etiqueta de la papelera de la barra de grabar: tira la nota."
+  },
+  "conversationSend": "Enviar",
+  "@conversationSend": {
+    "description": "Etiqueta de accesibilidad del botón de enviar del compositor del chat."
+  },
+  "chatVoiceSend": "Enviar la nota de voz",
+  "@chatVoiceSend": {
+    "description": "Etiqueta del mismo botón mientras se está grabando una nota de voz: enviarla."
+  },
+  "chatVoiceSlideCancel": "Desliza para cancelar",
+  "@chatVoiceSlideCancel": {
+    "description": "Aviso de la barra de grabar: arrastrar a la izquierda cancela."
+  },
+  "chatVoiceCancelRelease": "Suelta para cancelar",
+  "@chatVoiceCancelRelease": {
+    "description": "Aviso de la barra de grabar cuando ya se ha arrastrado lo suficiente para cancelar."
+  },
+  "chatVoiceCancelled": "Nota de voz cancelada",
+  "@chatVoiceCancelled": {
+    "description": "Aviso al cancelar una nota de voz."
+  },
+  "chatVoiceTooShort": "Demasiado corta: grábala un poco más",
+  "@chatVoiceTooShort": {
+    "description": "Aviso al soltar el micro antes de grabar nada."
+  },
+  "chatVoiceMaxReached": "Dos minutos es el máximo: se envía lo grabado",
+  "@chatVoiceMaxReached": {
+    "description": "Aviso al llegar al tope de dos minutos de una nota de voz."
+  },
+  "chatVoiceNoPermission": "moodi necesita permiso del micrófono para grabar",
+  "@chatVoiceNoPermission": {
+    "description": "Aviso cuando se deniega el permiso del micrófono."
+  },
+  "chatVoiceRecordError": "No se pudo grabar la nota de voz",
+  "@chatVoiceRecordError": {
+    "description": "Aviso de error al grabar una nota de voz."
+  },
+  "chatVoiceSendError": "No se pudo enviar la nota de voz",
+  "@chatVoiceSendError": {
+    "description": "Aviso de error al enviar una nota de voz."
+  },
+  "chatVoicePlayError": "No se pudo reproducir la nota de voz",
+  "@chatVoicePlayError": {
+    "description": "Aviso de error al reproducir una nota de voz."
+  },
+  "chatVoicePlay": "Reproducir la nota de voz",
+  "@chatVoicePlay": {
+    "description": "Etiqueta de accesibilidad del botón de reproducir de una nota de voz."
+  },
+  "chatVoicePause": "Pausar la nota de voz",
+  "@chatVoicePause": {
+    "description": "Etiqueta de accesibilidad del botón de pausar de una nota de voz."
+  },
+  "chatStickersTitle": "Elige un sticker",
+  "@chatStickersTitle": {
+    "description": "Título de la hoja de stickers del chat (los 6 moods de moodi)."
+  },
+  "chatSharedPlay": "Reproducir",
+  "@chatSharedPlay": {
+    "description": "Etiqueta de accesibilidad del botón de reproducir de una burbuja de contenido compartido en el chat."
+  },
+  "chatSharedForward": "Reenviar",
+  "@chatSharedForward": {
+    "description": "Etiqueta de accesibilidad del icono de reenviar de una burbuja de contenido compartido en el chat."
+  },
+  "callConnecting": "Contactando…",
+  "@callConnecting": {
+    "description": "Estado de la pantalla de llamada mientras conecta (o mientras se piden permisos de cámara/micrófono)."
+  },
+  "callMinimize": "Minimizar la llamada",
+  "@callMinimize": {
+    "description": "Etiqueta de accesibilidad del botón de minimizar de la pantalla de llamada."
+  },
+  "callMore": "Más opciones",
+  "@callMore": {
+    "description": "Etiqueta de accesibilidad del botón de más opciones de la pantalla de llamada, y título de su hoja."
+  },
+  "callSwitchCamera": "Cambiar de cámara",
+  "@callSwitchCamera": {
+    "description": "Opción de la hoja de más opciones de la llamada: alterna entre cámara frontal y trasera."
+  },
+  "callToggleCamera": "Cámara",
+  "@callToggleCamera": {
+    "description": "Etiqueta de accesibilidad del control de cámara de la pantalla de llamada."
+  },
+  "callToggleMic": "Micrófono",
+  "@callToggleMic": {
+    "description": "Etiqueta de accesibilidad del control de micrófono de la pantalla de llamada."
+  },
+  "callToggleSpeaker": "Altavoz",
+  "@callToggleSpeaker": {
+    "description": "Etiqueta de accesibilidad del control de altavoz de la pantalla de llamada."
+  },
+  "callHangup": "Colgar",
+  "@callHangup": {
+    "description": "Etiqueta de accesibilidad del botón rojo de colgar de la pantalla de llamada."
+  },
+  "callPermissionDenied": "No se pudo acceder a la cámara o al micrófono",
+  "@callPermissionDenied": {
+    "description": "Aviso en la pantalla de llamada cuando el navegador o el sistema deniega cámara/micrófono."
+  },
+  "toastChatModeTemporal": "Modo temporal",
+  "@toastChatModeTemporal": {
+    "description": "Aviso flotante al entrar en el modo temporal de la conversación."
+  },
+  "toastChatModeFixed": "Modo fijo",
+  "@toastChatModeFixed": {
+    "description": "Aviso flotante al volver al modo fijo de la conversación."
+  },
+  "toastChatModeError": "No se pudo cambiar el modo.",
+  "@toastChatModeError": {
+    "description": "Aviso flotante si falla el cambio de modo de la conversación."
+  },
+  "toastProfileOpenError": "No se pudo abrir su perfil.",
+  "@toastProfileOpenError": {
+    "description": "Aviso flotante si desde la conversación no se puede abrir la ficha de la otra persona (cuenta borrada o sin red)."
+  },
+  "chatPhotoOnceTitle": "Ver una vez",
+  "@chatPhotoOnceTitle": {
+    "description": "Segunda opción de la hoja de enviar foto, y cabecera del visor de esa foto. Es el nombre de la función; conviene el mismo que usan las demás apps en ese idioma."
+  },
+  "chatPhotoViewerTitle": "Foto",
+  "@chatPhotoViewerTitle": {
+    "description": "Cabecera del visor a pantalla completa de una foto normal del chat."
+  },
+  "chatPhotoTapToView": "Toca para ver la foto",
+  "@chatPhotoTapToView": {
+    "description": "Estado de una foto normal del chat antes de haberla mirado: no se ve como miniatura, hay que tocarla."
+  },
+  "chatVideoTapToPlay": "Toca para ver el vídeo",
+  "@chatVideoTapToPlay": {
+    "description": "Texto de la burbuja de un vídeo del chat, antes de abrirlo."
+  },
+  "chatVideoNotYet": "Por el chat todavía no se puede mandar vídeo",
+  "@chatVideoNotYet": {
+    "description": "Aviso al intentar mandar por el chat un vídeo recién grabado, que todavía no llega con portada."
+  },
+  "chatVideoViewerTitle": "Vídeo",
+  "@chatVideoViewerTitle": {
+    "description": "Título del visor a pantalla completa de un vídeo del chat."
+  },
+  "editorClose": "Cerrar",
+  "@editorClose": {
+    "description": "Etiqueta del botón de cerrar el editor de envío del chat."
+  },
+  "editorText": "Añadir texto",
+  "@editorText": {
+    "description": "Botón \"Aa\" del editor: añade un texto sobre la foto."
+  },
+  "editorSticker": "Añadir sticker",
+  "@editorSticker": {
+    "description": "Botón del editor: añade una pegatina de mood sobre la foto."
+  },
+  "editorDraw": "Dibujar",
+  "@editorDraw": {
+    "description": "Botón del editor: pincel para dibujar a mano alzada."
+  },
+  "editorSave": "Guardar en el dispositivo",
+  "@editorSave": {
+    "description": "Botón del editor: guarda la foto en el dispositivo."
+  },
+  "editorUndo": "Deshacer",
+  "@editorUndo": {
+    "description": "Botón del editor: deshace lo último que se añadió."
+  },
+  "editorSaved": "Descargada",
+  "@editorSaved": {
+    "description": "Aviso al descargar la foto desde el editor en la web."
+  },
+  "editorSavedApp": "Guardada en la carpeta de moodi",
+  "@editorSavedApp": {
+    "description": "Aviso al guardar la foto desde el editor en el móvil."
+  },
+  "editorSaveError": "No se pudo guardar",
+  "@editorSaveError": {
+    "description": "Aviso de error al guardar la foto desde el editor."
+  },
+  "editorAllowReplay": "Permitir ver de nuevo",
+  "@editorAllowReplay": {
+    "description": "Píldora del editor, encendida: quien la recibe puede volver a verla."
+  },
+  "editorOnceOnly": "Se ve una sola vez",
+  "@editorOnceOnly": {
+    "description": "Píldora del editor, apagada: la foto se ve una sola vez."
+  },
+  "editorStaysInChat": "Se queda en el chat",
+  "@editorStaysInChat": {
+    "description": "Estado del reloj de la barra de enviar foto cuando esta DESMARCADO: la foto no se borra al abrirla. Es el contrario de editorOnceOnly."
+  },
+  "editorSend": "Enviar",
+  "@editorSend": {
+    "description": "Botón de enviar del editor."
+  },
+  "editorTextTitle": "Escribe algo",
+  "@editorTextTitle": {
+    "description": "Título de la hoja de escribir un texto sobre la foto."
+  },
+  "editorTextHint": "Tu texto",
+  "@editorTextHint": {
+    "description": "Marcador del campo de texto del editor."
+  },
+  "editorTextAdd": "Añadir",
+  "@editorTextAdd": {
+    "description": "Botón de añadir el texto escrito a la foto."
+  },
+  "editorNoVideoTools": "Sobre un vídeo todavía no se puede escribir ni dibujar",
+  "@editorNoVideoTools": {
+    "description": "Aviso al intentar dibujar sobre un vídeo, que no se puede."
+  },
+  "chatPhotoViewAgain": "Ver de nuevo",
+  "@chatPhotoViewAgain": {
+    "description": "Boton para volver a abrir una foto normal del chat que ya se vio una vez. Se puede tocar las veces que haga falta."
+  },
+  "chatPhotoOpenTitle": "Abrir la foto",
+  "@chatPhotoOpenTitle": {
+    "description": "Título de la hoja que confirma abrir una foto de ver una vez."
+  },
+  "chatPhotoOpenBody": "Solo se puede abrir una vez. Al cerrarla desaparece para los dos, y {name} no la puede volver a enviar.",
+  "@chatPhotoOpenBody": {
+    "description": "Cuerpo de la hoja de confirmación. {name} es el nombre de quien la mandó.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoOpenConfirm": "Abrir una vez",
+  "@chatPhotoOpenConfirm": {
+    "description": "Botón que abre de verdad la foto de ver una vez. Es un viaje de ida."
+  },
+  "chatPhotoOpenLater": "Ahora no",
+  "@chatPhotoOpenLater": {
+    "description": "Botón para cerrar la confirmación sin gastar la única vez que hay."
+  },
+  "chatPhotoOnceViewerNote": "Al cerrar, esta foto desaparece.",
+  "@chatPhotoOnceViewerNote": {
+    "description": "Pie del visor mientras se mira una foto de ver una vez."
+  },
+  "chatPhotoOnceLabel": "Foto de ver una vez",
+  "@chatPhotoOnceLabel": {
+    "description": "Título del sobre cerrado que ocupa el sitio de la foto en el hilo."
+  },
+  "chatPhotoOnceOpenedAt": "Abierta a las {time}",
+  "@chatPhotoOnceOpenedAt": {
+    "description": "Estado del sobre para quien la mandó, una vez abierta. {time} es una hora tipo 23:14.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoOnceOpenedGone": "Abierta. Ya no está.",
+  "@chatPhotoOnceOpenedGone": {
+    "description": "Estado del sobre para quien la recibió y ya la abrió."
+  },
+  "chatPhotoOnceExpired": "Caducada sin abrir",
+  "@chatPhotoOnceExpired": {
+    "description": "Estado del sobre cuando pasaron las 24 h y nadie la abrió."
+  },
+  "chatPhotoOnceUnopened": "Sin abrir",
+  "@chatPhotoOnceUnopened": {
+    "description": "Estado del sobre para quien la mandó mientras el otro no la abre."
+  },
+  "chatPhotoOnceTapToOpen": "Se abre una vez y desaparece",
+  "@chatPhotoOnceTapToOpen": {
+    "description": "Estado del sobre para quien la recibe y todavía puede abrirla."
+  },
+  "chatPhotoOnceSecondsLeft": "Quedan {n} segundos",
+  "@chatPhotoOnceSecondsLeft": {
+    "description": "Lo que dice el reloj de la foto de ver una vez a un lector de pantalla. En la pastilla se ve \"10s\", que es lo que cabe; hablado hay que decirlo con palabras.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filterNormal": "Normal",
+  "@filterNormal": {
+    "description": "Nombre del filtro sin efecto, en el carrusel de la camara propia (S70)."
+  },
+  "filterByn": "Blanco y negro",
+  "@filterByn": {
+    "description": "Filtro de imagen: escala de grises."
+  },
+  "filterContraste": "Alto contraste",
+  "@filterContraste": {
+    "description": "Filtro de imagen: contraste elevado."
+  },
+  "filterVintage": "Vintage",
+  "@filterVintage": {
+    "description": "Filtro de imagen: aire de foto de carrete antigua."
+  },
+  "filterSepia": "Sepia",
+  "@filterSepia": {
+    "description": "Filtro de imagen: tono sepia."
+  },
+  "filterCalido": "Calido",
+  "@filterCalido": {
+    "description": "Filtro de imagen: tonos calidos (rojo/amarillo)."
+  },
+  "filterFrio": "Frio",
+  "@filterFrio": {
+    "description": "Filtro de imagen: tonos frios (azul)."
+  },
+  "filterSaturado": "Saturado",
+  "@filterSaturado": {
+    "description": "Filtro de imagen: color mas intenso."
+  },
+  "filterVinieta": "Vineta",
+  "@filterVinieta": {
+    "description": "Filtro de imagen: bordes oscurecidos."
+  },
+  "filterOrejas": "Orejas",
+  "@filterOrejas": {
+    "description": "Filtro de realidad aumentada: orejas de gato sobre la cara detectada."
+  },
+  "filterCorazones": "Corazones",
+  "@filterCorazones": {
+    "description": "Filtro de realidad aumentada: corazones sobre los ojos."
+  },
+  "filterGafas": "Gafas de sol",
+  "@filterGafas": {
+    "description": "Filtro de realidad aumentada: gafas de sol dibujadas sobre los ojos."
+  },
+  "filterFlores": "Flores",
+  "@filterFlores": {
+    "description": "Filtro de realidad aumentada: diadema de florecillas sobre la frente."
+  },
+  "filterCorona": "Corona",
+  "@filterCorona": {
+    "description": "Filtro de realidad aumentada: corona dorada sobre la cabeza."
+  },
+  "filterComic": "Comic",
+  "@filterComic": {
+    "description": "Filtro de estilo: contraste y color muy subidos, vineta y grano; la foto entera cambia de aspecto."
+  },
+  "filterNeon": "Neon",
+  "@filterNeon": {
+    "description": "Filtro de estilo: duotono violeta y cian con halo de luz."
+  },
+  "filterSueno": "Sueno",
+  "@filterSueno": {
+    "description": "Filtro de estilo: pastel suave con halo y grano."
+  },
+  "filterAureola": "Aureola",
+  "cameraNoMic": "El vídeo sale sin sonido: no se pudo usar el micrófono.",
+  "@cameraNoMic": {
+    "description": "Aviso al terminar de grabar cuando el micrófono no dejó entrar."
+  },
+  "@filterAureola": {
+    "description": "Filtro de realidad aumentada: aro de angel flotando sobre la cabeza."
+  },
+  "filterSombrero": "Chistera",
+  "@filterSombrero": {
+    "description": "Filtro de realidad aumentada: chistera apoyada en lo alto de la cabeza."
+  },
+  "filterAuriculares": "Cascos",
+  "@filterAuriculares": {
+    "description": "Filtro de realidad aumentada: auriculares de diadema sobre las orejas."
+  },
+  "filterPerro": "Perrito",
+  "@filterPerro": {
+    "description": "Filtro de realidad aumentada: orejas caidas, nariz y lengua de perro."
+  },
+  "filterGalleryTitle": "Más filtros",
+  "@filterGalleryTitle": {
+    "description": "Título de la galería que abre la burbuja del + al final del carrusel de filtros."
+  },
+  "filterGallerySubtitle": "Enciende los que quieras ver en el carrusel.",
+  "filterGalleryServer": "Se bajan del servidor (todavía no)",
+  "cameraFilterUnavailable": "Este filtro no esta disponible aqui: se manda la foto sin efecto.",
+  "@cameraFilterUnavailable": {
+    "description": "Aviso flotante cuando un filtro de realidad aumentada no puede aplicarse (web, o no se detecto ninguna cara) y la foto sale sin tocar."
+  },
+  "toastPhotoSendError": "No se pudo enviar la foto.",
+  "@toastPhotoSendError": {
+    "description": "Aviso flotante si falla el envío de una foto por el chat."
+  },
+  "toastPhotoOpenError": "No se pudo abrir la foto.",
+  "@toastPhotoOpenError": {
+    "description": "Aviso flotante si falla la apertura de una foto de ver una vez."
+  },
+  "cameraTitle": "Nueva foto",
+  "@cameraTitle": {
+    "description": "Cabecera de la pantalla de la cámara (S70)."
+  },
+  "cameraOpening": "Abriendo la cámara…",
+  "@cameraOpening": {
+    "description": "Mientras arranca el visor de la cámara."
+  },
+  "cameraNoHttps": "El navegador sólo da la cámara por HTTPS.",
+  "@cameraNoHttps": {
+    "description": "Por qué no hay visor en la web servida por HTTP. Misma limitación que la geolocalización."
+  },
+  "cameraUnavailable": "Aquí no hay cámara disponible.",
+  "@cameraUnavailable": {
+    "description": "Por qué no hay visor cuando el aparato no tiene cámara."
+  },
+  "cameraBlocked": "El navegador tiene bloqueada la cámara. Permítela en el candado de la barra de direcciones.",
+  "@cameraBlocked": {
+    "description": "Por qué no hay visor cuando el permiso de cámara está denegado."
+  },
+  "cameraBusy": "La cámara no arranca: puede que la esté usando otro programa o que el sistema la tenga bloqueada.",
+  "@cameraBusy": {
+    "description": "Por qué no hay visor cuando el aparato está cogido por otra aplicación o pestaña."
+  },
+  "cameraNoFlash": "Esta cámara no tiene flash.",
+  "@cameraNoFlash": {
+    "description": "Aviso flotante al intentar encender el flash donde no lo hay."
+  },
+  "cameraNow": "Ahora",
+  "@cameraNow": {
+    "description": "Pastilla del conmutador de la cámara: hacer la foto en el momento."
+  },
+  "cameraGallery": "Galería",
+  "@cameraGallery": {
+    "description": "Pastilla del conmutador de la cámara: coger una foto ya hecha."
+  },
+  "publishQuestion": "¿Con qué mood?",
+  "@publishQuestion": {
+    "description": "Titular de S71: la rejilla de moods es obligatoria."
+  },
+  "shareTitle": "Compartir",
+  "@shareTitle": {
+    "description": "Botón que abre el menú de compartir del sistema con la tarjeta."
+  },
+  "sharePublishedTitle": "Publicada",
+  "@sharePublishedTitle": {
+    "description": "Cabecera de S73, la pantalla que cierra el flujo de la foto."
+  },
+  "shareCardFindMe": "¡Encuéntrame en moodi!",
+  "@shareCardFindMe": {
+    "description": "Reclamo de la tarjeta que se comparte en redes."
+  },
+  "shareCard24h": "24 h",
+  "@shareCard24h": {
+    "description": "Pastilla de la tarjeta: la foto caduca en 24 horas."
+  },
+  "@shareCopyLink": {
+    "description": "Destino de compartir: copiar el enlace al portapapeles."
+  },
+  "shareDownloaded": "Imagen descargada: súbela tú a tu historia",
+  "@shareDownloaded": {
+    "description": "Aviso cuando no se puede publicar directamente y la imagen acaba en Descargas."
+  },
+  "shareNoApp": "No tienes {app} en este móvil",
+  "@shareNoApp": {
+    "description": "Aviso cuando la app de destino no está instalada. {app} es una marca (Instagram, WhatsApp) o shareSomeApp.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSomeApp": "esa app",
+  "@shareSomeApp": {
+    "description": "Relleno de shareNoApp cuando no sabemos qué app era. Va dentro de la frase, en minúscula."
+  },
+  "shareError": "No se pudo compartir la tarjeta.",
+  "@shareError": {
+    "description": "Aviso flotante si falla el compartir."
+  },
+  "profileTitle": "Mi perfil",
+  "@profileTitle": {
+    "description": "Título de la pantalla de perfil propio."
+  },
+  "profileChooseMood": "Elige tu mood",
+  "@profileChooseMood": {
+    "description": "Pastilla del perfil propio cuando no hay mood activo; lleva a Home."
+  },
+  "editProfileTitle": "Editar perfil",
+  "@editProfileTitle": {
+    "description": "Título de la pantalla de editar perfil y fila de Ajustes que lleva a ella."
+  },
+  "fieldName": "Nombre",
+  "@fieldName": {
+    "description": "Etiqueta del campo de nombre al editar."
+  },
+  "fieldBio": "Descripción",
+  "@fieldBio": {
+    "description": "Etiqueta del campo de descripción al editar."
+  },
+  "fieldAge": "Edad",
+  "@fieldAge": {
+    "description": "Etiqueta del campo de edad al editar y de la tarjeta de edad de la ficha. El campo está bloqueado: la fecha de nacimiento no se cambia."
+  },
+  "editProfileAgeValue": "{age} años · {date}",
+  "@editProfileAgeValue": {
+    "description": "Valor del campo de edad: los años y la fecha de nacimiento ya formateada.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastProfileUpdated": "Perfil actualizado",
+  "@toastProfileUpdated": {
+    "description": "Aviso flotante tras guardar el perfil."
+  },
+  "photoSourceCamera": "Hacer una foto",
+  "@photoSourceCamera": {
+    "description": "Fila de la hoja que pregunta de dónde sale la foto."
+  },
+  "photoSourceGallery": "Elegir de la galería",
+  "@photoSourceGallery": {
+    "description": "Fila de la hoja que pregunta de dónde sale la foto."
+  },
+  "sectionHighlights": "Historias destacadas",
+  "@sectionHighlights": {
+    "description": "Encabezado de la fila de historias que se quedan en el perfil al caducar."
+  },
+  "sectionPhotosToday": "Tus fotos de hoy",
+  "@sectionPhotosToday": {
+    "description": "Encabezado de las historias vivas en el perfil propio."
+  },
+  "photosTodayNote": "Duran 24 h",
+  "@photosTodayNote": {
+    "description": "Nota a la derecha del encabezado de las fotos de hoy."
+  },
+  "storyNew": "Nueva",
+  "@storyNew": {
+    "description": "Círculo discontinuo para subir una historia nueva. Muy corto: va debajo de un círculo pequeño."
+  },
+  "storyHighlighted": "Destacada",
+  "@storyHighlighted": {
+    "description": "Pie del círculo de una historia caducada que se queda en el perfil."
+  },
+  "gridUpload": "Subir",
+  "@gridUpload": {
+    "description": "Hueco discontinuo de la rejilla de fotos de hoy."
+  },
+  "timeLeftMinutes": "{minutes} min",
+  "@timeLeftMinutes": {
+    "description": "Lo que le queda a una historia, en minutos. Va en una pastilla pequeña: cuanto más corto, mejor.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeLeftHours": "{hours} h",
+  "@timeLeftHours": {
+    "description": "Lo que le queda a una historia, en horas.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerStoryLive": "Historia · {left}",
+  "@viewerStoryLive": {
+    "description": "Cabecera del visor con una historia todavía viva. {left} es lo que le queda ('3 h').",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerStoryHighlighted": "Historia destacada",
+  "@viewerStoryHighlighted": {
+    "description": "Cabecera del visor con una historia caducada que sigue en el perfil."
+  },
+  "viewerProfilePhoto": "Foto de perfil",
+  "@viewerProfilePhoto": {
+    "description": "Cabecera del visor con una foto de la galería permanente."
+  },
+  "viewerLoadError": "No se pudo cargar la foto",
+  "@viewerLoadError": {
+    "description": "Cuando la imagen no carga dentro del visor."
+  },
+  "storyUnhighlight": "Quitar de destacadas",
+  "@storyUnhighlight": {
+    "description": "Botón del visor: que la historia se vaya al caducar."
+  },
+  "storyHighlight": "Destacar en mi perfil",
+  "@storyHighlight": {
+    "description": "Botón del visor: que la historia se quede en el perfil al caducar."
+  },
+  "toastStoryWillExpire": "Al caducar se irá a tu archivo",
+  "@toastStoryWillExpire": {
+    "description": "Aviso flotante al quitar una historia de destacadas."
+  },
+  "toastStoryKept": "Se quedará en tu perfil como destacada",
+  "@toastStoryKept": {
+    "description": "Aviso flotante al destacar una historia."
+  },
+  "storyMenuTitle": "Historia",
+  "@storyMenuTitle": {
+    "description": "Overline de la hoja que sale al mantener pulsada una historia en el perfil propio."
+  },
+  "storyUnhighlightExpiredHint": "Ya caducó: se borrará para siempre",
+  "@storyUnhighlightExpiredHint": {
+    "description": "Subtítulo de la fila 'Quitar de destacadas' cuando la historia ya caducó."
+  },
+  "highlightEmptyHint": "Este destacado se ha quedado sin historias.",
+  "@highlightEmptyHint": {
+    "description": "Toast al tocar un destacado agrupado cuyas fotos ya no existen."
+  },
+  "highlightEditTitle": "Editar destacado",
+  "@highlightEditTitle": {
+    "description": "Título de la hoja para renombrar un destacado, elegir sus historias o borrarlo."
+  },
+  "highlightEditScreenTitle": "Editar",
+  "@highlightEditScreenTitle": {
+    "description": "Título centrado de la cabecera de EditarDestacadoScreen (pantalla completa)."
+  },
+  "highlightTabSelected": "Seleccionado",
+  "@highlightTabSelected": {
+    "description": "Pestaña de EditarDestacadoScreen con las historias que ya lleva el destacado."
+  },
+  "highlightTabStories": "Historias",
+  "@highlightTabStories": {
+    "description": "Pestaña de EditarDestacadoScreen con el resto de historias destacadas del usuario, para añadir."
+  },
+  "highlightNameHint": "Nombre del destacado",
+  "@highlightNameHint": {
+    "description": "Hint del campo de nombre de un destacado."
+  },
+  "highlightChooseLabel": "Elige las historias",
+  "@highlightChooseLabel": {
+    "description": "Overline de la rejilla de historias que se pueden meter en el destacado."
+  },
+  "highlightNoStories": "Todavía no tienes historias destacadas para agrupar.",
+  "@highlightNoStories": {
+    "description": "La rejilla de elegir historias de un destacado, sin nada que elegir."
+  },
+  "highlightDelete": "Eliminar el destacado (las historias se quedan)",
+  "@highlightDelete": {
+    "description": "Menú del destacado (pulsación larga en el perfil): borra la CARPETA, no las fotos. El rótulo lo dice en voz alta porque el anterior (\"Eliminar historia destacada\") hacía pensar que se perdía la historia y la gente no se atrevía a tocarlo."
+  },
+  "highlightArchive": "Archivar el destacado (se quita del perfil)",
+  "@highlightArchive": {
+    "description": "Menú del destacado: lo quita de la fila del perfil sin borrar nada (se guarda con su nombre y sus historias). Opera sobre la carpeta entera, no sobre una historia."
+  },
+  "highlightSendTo": "Enviar a...",
+  "@highlightSendTo": {
+    "description": "Opción del menú de un destacado y título de la hoja para elegir a qué chat de moodi mandarlo."
+  },
+  "highlightSendToEmpty": "Todavía no tienes ningún chat ni grupo abierto",
+  "@highlightSendToEmpty": {
+    "description": "Aviso al tocar Enviar a... sin ningún chat abierto."
+  },
+  "highlightSendMessage": "Mira mi destacado \"{nombre}\" en mi perfil",
+  "@highlightSendMessage": {
+    "description": "Mensaje que se manda a un chat o a un grupo al enviar un destacado. Sin enlace: moodi no tiene páginas web.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "@highlightCopyLink": {
+    "description": "Opción del menú de un destacado para copiar su enlace público."
+  },
+  "@highlightShowQr": {
+    "description": "Opción del menú de un destacado y título del diálogo con el QR de su enlace."
+  },
+  "@highlightShareExternal": {
+    "description": "Opción del menú de un destacado para compartirlo fuera de moodi (hoja del sistema)."
+  },
+  "highlightEditCover": "Editar portada",
+  "@highlightEditCover": {
+    "description": "Enlace dentro de Editar destacado para elegir qué foto hace de portada del círculo."
+  },
+  "highlightDoneButton": "Listo",
+  "@highlightDoneButton": {
+    "description": "Botón para guardar y cerrar la hoja de editar un destacado."
+  },
+  "toastHighlightArchived": "Destacado archivado",
+  "@toastHighlightArchived": {
+    "description": "Confirmación al archivar un destacado."
+  },
+  "toastHighlightSent": "Enviado",
+  "@toastHighlightSent": {
+    "description": "Confirmación al mandar un destacado por chat."
+  },
+  "toastLinkCopied": "Enlace copiado",
+  "@toastLinkCopied": {
+    "description": "Aviso flotante al copiar el enlace al portapapeles."
+  },
+  "highlightAddTitle": "Añadir a un destacado",
+  "@highlightAddTitle": {
+    "description": "Título de la hoja para elegir a qué destacado agrupado se añade una historia, y fila del menú de una historia que abre esa hoja."
+  },
+  "highlightNewOne": "Crear destacado nuevo",
+  "@highlightNewOne": {
+    "description": "Opción para crear un destacado nuevo desde la hoja de 'Añadir a un destacado'."
+  },
+  "highlightNewTitle": "Nuevo destacado",
+  "@highlightNewTitle": {
+    "description": "Título de la hoja para ponerle nombre a un destacado nuevo."
+  },
+  "toastHighlightSaved": "Destacado guardado.",
+  "@toastHighlightSaved": {
+    "description": "Toast al crear o editar un destacado con éxito."
+  },
+  "toastHighlightDeleted": "Destacado borrado",
+  "@toastHighlightDeleted": {
+    "description": "Toast al borrar un destacado agrupado (las historias siguen en el perfil)."
+  },
+  "toastHighlightError": "No se pudo guardar el destacado.",
+  "@toastHighlightError": {
+    "description": "Toast de error al crear, editar o borrar un destacado."
+  },
+  "toastHighlightAlready": "Esa historia ya está en ese destacado.",
+  "@toastHighlightAlready": {
+    "description": "Toast al intentar añadir una historia a un destacado que ya la tiene."
+  },
+  "musicAskTitle": "¿Le pones música?",
+  "@musicAskTitle": {
+    "description": "Título de la hoja que pregunta, al publicar una historia, si se le quiere añadir música de fondo."
+  },
+  "musicAskBody": "Música libre de derechos, de la biblioteca de Pixabay. Es opcional.",
+  "@musicAskBody": {
+    "description": "Cuerpo de la hoja que pregunta si se añade música a la historia."
+  },
+  "musicAskYes": "Buscar canción",
+  "@musicAskYes": {
+    "description": "Botón que abre el buscador de música de Pixabay."
+  },
+  "musicAskNo": "Publicar sin música",
+  "@musicAskNo": {
+    "description": "Botón para seguir publicando la historia sin música."
+  },
+  "musicPickerTitle": "Música para tu historia",
+  "@musicPickerTitle": {
+    "description": "Título del buscador de canciones de Pixabay Music."
+  },
+  "musicSearchHint": "Busca una canción",
+  "@musicSearchHint": {
+    "description": "Hint del campo de búsqueda del buscador de música."
+  },
+  "musicSearchEmpty": "Sin resultados. Prueba con otra palabra.",
+  "@musicSearchEmpty": {
+    "description": "El buscador de música, sin resultados para lo que se ha escrito."
+  },
+  "musicSearchError": "No se pudo buscar música ahora mismo.",
+  "@musicSearchError": {
+    "description": "Error de red o de la API al buscar canciones en Pixabay."
+  },
+  "musicNotConfigured": "La música todavía no está disponible: falta configurar la clave de Pixabay.",
+  "@musicNotConfigured": {
+    "description": "Aviso cuando no hay PIXABAY_API_KEY configurada al compilar la app."
+  },
+  "musicTrimStart": "Empieza en",
+  "@musicTrimStart": {
+    "description": "Etiqueta del deslizador de segundo de inicio del fragmento de música."
+  },
+  "musicTrimLength": "Dura",
+  "@musicTrimLength": {
+    "description": "Etiqueta del deslizador de duración del fragmento de música (15-30 s)."
+  },
+  "musicPlayPreview": "Escuchar el fragmento",
+  "@musicPlayPreview": {
+    "description": "Botón para previsualizar el fragmento de música elegido."
+  },
+  "musicStopPreview": "Parar",
+  "@musicStopPreview": {
+    "description": "Botón para parar la vista previa de música que está sonando."
+  },
+  "musicPreviewError": "No se pudo reproducir esa canción.",
+  "@musicPreviewError": {
+    "description": "Error al intentar escuchar la vista previa de una canción de Pixabay."
+  },
+  "musicAttach": "Añadir a la historia",
+  "@musicAttach": {
+    "description": "Botón que confirma el fragmento de música elegido y lo adjunta a la historia."
+  },
+  "musicChangeSong": "Cambiar de canción",
+  "@musicChangeSong": {
+    "description": "Botón para volver al buscador desde la pantalla de recorte."
+  },
+  "storyRemoveForeverTitle": "¿Quitarla de destacadas?",
+  "@storyRemoveForeverTitle": {
+    "description": "Título de la hoja de confirmación al quitar de destacadas una historia ya caducada."
+  },
+  "storyRemoveForeverBody": "Esta historia ya caducó: lo único que la mantiene en tu perfil es estar destacada. Si la quitas, se borra para siempre y no se puede recuperar.",
+  "@storyRemoveForeverBody": {
+    "description": "Cuerpo de esa hoja: explica que quitar la destacada de una caducada es borrarla."
+  },
+  "storyRemoveForeverConfirm": "Quitar y borrar",
+  "@storyRemoveForeverConfirm": {
+    "description": "Botón rojo que confirma quitar de destacadas una historia caducada, o sea borrarla."
+  },
+  "toastStoryRemovedForever": "Historia borrada para siempre",
+  "@toastStoryRemovedForever": {
+    "description": "Aviso flotante tras quitar de destacadas una historia ya caducada."
+  },
+  "toastStoryHighlightError": "No se pudo cambiar. Reintenta.",
+  "@toastStoryHighlightError": {
+    "description": "Aviso flotante si falla destacar o quitar de destacadas."
+  },
+  "makeMainPhoto": "Hacer foto principal",
+  "@makeMainPhoto": {
+    "description": "Botón del visor: que esa foto de galería sea el avatar."
+  },
+  "toastMainPhoto": "Ya es tu foto principal",
+  "@toastMainPhoto": {
+    "description": "Aviso flotante al cambiar la foto principal."
+  },
+  "toastPhotoDeleted": "Foto eliminada",
+  "@toastPhotoDeleted": {
+    "description": "Aviso flotante al borrar una foto."
+  },
+  "toastPhotoDeleteError": "No se pudo eliminar.",
+  "@toastPhotoDeleteError": {
+    "description": "Aviso flotante si falla el borrado de la foto."
+  },
+  "toastUploadingPhoto": "Subiendo la foto…",
+  "@toastUploadingPhoto": {
+    "description": "Aviso flotante mientras se sube la foto."
+  },
+  "toastStoryPublished": "Historia publicada · a las 24 h pasa al archivo",
+  "@toastStoryPublished": {
+    "description": "Aviso flotante tras publicar una historia desde el perfil. A las 24 h la historia no desaparece: pasa al archivo, y el aviso lo dice."
+  },
+  "toastPhotoAdded": "Foto añadida",
+  "@toastPhotoAdded": {
+    "description": "Aviso flotante tras subir una foto de galería."
+  },
+  "toastPhotoUploadError": "No se pudo subir la foto.",
+  "@toastPhotoUploadError": {
+    "description": "Aviso flotante si falla la subida."
+  },
+  "toastCameraOpenError": "No se pudo abrir la cámara.",
+  "@toastCameraOpenError": {
+    "description": "Aviso flotante si el selector de fotos no arranca (web sin cámara o sin permiso)."
+  },
+  "toastPhotoTakeError": "No se pudo hacer la foto.",
+  "@toastPhotoTakeError": {
+    "description": "Aviso flotante si el disparador falla."
+  },
+  "toastGalleryError": "No se pudo abrir la galería.",
+  "@toastGalleryError": {
+    "description": "Aviso flotante si no se puede abrir la galería."
+  },
+  "toastPublishError": "No se pudo publicar la foto.",
+  "@toastPublishError": {
+    "description": "Aviso flotante si falla la publicación de la historia."
+  },
+  "photoErrorSignIn": "Necesitas iniciar sesión.",
+  "@photoErrorSignIn": {
+    "description": "Error de subida: no hay sesión."
+  },
+  "photoErrorType": "Ese fichero no es una foto (JPG, PNG o WebP).",
+  "@photoErrorType": {
+    "description": "Error de subida: el tipo de fichero no vale. Las siglas no se traducen."
+  },
+  "photoErrorSize": "La foto pesa demasiado (máximo 8 MB).",
+  "@photoErrorSize": {
+    "description": "Error de subida: la foto pasa del tope de 8 MB que exigen las reglas de Storage."
+  },
+  "photoErrorOneTimeSize": "La foto pesa demasiado para enviarla de ver una vez.",
+  "@photoErrorOneTimeSize": {
+    "description": "Error al enviar una foto de \"ver una vez\" por el chat: esas van dentro de una callable y el tope es más bajo (4 MB)."
+  },
+  "photoErrorPermission": "No tienes permiso para subir esa foto.",
+  "@photoErrorPermission": {
+    "description": "Error de subida: el servidor devolvió 403."
+  },
+  "storyMine": "Tu historia",
+  "@storyMine": {
+    "description": "Pie del visor de historias cuando la historia es tuya: ni corazón ni respuesta."
+  },
+  "storyMineLeft": "Tu historia · {left}",
+  "@storyMineLeft": {
+    "description": "Igual que storyMine con lo que le queda de vida. {left} viene ya escrito (storyLeftMinutes/Hours/storyExpired).",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "storyViewersHint": "Visto por",
+  "@storyViewersHint": {
+    "description": "Pista junto a la flecha hacia arriba en tu propia historia: deslizar enseña quién la ha visto."
+  },
+  "storyViewersTitle": "Visto por",
+  "@storyViewersTitle": {
+    "description": "Título de la hoja con la lista de quién ha visto tu historia."
+  },
+  "storyViewersEmpty": "Todavía no la ha visto nadie.",
+  "@storyViewersEmpty": {
+    "description": "La hoja de vistas de tu historia, sin nadie todavía."
+  },
+  "storyLikesTitle": "Me gusta",
+  "@storyLikesTitle": {
+    "description": "Sección del panel de estadísticas con quién le ha dado me gusta a tu historia."
+  },
+  "storyLikesEmpty": "Todavía no le ha dado me gusta nadie.",
+  "storyStatsError": "No se ha podido cargar. Inténtalo más tarde.",
+  "@storyStatsError": {
+    "description": "Panel de estadisticas: la lista de vistas o me gusta ha fallado al cargar."
+  },
+  "storyStatsNoAnswer": "No ha llegado la lista. Comprueba la conexión.",
+  "@storyStatsNoAnswer": {
+    "description": "Panel de estadisticas: la lista no ha llegado en 8 s; se deja de girar el cargador."
+  },
+  "@storyLikesEmpty": {
+    "description": "La sección de me gusta de tu historia, sin nadie todavía."
+  },
+  "storyLikeGive": "Me gusta esta historia",
+  "@storyLikeGive": {
+    "description": "Accesibilidad del corazón del visor que da me gusta a la historia (no al perfil)."
+  },
+  "storyLikeRemove": "Quitar el me gusta de esta historia",
+  "@storyLikeRemove": {
+    "description": "Accesibilidad del corazón del visor cuando ya le has dado me gusta a la historia."
+  },
+  "storyStatsSettings": "Ajustes de la historia",
+  "@storyStatsSettings": {
+    "description": "Accesibilidad del icono de ajustes del panel de estadísticas de tu historia."
+  },
+  "storyStatsForward": "Reenviar",
+  "@storyStatsForward": {
+    "description": "Accesibilidad de la flecha de reenviar de una fila del panel de estadísticas."
+  },
+  "storyStatsSoon": "Disponible próximamente",
+  "@storyStatsSoon": {
+    "description": "Aviso flotante de lo que el panel de estadísticas todavía no hace (ajustes, reenviar)."
+  },
+  "storyStatsDeleteTitle": "¿Borrar esta historia?",
+  "@storyStatsDeleteTitle": {
+    "description": "Título de la confirmación de borrado desde el panel de estadísticas."
+  },
+  "storyStatsDeleteBody": "Se borra para siempre: desaparece de tu perfil y de quien todavía no la haya visto.",
+  "@storyStatsDeleteBody": {
+    "description": "Cuerpo de la confirmación de borrado de una historia desde el panel de estadísticas."
+  },
+  "storyExpired": "caducada",
+  "@storyExpired": {
+    "description": "Lo que le queda a una historia cuando ya no le queda nada. Va detrás de 'Tu historia · ', en minúscula."
+  },
+  "storyLeftMinutes": "quedan {minutes} min",
+  "@storyLeftMinutes": {
+    "description": "Lo que le queda a tu historia, en minutos. Va detrás de 'Tu historia · ', en minúscula.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "storyLeftHours": "quedan {hours} h",
+  "@storyLeftHours": {
+    "description": "Lo que le queda a tu historia, en horas. Va detrás de 'Tu historia · ', en minúscula.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "storyReplyHint": "Responder a {name}…",
+  "@storyReplyHint": {
+    "description": "Pista de la barra de respuesta del visor de historias.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyReplyNeedsMood": "Para escribirle, primero tenéis que conectar.",
+  "@storyReplyNeedsMood": {
+    "description": "Aviso al responder a una historia de alguien con quien no hay conversación abierta."
+  },
+  "storyMenuReport": "Denunciar esta historia",
+  "@storyMenuReport": {
+    "description": "Fila del menú ⋯ del visor de historias: denunciar la foto que se está viendo."
+  },
+  "storyMenuProfileOptions": "Más opciones del perfil",
+  "storyOpenProfile": "Ver el perfil de {name}",
+  "@storyOpenProfile": {
+    "description": "Etiqueta accesible del avatar y el nombre en la cabecera del visor de historias: abre la ficha.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@storyMenuProfileOptions": {
+    "description": "Fila del menú ⋯ del visor de historias que lleva a la hoja de silenciar, reportar y bloquear el perfil."
+  },
+  "storyA11yMenu": "Más opciones de la historia",
+  "@storyA11yMenu": {
+    "description": "Etiqueta de accesibilidad del boton ⋯ del visor de historias."
+  },
+  "storyA11yClose": "Cerrar la historia",
+  "@storyA11yClose": {
+    "description": "Etiqueta de accesibilidad de la X del visor de historias."
+  },
+  "toastReplySent": "Respuesta enviada",
+  "@toastReplySent": {
+    "description": "Aviso flotante tras responder a una historia."
+  },
+  "toastReplyError": "No se pudo enviar la respuesta.",
+  "@toastReplyError": {
+    "description": "Aviso flotante si falla la respuesta a una historia."
+  },
+  "agoNow": "ahora mismo",
+  "@agoNow": {
+    "description": "Cuándo se publicó algo, hace menos de un minuto. Va dentro de una línea de datos, en minúscula."
+  },
+  "agoMinutes": "hace {minutes} min",
+  "@agoMinutes": {
+    "description": "Cuándo se publicó algo, en minutos. En minúscula.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "hace {hours} h",
+  "@agoHours": {
+    "description": "Cuándo se publicó algo, en horas. En minúscula.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "heartsTitle": "Corazones",
+  "@heartsTitle": {
+    "description": "Título de la bandeja de corazones (S12). Es ANÓNIMA: aquí nunca sale un nombre."
+  },
+  "heartsToday": "corazones hoy",
+  "@heartsToday": {
+    "description": "Etiqueta bajo el número grande de la cabecera rosa. Siempre en plural, va debajo de la cifra."
+  },
+  "heartsTotal": "totales",
+  "@heartsTotal": {
+    "description": "Etiqueta bajo el número pequeño de la cabecera rosa: corazones recibidos en total."
+  },
+  "heartsEmptyTitle": "Aún no tienes corazones",
+  "@heartsEmptyTitle": {
+    "description": "Estado vacío de la bandeja de corazones."
+  },
+  "heartsEmptyBody": "Aparecen cuando alguien te lo envía, con su nombre.",
+  "@heartsEmptyBody": {
+    "description": "Vacío de la pantalla de corazones. Decía \"Sin nombre: sólo el corazón\" y era MENTIRA desde que el dueño pidió ver quién los da: los nuevos llevan nombre. De los antiguos no dice nada a propósito —en el vacío no hay ninguno— y su caso lo cuenta heartsLegacyRow."
+  },
+  "heartsAnonRow": "Un corazón de antes, sin nombre",
+  "@heartsAnonRow": {
+    "description": "Un corazón de los ANTIGUOS, sin nombre porque se dio cuando la app prometía anonimato. Antes decía \"Alguien te ha enviado un corazón\", que hoy se lee como que ninguno tiene nombre."
+  },
+  "heartsCountRow": "{count, plural, =1{1 corazón} other{{count} corazones}}",
+  "@heartsCountRow": {
+    "description": "Fila resumen de un día pasado: cuántos corazones cayeron.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "heartsMoreRow": "{count, plural, =1{1 corazón más} other{{count} corazones más}}",
+  "@heartsMoreRow": {
+    "description": "Fila que agrupa los corazones de hoy que no caben sueltos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "heartsNightSummary": "{day} por la noche",
+  "@heartsNightSummary": {
+    "description": "Resumen de un día en el que todos los corazones cayeron de noche. {day} es el día de la semana ya traducido.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "heartsBetween": "entre las {from} y las {to}",
+  "@heartsBetween": {
+    "description": "Franja horaria de un grupo de corazones. {from} y {to} son horas tipo 23:15.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "heartsDayHeading": "{day} {dayNumber} de {month}",
+  "@heartsDayHeading": {
+    "description": "Encabezado de un día pasado de la bandeja. Se pinta en MAYÚSCULAS, así que la caja de {day} y {month} da igual.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "dayNumber": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "toastHeartSent": "¡Corazón enviado!",
+  "@toastHeartSent": {
+    "description": "Aviso flotante al dar un corazón desde Cerca o desde la ficha."
+  },
+  "toastHeartSentPlain": "Corazón enviado",
+  "@toastHeartSentPlain": {
+    "description": "Igual pero desde el visor de historias, donde el tono es más sobrio y no lleva exclamación."
+  },
+  "toastHeartRemoved": "Corazón retirado",
+  "@toastHeartRemoved": {
+    "description": "Aviso flotante al quitar un corazón."
+  },
+  "toastHeartError": "No se pudo actualizar el corazón.",
+  "@toastHeartError": {
+    "description": "Aviso flotante si falla dar o quitar el corazón."
+  },
+  "settingsTitle": "Ajustes",
+  "@settingsTitle": {
+    "description": "Título de la pantalla de ajustes."
+  },
+  "settingsSectionAccount": "Cuenta",
+  "@settingsSectionAccount": {
+    "description": "Encabezado del bloque de cuenta en Ajustes."
+  },
+  "settingsSectionPrivacy": "Privacidad",
+  "@settingsSectionPrivacy": {
+    "description": "Encabezado del bloque de privacidad en Ajustes."
+  },
+  "settingsSectionAbout": "Sobre moodi",
+  "@settingsSectionAbout": {
+    "description": "Encabezado del bloque legal y de ayuda en Ajustes."
+  },
+  "settingsNotifications": "Notificaciones",
+  "@settingsNotifications": {
+    "description": "Fila y título de las preferencias de avisos."
+  },
+  "settingsBlockedUsers": "Usuarios bloqueados",
+  "@settingsBlockedUsers": {
+    "description": "Fila y título de la lista de bloqueados."
+  },
+  "settingsHideProfile": "Ocultar mi perfil",
+  "@settingsHideProfile": {
+    "description": "Interruptor de visibilidad. Ojo: está invertido respecto al dato (visibility)."
+  },
+  "settingsHideProfileSubtitle": "Nadie te ve en Cerca y tú tampoco ves a nadie.",
+  "@settingsHideProfileSubtitle": {
+    "description": "Aclaración del interruptor de visibilidad: es recíproco."
+  },
+  "settingsShareLocation": "Compartir ubicación",
+  "@settingsShareLocation": {
+    "description": "Ya no es un interruptor: ubicación siempre activa, imprescindible para Cerca."
+  },
+  "settingsShareLocationSubtitle": "Imprescindible para que Cerca funcione. Siempre activo.",
+  "@settingsShareLocationSubtitle": {
+    "description": "Aclara por qué ya no se puede desactivar la ubicación."
+  },
+  "settingsBluetooth": "Detectar por Bluetooth",
+  "@settingsBluetooth": {
+    "description": "Ya no es un interruptor: detección por Bluetooth siempre activa."
+  },
+  "settingsBluetoothSubtitle": "Dentro de un local el GPS falla. El Bluetooth ve quién está contigo de verdad. Siempre activo.",
+  "@settingsBluetoothSubtitle": {
+    "description": "Por qué merece la pena el Bluetooth y por qué ya no se puede apagar."
+  },
+  "settingsLanguage": "Idioma",
+  "@settingsLanguage": {
+    "description": "Fila de Ajustes para cambiar el idioma de la app."
+  },
+  "settingsLanguageSystem": "El del teléfono",
+  "@settingsLanguageSystem": {
+    "description": "Opción por defecto del selector de idioma: seguir el idioma del sistema."
+  },
+  "settingsHelp": "Ayuda y contacto",
+  "@settingsHelp": {
+    "description": "Fila de Ajustes para pedir ayuda."
+  },
+  "settingsSignOut": "Cerrar sesión",
+  "@settingsSignOut": {
+    "description": "Fila de Ajustes para salir de la cuenta."
+  },
+  "settingsDeleteAccount": "Eliminar cuenta",
+  "@settingsDeleteAccount": {
+    "description": "Fila de Ajustes que lleva al borrado de cuenta. Se pinta en rojo."
+  },
+  "settingsVersion": "moodi {version}",
+  "@settingsVersion": {
+    "description": "Pie de Ajustes con la versión. 'moodi' no se traduce.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrefsWhen": "Avisarme cuando",
+  "@notifPrefsWhen": {
+    "description": "Encabezado del bloque de disparadores de aviso."
+  },
+  "notifPrefsIncoming": "Alguien me envía una solicitud de mood",
+  "@notifPrefsIncoming": {
+    "description": "Interruptor de aviso por solicitud de mood entrante."
+  },
+  "notifPrefsAccepted": "Aceptan mi solicitud de mood",
+  "@notifPrefsAccepted": {
+    "description": "Interruptor de aviso cuando aceptan tu solicitud."
+  },
+  "notifPrefsMessage": "Recibo un mensaje",
+  "@notifPrefsMessage": {
+    "description": "Interruptor de aviso por mensaje nuevo."
+  },
+  "notifPrefsExpiring": "Mi mood está a punto de caducar",
+  "@notifPrefsExpiring": {
+    "description": "Interruptor de aviso antes de que caduque tu mood (8 h o al amanecer)."
+  },
+  "notifPrefsHow": "Cómo",
+  "@notifPrefsHow": {
+    "description": "Encabezado del bloque de sonido y vibración."
+  },
+  "notifPrefsSound": "Sonido",
+  "@notifPrefsSound": {
+    "description": "Interruptor de sonido."
+  },
+  "notifPrefsVibration": "Vibración",
+  "@notifPrefsVibration": {
+    "description": "Interruptor de vibración."
+  },
+  "notifPrefsSchedule": "Horario",
+  "@notifPrefsSchedule": {
+    "description": "Encabezado del bloque de franjas horarias."
+  },
+  "notifPrefsDndDay": "No molestar de día",
+  "@notifPrefsDndDay": {
+    "description": "Interruptor para callar los avisos en horario laboral."
+  },
+  "notifPrefsDndDaySubtitle": "Sin avisos entre las 09:00 y las 19:00.",
+  "@notifPrefsDndDaySubtitle": {
+    "description": "Franja concreta del 'No molestar de día'."
+  },
+  "blockedNotice": "No os veis en Cerca ni podéis escribiros. No saben que los has bloqueado.",
+  "@blockedNotice": {
+    "description": "Explicación en la cabecera de la lista de bloqueados."
+  },
+  "blockedEmptyTitle": "No has bloqueado a nadie",
+  "@blockedEmptyTitle": {
+    "description": "Estado vacío de la lista de bloqueados."
+  },
+  "blockedEmptyBody": "Aquí aparecerá quien bloquees.",
+  "@blockedEmptyBody": {
+    "description": "Cuerpo del estado vacío de bloqueados."
+  },
+  "blockedUnblock": "Desbloquear",
+  "@blockedUnblock": {
+    "description": "Botón de cada fila de la lista de bloqueados."
+  },
+  "deleteConfirmWord": "ELIMINAR",
+  "@deleteConfirmWord": {
+    "description": "Palabra que hay que teclear para poder borrar la cuenta. Se compara con lo que escribe el usuario en MAYÚSCULAS, así que la traducción tiene que ir en mayúsculas y sin acentos raros ni espacios."
+  },
+  "deleteTitle": "¿Seguro que quieres eliminar tu cuenta?",
+  "@deleteTitle": {
+    "description": "Titular de la pantalla de borrado."
+  },
+  "deleteSubtitle": "Esto no se puede deshacer.",
+  "@deleteSubtitle": {
+    "description": "Subtítulo del borrado: el borrado es real, no una baja lógica."
+  },
+  "deleteBulletProfile": "Se borran tu perfil, tu foto y tus moods.",
+  "@deleteBulletProfile": {
+    "description": "Consecuencia 1 del borrado."
+  },
+  "deleteBulletChats": "Se eliminan todas tus conversaciones.",
+  "@deleteBulletChats": {
+    "description": "Consecuencia 2 del borrado."
+  },
+  "deleteBulletFindable": "Nadie podrá volver a encontrarte con este perfil.",
+  "@deleteBulletFindable": {
+    "description": "Consecuencia 3 del borrado."
+  },
+  "deletePrompt": "Escribe {word} para confirmar",
+  "@deletePrompt": {
+    "description": "Instrucción encima del campo. {word} es deleteConfirmWord ya traducida.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteInputHint": "Escríbelo aquí",
+  "@deleteInputHint": {
+    "description": "Pista del campo de confirmación. NO puede ser la palabra pedida: parecería que ya está escrita."
+  },
+  "deleteReady": "Listo. El botón de abajo ya está activo.",
+  "@deleteReady": {
+    "description": "Aviso bajo el campo cuando la palabra es correcta."
+  },
+  "deleteNotReady": "El botón se activa al escribir la palabra.",
+  "@deleteNotReady": {
+    "description": "Aviso bajo el campo mientras la palabra no coincide."
+  },
+  "deleteButton": "Eliminar mi cuenta",
+  "@deleteButton": {
+    "description": "Botón rojo que borra la cuenta de verdad."
+  },
+  "legalTermsTitle": "Términos y condiciones",
+  "@legalTermsTitle": {
+    "description": "Título de la pantalla de términos y fila de Ajustes."
+  },
+  "legalPrivacyTitle": "Política de privacidad",
+  "@legalPrivacyTitle": {
+    "description": "Título de la pantalla de privacidad y fila de Ajustes."
+  },
+  "legalLastUpdated": "Última actualización: {date}",
+  "@legalLastUpdated": {
+    "description": "Fecha de la última revisión de los textos legales. {date} llega ya escrita desde legal_fuente.py.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toastMoodUpdated": "Mood actualizado",
+  "@toastMoodUpdated": {
+    "description": "Aviso flotante al poner un mood."
+  },
+  "toastMoodCleared": "Mood desactivado",
+  "@toastMoodCleared": {
+    "description": "Aviso flotante al quitarte el mood."
+  },
+  "toastMoodSaveError": "No se pudo guardar el mood.",
+  "@toastMoodSaveError": {
+    "description": "Aviso flotante si falla el guardado del mood."
+  },
+  "toastEstadoUpdated": "Mood actualizado",
+  "@toastEstadoUpdated": {
+    "description": "Aviso flotante al elegir una frase del catálogo de estados."
+  },
+  "toastEstadoSaveError": "No se pudo guardar el mood.",
+  "@toastEstadoSaveError": {
+    "description": "Aviso flotante si falla el guardado del estado."
+  },
+  "toastEstadoRemoveError": "No se pudo quitar el mood.",
+  "@toastEstadoRemoveError": {
+    "description": "Aviso flotante si falla el quitar el estado."
+  },
+  "toastRequestSent": "Solicitud de mood enviada",
+  "@toastRequestSent": {
+    "description": "Aviso flotante al enviar la solicitud de mood a alguien."
+  },
+  "toastRequestError": "No se pudo enviar la solicitud.",
+  "@toastRequestError": {
+    "description": "Aviso flotante si falla el envío de la solicitud."
+  },
+  "toastRequestWithdrawn": "Solicitud retirada",
+  "@toastRequestWithdrawn": {
+    "description": "Aviso flotante al retirar una solicitud de mood."
+  },
+  "toastRequestWithdrawError": "No se pudo retirar. Reintenta.",
+  "@toastRequestWithdrawError": {
+    "description": "Aviso flotante si falla la retirada de la solicitud."
+  },
+  "toastMessageSendError": "No se pudo enviar. Reintenta.",
+  "@toastMessageSendError": {
+    "description": "Aviso flotante si falla el envío de un mensaje. El texto se devuelve al campo."
+  },
+  "toastMuted": "Avisos silenciados",
+  "@toastMuted": {
+    "description": "Aviso flotante al silenciar a alguien."
+  },
+  "toastReportThanks": "Gracias. Lo revisaremos.",
+  "@toastReportThanks": {
+    "description": "Aviso flotante tras reportar un perfil."
+  },
+  "toastReportError": "No se pudo reportar. Reintenta.",
+  "@toastReportError": {
+    "description": "Aviso flotante si falla el reporte."
+  },
+  "toastBlocked": "Has bloqueado a {name}",
+  "@toastBlocked": {
+    "description": "Aviso flotante tras bloquear.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBlockError": "No se pudo bloquear. Reintenta.",
+  "@toastBlockError": {
+    "description": "Aviso flotante si falla el bloqueo."
+  },
+  "toastUnblockError": "No se pudo desbloquear.",
+  "@toastUnblockError": {
+    "description": "Aviso flotante si falla el desbloqueo."
+  },
+  "toastDeleteError": "No se pudo eliminar. Reintenta.",
+  "@toastDeleteError": {
+    "description": "Aviso flotante si falla el borrado de cuenta."
+  },
+  "toastHelp": "Escríbenos desde la web",
+  "@toastHelp": {
+    "description": "Aviso flotante de la fila de ayuda: de momento no hay formulario dentro de la app."
+  },
+  "homeFeaturedMoods": "Moods destacados",
+  "@homeFeaturedMoods": {
+    "description": "Cabecera de la sección de moods destacados de Home."
+  },
+  "homeFeaturedLive": "Lo que se lleva cerca de ti",
+  "@homeFeaturedLive": {
+    "description": "Nota de la cabecera cuando los destacados salen de la gente que hay cerca ahora mismo."
+  },
+  "homeFeaturedFallback": "Para empezar",
+  "@homeFeaturedFallback": {
+    "description": "Nota de la cabecera cuando no hay datos alrededor y se enseña la selección fija."
+  },
+  "homeFeaturedCount": "{count} ahora",
+  "@homeFeaturedCount": {
+    "description": "Cuánta gente de cerca lleva ese estado ahora mismo. Sólo se enseña a partir de dos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStoriesNear": "Historias cerca de ti",
+  "@homeStoriesNear": {
+    "description": "Cabecera de la tira de historias de Home."
+  },
+  "homeStoriesEmpty": "Nadie de aquí cerca ha publicado nada todavía.",
+  "@homeStoriesEmpty": {
+    "description": "Línea bajo la tira de historias cuando no hay ninguna."
+  },
+  "homeStoriesA11yAdd": "Publicar una historia",
+  "@homeStoriesA11yAdd": {
+    "description": "Etiqueta de accesibilidad del primer círculo de la tira."
+  },
+  "storyOnceA11y": "Historia de ver una vez de {name}",
+  "@storyOnceA11y": {
+    "description": "Etiqueta de accesibilidad del círculo de una historia de ver una vez.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyOnceSeen": "Vista",
+  "@storyOnceSeen": {
+    "description": "Pie del círculo de una historia de ver una vez ya abierta. Muy corto: va bajo un círculo."
+  },
+  "storyOnceOpenTitle": "Se ve una vez",
+  "@storyOnceOpenTitle": {
+    "description": "Título de la hoja que avisa antes de abrir una historia de ver una vez."
+  },
+  "storyOnceOpenBody": "Es la historia de {name} y sólo se ve una vez: al abrirla, se gasta.",
+  "@storyOnceOpenBody": {
+    "description": "Cuerpo de esa hoja.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyOnceOpenConfirm": "Verla ahora",
+  "@storyOnceOpenConfirm": {
+    "description": "Botón que confirma abrir una historia de ver una vez."
+  },
+  "storyOnceAlreadySeen": "Esa historia ya la has visto",
+  "@storyOnceAlreadySeen": {
+    "description": "Aviso flotante al tocar una historia de ver una vez que ya se abrió."
+  },
+  "storyOnceOpenError": "No se pudo abrir. Puede que ya no esté.",
+  "@storyOnceOpenError": {
+    "description": "Aviso flotante si falla abrir una historia de ver una vez."
+  },
+  "storyPublishTitle": "Publicar historia",
+  "@storyPublishTitle": {
+    "description": "Título de la hoja que elige qué clase de historia se publica."
+  },
+  "storyPublishNormal": "Historia normal",
+  "@storyPublishNormal": {
+    "description": "Primera opción de esa hoja."
+  },
+  "storyPublishNormalBody": "Dura 24 h y se puede ver las veces que quieran.",
+  "@storyPublishNormalBody": {
+    "description": "Subtítulo de la opción de historia normal."
+  },
+  "storyPublishOnce": "De ver una vez",
+  "@storyPublishOnce": {
+    "description": "Segunda opción de esa hoja."
+  },
+  "storyPublishOnceBody": "Cada persona la abre una vez y desaparece.",
+  "@storyPublishOnceBody": {
+    "description": "Subtítulo de la opción de ver una vez."
+  },
+  "toastStoryOncePublished": "Historia de ver una vez publicada",
+  "@toastStoryOncePublished": {
+    "description": "Aviso flotante tras publicar una historia de ver una vez."
+  },
+  "createMoodTitle": "Crea tu mood",
+  "@createMoodTitle": {
+    "description": "Título de la hoja de crear un mood propio."
+  },
+  "createMoodBody": "Hazte tu bola a medida y ponle tu frase. Lo verá quien te tenga cerca, tal y como lo escribas.",
+  "@createMoodBody": {
+    "description": "Subtítulo de la hoja de crear un mood propio: sólo la bola y la frase."
+  },
+  "createMoodPreview": "Así se verá",
+  "@createMoodPreview": {
+    "description": "Overline de la vista previa del mood propio."
+  },
+  "createMoodEmojiLabel": "Emoji",
+  "@createMoodEmojiLabel": {
+    "description": "Overline del campo del emoji."
+  },
+  "createMoodEmojiHint": "Toca uno de abajo o escribe el tuyo con el teclado.",
+  "@createMoodEmojiHint": {
+    "description": "Ayuda del campo del emoji: el teclado del sistema ya trae su propio selector."
+  },
+  "createMoodEmojiError": "Tiene que ser un emoji, y sólo uno.",
+  "@createMoodEmojiError": {
+    "description": "Error del campo del emoji."
+  },
+  "createMoodTextLabel": "Tu mood",
+  "@createMoodTextLabel": {
+    "description": "Overline del campo de la frase del mood propio."
+  },
+  "createMoodTextHint": "Cómo estás hoy",
+  "@createMoodTextHint": {
+    "description": "Pista del campo de la frase del mood propio."
+  },
+  "createMoodTextCount": "Quedan {count} caracteres",
+  "@createMoodTextCount": {
+    "description": "Cuántos caracteres quedan del tope del mood propio.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createMoodFamilyLabel": "De qué mood cuelga",
+  "@createMoodFamilyLabel": {
+    "description": "Overline del selector de familia del mood propio."
+  },
+  "createMoodFamilyHelp": "Un mood inventado no tiene color propio: hereda el del mood que elijas, y es el que decide quién te encuentra al filtrar.",
+  "@createMoodFamilyHelp": {
+    "description": "Ayuda del selector de familia: por qué hay que elegir uno de los seis."
+  },
+  "createMoodSave": "Usar este mood",
+  "@createMoodSave": {
+    "description": "Botón que guarda el mood propio."
+  },
+  "createMoodNeedsText": "Escribe tu frase para poder usarlo.",
+  "@createMoodNeedsText": {
+    "description": "Por qué «Usar este mood» está apagado cuando no hay frase escrita"
+  },
+  "estadosCreateOwn": "Crear «{texto}»",
+  "@estadosCreateOwn": {
+    "description": "Fila de la hoja de estados que ofrece inventarse el mood escrito en el buscador.",
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "toastMoodPropioSet": "Tu mood ya está puesto",
+  "@toastMoodPropioSet": {
+    "description": "Aviso flotante tras guardar un mood propio."
+  },
+  "toastMoodPropioError": "No se pudo guardar tu mood. Reintenta.",
+  "@toastMoodPropioError": {
+    "description": "Aviso flotante si falla guardar un mood propio."
+  },
+  "moodPeopleCount": "{count, plural, =1{1 persona con este mood} other{{count} personas con este mood}}",
+  "@moodPeopleCount": {
+    "description": "Lectura en voz alta del número que sale en cada pastilla de mood.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moodShortConocerGente": "Conocer",
+  "homeFeaturedUsed": "los más usados",
+  "homeZoneMoods": "Moods de la zona",
+  "@moodShortConocerGente": {
+    "description": "Etiqueta corta de 'Quiero conocer gente' para las pastillas en fila."
+  },
+  "@homeFeaturedUsed": {
+    "description": "Pie de la sección de moods destacados de la Home."
+  },
+  "@homeZoneMoods": {
+    "description": "Título de la tira de gente cercana en la Home."
+  },
+  "archiveTitle": "Archivo de historias",
+  "@archiveTitle": {
+    "description": "Titulo de la pantalla del archivo privado de historias y de su entrada en Ajustes."
+  },
+  "archiveTabArchive": "Archivo",
+  "@archiveTabArchive": {
+    "description": "Pestana del archivo: todas las historias pasadas, de la mas reciente a la mas antigua."
+  },
+  "archiveTabLikes": "Me gusta",
+  "@archiveTabLikes": {
+    "description": "Pestana del archivo: las historias ordenadas por los me gusta que recibieron."
+  },
+  "archiveTabCalendar": "Calendario",
+  "@archiveTabCalendar": {
+    "description": "Pestana del archivo: las historias por meses."
+  },
+  "archiveTabLocation": "Ubicación",
+  "@archiveTabLocation": {
+    "description": "Pestana del archivo: donde se publicaron las historias."
+  },
+  "archiveEmpty": "Aquí aparecerán tus historias cuando caduquen.",
+  "@archiveEmpty": {
+    "description": "Estado vacio del archivo: todavia no hay ninguna historia pasada."
+  },
+  "archiveEmptyNote": "No hace falta marcar nada: al caducar, todas tus historias se guardan aquí.",
+  "@archiveEmptyNote": {
+    "description": "Explica POR QUE el archivo puede estar vacio, para que no parezca un fallo."
+  },
+  "archiveLikesEmpty": "Todavía no guardamos los «me gusta» de tus historias.",
+  "@archiveLikesEmpty": {
+    "description": "Estado vacio de la pestana Me gusta cuando el dato aun no existe."
+  },
+  "archiveLikesEmptyNote": "En cuanto empecemos a contarlos, verás aquí tus historias con más me gusta.",
+  "@archiveLikesEmptyNote": {
+    "description": "Nota de la pestana Me gusta cuando el dato aun no existe."
+  },
+  "archiveLikesNone": "Ninguna de tus historias pasadas tiene «me gusta» todavía.",
+  "@archiveLikesNone": {
+    "description": "Estado vacio de la pestana Me gusta cuando el dato SI existe pero esta a cero."
+  },
+  "archiveLocationEmpty": "Todavía no guardamos la ubicación de tus historias.",
+  "@archiveLocationEmpty": {
+    "description": "Estado vacio de la pestana Ubicacion: moodi no guarda donde se publico cada historia."
+  },
+  "archiveLocationNote": "Al publicar una historia solo se guarda la foto, la fecha y el mood: nunca dónde estabas.",
+  "@archiveLocationNote": {
+    "description": "Explica que la ausencia de mapa es a proposito y no un fallo."
+  },
+  "archivePrivacy": "Solo tú puedes ver tu archivo. Tus historias caducadas se guardan aquí de forma privada.",
+  "@archivePrivacy": {
+    "description": "Pie de la pantalla del archivo. Vale para las cuatro pestanas."
+  },
+  "archiveMonthYear": "{month} de {year}",
+  "@archiveMonthYear": {
+    "description": "Pastilla de mes del calendario del archivo ('agosto de 2026').",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveDateShort": "{day}/{month}/{year}",
+  "@archiveDateShort": {
+    "description": "Fecha sobre la miniatura del archivo. Los tres trozos llegan ya con dos digitos.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveDayShort": "{weekday} {day}",
+  "@archiveDayShort": {
+    "description": "Dia sobre la miniatura del calendario del archivo ('lun 14'); el mes ya lo dice la pastilla.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "emojiTabFace": "Cara",
+  "@emojiTabFace": {
+    "description": "Pestaña del constructor de emoji: la forma de la cara."
+  },
+  "emojiTabSkin": "Color",
+  "@emojiTabSkin": {
+    "description": "Pestaña del creador de la bola: el color de la bola."
+  },
+  "emojiTabEyes": "Ojos",
+  "@emojiTabEyes": {
+    "description": "Pestaña del constructor de emoji: los ojos."
+  },
+  "emojiTabMouth": "Boca",
+  "@emojiTabMouth": {
+    "description": "Pestaña del constructor de emoji: la boca."
+  },
+  "emojiTabBackground": "Fondo",
+  "@emojiTabBackground": {
+    "description": "Pestaña del constructor de emoji: el degradado de detrás."
+  },
+  "emojiTabExtras": "Añadidos",
+  "@emojiTabExtras": {
+    "description": "Pestaña del constructor de emoji: gafas, corona, chispas..."
+  },
+  "emoji3dTabCaras": "Caras",
+  "@emoji3dTabCaras": {
+    "description": "Grupo del catálogo 3D: caras y emoticonos."
+  },
+  "emoji3dTabCorazones": "Corazones",
+  "@emoji3dTabCorazones": {
+    "description": "Grupo del catálogo 3D: corazones."
+  },
+  "emoji3dTabGestos": "Gestos",
+  "@emoji3dTabGestos": {
+    "description": "Grupo del catálogo 3D: manos, cuerpo y gente."
+  },
+  "emoji3dTabAnimales": "Animales",
+  "@emoji3dTabAnimales": {
+    "description": "Grupo del catálogo 3D: animales y bichos."
+  },
+  "emoji3dTabComida": "Comida",
+  "@emoji3dTabComida": {
+    "description": "Grupo del catálogo 3D: comida y bebida."
+  },
+  "emoji3dTabFiesta": "Fiesta",
+  "@emoji3dTabFiesta": {
+    "description": "Grupo del catálogo 3D: fiesta, música, juego y deporte."
+  },
+  "emoji3dTabCosas": "Cosas",
+  "@emoji3dTabCosas": {
+    "description": "Grupo del catálogo 3D: naturaleza, tiempo, viajes y objetos."
+  },
+  "emoji3dTabBola": "Bola",
+  "@emoji3dTabBola": {
+    "description": "Pestaña del selector: el creador de la bola por piezas."
+  },
+  "emojiRandom": "Sorpréndeme",
+  "@emojiRandom": {
+    "description": "Botón que compone un emoji al azar."
+  },
+  "emojiExtrasHint": "Hasta {count} a la vez.",
+  "@emojiExtrasHint": {
+    "description": "Tope de añadidos del emoji.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "misMoodsTitle": "Mis moods",
+  "@misMoodsTitle": {
+    "description": "Cabecera de la tira de moods propios guardados."
+  },
+  "misMoodsCount": "{count} de {max}",
+  "@misMoodsCount": {
+    "description": "Cuántos moods guardados hay, de cuántos caben.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "misMoodsSaveHint": "Se guardará en Mis moods para volver a ponértelo otro día.",
+  "@misMoodsSaveHint": {
+    "description": "Aviso, antes de guardar, de que el mood creado queda en el cajón."
+  },
+  "misMoodsFull": "Ya tienes {count} moods guardados: borra alguno para guardar este.",
+  "@misMoodsFull": {
+    "description": "Aviso de cajón lleno de moods propios.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "misMoodsDelete": "Borrar",
+  "@misMoodsDelete": {
+    "description": "Acción de borrar un mood guardado."
+  },
+  "misMoodsDeleteTitle": "¿Borrar este mood?",
+  "@misMoodsDeleteTitle": {
+    "description": "Título de la confirmación de borrado de un mood guardado."
+  },
+  "misMoodsDeleteBody": "«{texto}» desaparecerá de Mis moods. El que lleves puesto ahora no cambia.",
+  "@misMoodsDeleteBody": {
+    "description": "Cuerpo de la confirmación de borrado de un mood guardado.",
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "toastMiMoodDeleted": "Mood borrado",
+  "@toastMiMoodDeleted": {
+    "description": "Aviso de que el mood guardado se ha borrado."
+  },
+  "toastMiMoodError": "No se pudo guardar en Mis moods. Reintenta.",
+  "@toastMiMoodError": {
+    "description": "Aviso de que el cajón de moods no se pudo tocar."
+  },
+  "commonBack": "Volver",
+  "@commonBack": {
+    "description": "Etiqueta accesible de la flecha de volver."
+  },
+  "commonAdd": "Añadir",
+  "@commonAdd": {
+    "description": "Botón de confirmar en hojas que añaden algo."
+  },
+  "storyEditorText": "Texto",
+  "storyEditorSticker": "Stickers",
+  "storyEditorMusic": "Música",
+  "storyEditorDraw": "Dibujar",
+  "storyEditorVeil": "Velo",
+  "storyEditorDone": "Listo",
+  "storyEditorCaption": "Añade una descripción...",
+  "@storyEditorCaption": {
+    "description": "Marcador del campo de descripción del editor de historia."
+  },
+  "storyEditorSend": "Compartir",
+  "storyEditorAudience": "Tu historia",
+  "storyEditorFlattenError": "No se pudieron pegar los adornos: se publica la foto tal cual.",
+  "@storyEditorFlattenError": {
+    "description": "Aviso cuando no se puede aplanar la foto con sus adornos."
+  },
+  "storyLocationHint": "¿Dónde estás?",
+  "storyTextHint": "Escribe algo",
+  "storyTextSize": "Tamaño de letra",
+  "storyTextColor": "Color",
+  "storyTextAlign": "Alineación",
+  "storyTextHighlight": "Resaltado",
+  "storyTextEffects": "Efectos",
+  "storyTextEffectNone": "Normal",
+  "storyTextEffectShadow": "Sombra",
+  "storyTextEffectNeon": "Neón",
+  "storyTextEffectOutline": "Contorno",
+  "storyTextMention": "Mencionar",
+  "storyTextLocation": "Ubicación",
+  "musicTabForYou": "Para ti",
+  "musicTabTrending": "Del momento",
+  "musicTabSaved": "Guardadas",
+  "musicTabMoodi": "De moodi",
+  "musicSave": "Guardar canción",
+  "musicUnsave": "Quitar de guardadas",
+  "musicSavedEmpty": "Aún no has guardado ninguna canción. Toca el marcador de una para guardarla.",
+  "musicStickerNone": "Sin sticker",
+  "musicStickerNoneHint": "Suena, pero no se ve",
+  "musicStickerVinyl": "Vinilo",
+  "musicStickerCover": "Portada",
+  "musicStickerCard": "Tarjeta",
+  "musicStickerLyrics": "Solo música",
+  "musicNone": "Sin música",
+  "musicRestore": "Poner música",
+  "musicFragmentSeconds": "{n} segundos",
+  "@musicFragmentSeconds": {
+    "description": "Etiqueta accesible del botón redondo de duración del fragmento.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "musicTrimHint": "Del segundo {desde} al {hasta}",
+  "@musicTrimHint": {
+    "description": "Pie de la onda de audio: qué trozo de la canción está elegido.",
+    "placeholders": {
+      "desde": {
+        "type": "int"
+      },
+      "hasta": {
+        "type": "int"
+      }
+    }
+  },
+  "musicCatalogOffline": "El catálogo no responde: estas son las canciones de moodi.",
+  "@musicCatalogOffline": {
+    "description": "Pie de la lista cuando el catálogo de música no responde."
+  },
+  "musicCatalogCached": "Sin conexión con el catálogo: se enseña lo último que se buscó.",
+  "@musicCatalogCached": {
+    "description": "Pie de la lista cuando se enseñan resultados guardados en el aparato."
+  },
+  "highlightsEmpty": "Aquí se quedan las historias que destaques: siguen en tu perfil aunque caduquen.",
+  "@highlightsEmpty": {
+    "description": "Texto de la sección de destacadas del perfil propio cuando todavía no hay ninguna."
+  },
+  "highlightNewScreenTitle": "Añadir al contenido",
+  "@highlightNewScreenTitle": {
+    "description": "Título del primer paso de crear un destacado (elegir historias)."
+  },
+  "highlightNextButton": "Siguiente",
+  "@highlightNextButton": {
+    "description": "Acción de la derecha en la cabecera del primer paso de crear un destacado."
+  },
+  "highlightNoPastStories": "Todavía no has publicado ninguna historia.",
+  "@highlightNoPastStories": {
+    "description": "Estado vacío al elegir historias para un destacado: no hay ninguna publicada."
+  },
+  "highlightPublishStory": "Publicar una historia",
+  "@highlightPublishStory": {
+    "description": "Botón para publicar una historia desde el estado vacío de crear un destacado."
+  },
+  "profileFollow": "Seguir",
+  "@profileFollow": {
+    "description": "Boton para empezar a seguir a alguien desde su ficha."
+  },
+  "profileUnfollow": "Dejar de seguir",
+  "@profileUnfollow": {
+    "description": "Boton para dejar de seguir, cuando ya le sigues."
+  },
+  "profileFollowRequested": "Solicitado",
+  "@profileFollowRequested": {
+    "description": "Boton cuando la solicitud esta enviada y sin contestar (perfil privado)."
+  },
+  "profilePrivateLocked": "Perfil privado. Sigue a esta persona para ver lo que publica.",
+  "@profilePrivateLocked": {
+    "description": "Aviso en la ficha de un perfil privado al que no sigues: por eso no se ve su contenido."
+  },
+  "settingsPrivateProfile": "Perfil privado",
+  "@settingsPrivateProfile": {
+    "description": "Interruptor de Ajustes para poner el perfil privado."
+  },
+  "settingsPrivateProfileSubtitle": "Solo quien te siga verá tus historias, tus destacados y tus fotos. Tu nombre, tu foto y tu mood se siguen viendo, y sigues apareciendo en Cerca.",
+  "@settingsPrivateProfileSubtitle": {
+    "description": "Que hace exactamente el perfil privado y que se sigue viendo."
+  },
+  "settingsFollowRequests": "Solicitudes para seguirte",
+  "@settingsFollowRequests": {
+    "description": "Fila de Ajustes que lleva a las solicitudes para seguirte."
+  },
+  "followRequestsTitle": "Solicitudes para seguirte",
+  "@followRequestsTitle": {
+    "description": "Titulo de la pantalla de solicitudes para seguirte."
+  },
+  "followRequestsEmpty": "No hay ninguna solicitud pendiente.",
+  "@followRequestsEmpty": {
+    "description": "Cuando no hay ninguna solicitud para seguirte."
+  },
+  "followRequestAccept": "Aceptar",
+  "@followRequestAccept": {
+    "description": "Boton para aceptar a quien pide seguirte."
+  },
+  "followRequestReject": "Rechazar",
+  "@followRequestReject": {
+    "description": "Boton para rechazar a quien pide seguirte."
+  },
+  "toastFollowRequestSent": "Solicitud enviada. Te avisaremos cuando conteste.",
+  "@toastFollowRequestSent": {
+    "description": "Aviso tras pedir seguir a un perfil privado."
+  },
+  "toastFollowError": "No se ha podido hacer. Inténtalo otra vez.",
+  "@toastFollowError": {
+    "description": "Aviso cuando seguir o dejar de seguir no sale bien."
+  },
+  "settingsChatFollowersOnly": "Solo me escribe quien me sigue",
+  "@settingsChatFollowersOnly": {
+    "description": "Interruptor de Ajustes que limita quien te puede mandar una solicitud de mood."
+  },
+  "settingsChatFollowersOnlySubtitle": "Quien te siga podrá escribirte directamente, lo tengas puesto o no. Con esto puesto, los demás no podrán ni mandarte una solicitud de mood; la excepción son las personas a las que sigues tú, porque seguir a alguien ya es decir que te interesa.",
+  "@settingsChatFollowersOnlySubtitle": {
+    "description": "Que hace exactamente el interruptor de quien te puede escribir."
+  },
+  "profileChatClosed": "Esta persona solo recibe mensajes de quien la sigue. Síguela y podrás escribirle directamente.",
+  "@profileChatClosed": {
+    "description": "Aviso en la ficha de alguien que solo recibe solicitudes de quien le sigue."
+  },
+  "personDirectNotice": "La sigues, así que puedes escribirle directamente.",
+  "@personDirectNotice": {
+    "description": "Pie de la ficha de alguien a quien sigues: se le escribe sin solicitud."
+  },
+  "coverPhotoTitle": "Foto de la portada",
+  "@coverPhotoTitle": {
+    "description": "Título de la hoja para elegir qué historia hace de fondo de la portada."
+  },
+  "coverAddOnTop": "Añadir encima",
+  "@coverAddOnTop": {
+    "description": "Título de la hoja que pregunta de dónde sale la foto que se pega encima."
+  },
+  "coverAddButton": "Añadir",
+  "@coverAddButton": {
+    "description": "Botón de la fila del editor de portada que pega una foto encima. Corto a propósito: la fila tiene cinco botones."
+  },
+  "coverHint": "Arrastra para mover y acerca o gira con la rueda o los botones. Lo de dentro del recuadro es lo que se verá.",
+  "@coverHint": {
+    "description": "Pie del cuadro del editor de portada: cómo se encuadra y qué parte se guarda."
+  },
+  "coverLayerBackground": "Fondo",
+  "@coverLayerBackground": {
+    "description": "Chip que selecciona la capa del fondo en el editor de portada."
+  },
+  "coverLayerOnTop": "Encima {n}",
+  "@coverLayerOnTop": {
+    "description": "Chip de cada foto pegada encima, numerada desde 1.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coverRotate": "Girar",
+  "@coverRotate": {
+    "description": "Botón que gira 90 grados la capa activa."
+  },
+  "coverCenter": "Centrar",
+  "@coverCenter": {
+    "description": "Botón que vuelve a encuadrar la capa activa en el centro."
+  },
+  "coverChange": "Cambiar",
+  "@coverChange": {
+    "description": "Botón que cambia qué historia hace de fondo."
+  },
+  "coverRemove": "Quitar",
+  "@coverRemove": {
+    "description": "Botón que quita la foto pegada encima."
+  },
+  "chatPreviewPhoto": "Foto",
+  "@chatPreviewPhoto": {
+    "description": "Vista previa de la lista de chats cuando el último mensaje es una foto."
+  },
+  "conversationModeTemporalNotice": "{name} ha activado el modo temporal. Lo que escribáis desaparece en cuanto la otra persona lo lee.",
+  "@conversationModeTemporalNotice": {
+    "description": "Aviso del hilo cuando alguien activa el modo temporal.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conversationModeFixedNotice": "{name} ha vuelto al modo fijo. Los mensajes nuevos se quedan en la conversación.",
+  "@conversationModeFixedNotice": {
+    "description": "Aviso del hilo cuando alguien vuelve al modo fijo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSomeone": "Alguien",
+  "@notifSomeone": {
+    "description": "Nombre de reserva en un aviso cuando no consta quién lo provocó."
+  },
+  "notifChatOpened": "{name} ha abierto una conversación contigo",
+  "@notifChatOpened": {
+    "description": "Aviso: alguien que te sigue ha abierto una conversación contigo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoodRequest": "{name} te ha enviado una solicitud de mood",
+  "@notifMoodRequest": {
+    "description": "Aviso: te han enviado una solicitud de mood.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoodAccepted": "{name} ha aceptado tu solicitud de mood",
+  "@notifMoodAccepted": {
+    "description": "Aviso: han aceptado tu solicitud de mood.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoodAcceptedByMe": "Has aceptado la solicitud de mood de {name}",
+  "@notifMoodAcceptedByMe": {
+    "description": "Aviso: has aceptado tú la solicitud de mood de alguien.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessageOnce": "{name} te ha enviado una foto de ver una vez",
+  "@notifMessageOnce": {
+    "description": "Aviso: te han enviado una foto de ver una vez.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessageTemporal": "{name} te ha enviado un mensaje temporal",
+  "@notifMessageTemporal": {
+    "description": "Aviso: te han enviado un mensaje temporal (sin texto dentro).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessageVoice": "{name} te ha enviado una nota de voz",
+  "@notifMessageVoice": {
+    "description": "Aviso: te han enviado una nota de voz.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessagePhoto": "{name} te ha enviado una foto",
+  "@notifMessagePhoto": {
+    "description": "Aviso: te han enviado una foto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMessageText": "{name}: {text}",
+  "@notifMessageText": {
+    "description": "Aviso: mensaje de texto, con un extracto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoodExpired": "Tu mood {mood} ha caducado",
+  "@notifMoodExpired": {
+    "description": "Aviso: tu mood ha caducado.",
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "profileFollowers": "Seguidores",
+  "@profileFollowers": {
+    "description": "Contador del perfil: cuánta gente te sigue. Toca y se abre la lista."
+  },
+  "profileFollowing": "Seguidos",
+  "@profileFollowing": {
+    "description": "Contador del perfil: a cuánta gente sigues. Toca y se abre la lista."
+  },
+  "profileLikes": "Me gusta",
+  "@profileLikes": {
+    "description": "Contador del perfil: cuántos \"me gusta\" han recibido tus historias en total."
+  },
+  "followsTitle": "Seguidores y seguidos",
+  "@followsTitle": {
+    "description": "Título de la pantalla con las dos pestañas de seguidores y seguidos."
+  },
+  "followsSearchHint": "Buscar por nombre",
+  "@followsSearchHint": {
+    "description": "Marca de agua del buscador de las listas de seguidores y seguidos."
+  },
+  "followsFollowersEmpty": "Todavía no te sigue nadie.",
+  "@followsFollowersEmpty": {
+    "description": "Lista de seguidores vacía."
+  },
+  "followsFollowingEmpty": "Todavía no sigues a nadie.",
+  "@followsFollowingEmpty": {
+    "description": "Lista de seguidos vacía."
+  },
+  "followsNoResults": "Nadie con ese nombre.",
+  "@followsNoResults": {
+    "description": "El buscador no encontró a nadie con ese nombre."
+  },
+  "followsNotFollowingBack": "No le sigues",
+  "@followsNotFollowingBack": {
+    "description": "Marca en un seguidor al que tú no sigues de vuelta."
+  },
+  "followsOnlyNotFollowingBack": "Solo los que no sigues",
+  "@followsOnlyNotFollowingBack": {
+    "description": "Filtro de la pestaña Seguidores: dejar sólo a quien no sigues de vuelta."
+  },
+  "discoverTitle": "Descubre personas",
+  "@discoverTitle": {
+    "description": "Título de la pantalla \"Descubre personas\", a la que se llega desde la fila de solicitudes de Avisos."
+  },
+  "discoverRequestsSection": "Solicitudes de seguimiento",
+  "@discoverRequestsSection": {
+    "description": "Rótulo de la sección de solicitudes de seguimiento dentro de Descubre personas."
+  },
+  "discoverSeeAll": "Ver todo",
+  "@discoverSeeAll": {
+    "description": "Enlace a la derecha del rótulo, para ver TODAS las solicitudes y no sólo las primeras."
+  },
+  "discoverConfirm": "Confirmar",
+  "@discoverConfirm": {
+    "description": "Aceptar una solicitud de seguimiento. Botón principal de la fila."
+  },
+  "discoverDelete": "Eliminar",
+  "@discoverDelete": {
+    "description": "Rechazar una solicitud de seguimiento. No borra a nadie: descarta la petición."
+  },
+  "discoverNoRequests": "No tienes ninguna solicitud pendiente.",
+  "@discoverNoRequests": {
+    "description": "Vacío de la sección de solicitudes."
+  },
+  "discoverSuggestionsSection": "Sugerencias para ti",
+  "@discoverSuggestionsSection": {
+    "description": "Rótulo de la sección de personas sugeridas."
+  },
+  "discoverNoSuggestions": "Todavía no hay a quién sugerirte. Sal con tu mood puesto y vuelve por aquí.",
+  "@discoverNoSuggestions": {
+    "description": "Vacío de las sugerencias. Dice qué hacer para que aparezcan, no sólo que no hay."
+  },
+  "discoverDismiss": "Descartar",
+  "@discoverDismiss": {
+    "description": "Quitar una sugerencia de la lista. No bloquea ni avisa a nadie."
+  },
+  "discoverReasonFollowsYou": "Te sigue",
+  "@discoverReasonFollowsYou": {
+    "description": "Por qué se sugiere a alguien: ya te sigue."
+  },
+  "discoverReasonHeart": "Le diste un corazón",
+  "@discoverReasonHeart": {
+    "description": "Por qué se sugiere a alguien: le diste un corazón."
+  },
+  "discoverReasonSameMoodNearby": "Cerca de ti y con tu mismo mood",
+  "@discoverReasonSameMoodNearby": {
+    "description": "Por qué se sugiere a alguien: está cerca y con tu mismo mood."
+  },
+  "discoverReasonNearby": "Has coincidido cerca",
+  "@discoverReasonNearby": {
+    "description": "Por qué se sugiere a alguien: os habéis cruzado cerca."
+  },
+  "discoverNearbyNow": "Cerca de ti ahora",
+  "@discoverNearbyNow": {
+    "description": "Pastilla en la ficha sugerida: está cerca ahora mismo."
+  },
+  "discoverSameMoodNow": "Con tu mismo mood",
+  "@discoverSameMoodNow": {
+    "description": "Pastilla en la ficha sugerida: lleva tu mismo mood."
+  },
+  "discoverRequestedAgo": "te lo pidió {cuando}",
+  "@discoverRequestedAgo": {
+    "description": "Cuándo pidió seguirte. {cuando} llega ya formateado (\"hace 3 h\", \"hace 2 d\") y va DENTRO de la frase, no concatenado: en francés e italiano el orden no es el del castellano.",
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverFollowRequestError": "No se ha podido, inténtalo otra vez.",
+  "@discoverFollowRequestError": {
+    "description": "Aviso cuando falla aceptar o rechazar una solicitud."
+  },
+  "discoverDismissError": "No se ha podido descartar.",
+  "@discoverDismissError": {
+    "description": "Aviso cuando falla descartar una sugerencia."
+  },
+  "agoDays": "hace {days} d",
+  "@agoDays": {
+    "description": "Cuándo pasó algo, en días. En minúscula, igual que agoMinutes y agoHours. Faltaba: sin esto, lo de hace tres semanas salía como \"hace 504 h\".",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "agoWeeks": "hace {weeks} sem",
+  "@agoWeeks": {
+    "description": "Cuándo pasó algo, en semanas. Entra a partir del mes, para no decir \"hace 34 días\".",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsLast7Days": "Últimos 7 días",
+  "@notificationsLast7Days": {
+    "description": "Separador de la lista de avisos: entre hace dos días y una semana."
+  },
+  "notificationsLast30Days": "Últimos 30 días",
+  "@notificationsLast30Days": {
+    "description": "Separador de la lista de avisos: entre una semana y un mes."
+  },
+  "notificationsOlder": "Más antiguos",
+  "@notificationsOlder": {
+    "description": "Separador de la lista de avisos: más de un mes."
+  },
+  "notificationsFollowRequestsSummary": "{count, plural, =0{{name}} =1{{name} y 1 persona más} other{{name} y {count} personas más}}",
+  "@notificationsFollowRequestsSummary": {
+    "description": "Resumen bajo la fila de solicitudes de Avisos. {name} es quien la pidió más recientemente y {count} cuántas OTRAS hay (por eso el caso =0 es sólo el nombre).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsFollowRequestsCount": "{count, plural, =1{1 persona quiere seguirte} other{{count} personas quieren seguirte}}",
+  "@notificationsFollowRequestsCount": {
+    "description": "Lo mismo que notificationsFollowRequestsSummary pero sin nombre, mientras la ficha de la primera persona aún no ha llegado. Nunca se enseña un uid.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAgeRange": "A qué edades sales",
+  "@settingsAgeRange": {
+    "description": "Título de la pantalla de franja de edad (Ajustes). Ojo: NO recorta a quién ves tú, recorta a quién le SALES. Es un ajuste de privacidad."
+  },
+  "settingsAgeRangeHelp": "Sólo te verá en Cerca quien tenga una edad dentro de esta franja. No cambia a quién ves tú.",
+  "@settingsAgeRangeHelp": {
+    "description": "Explicación bajo el título. Dice las dos mitades a propósito: a quién le sales Y que no cambia a quién ves, porque leerlo al revés es lo natural."
+  },
+  "settingsAgeRangeAll": "Sin filtrar: te ve todo el mundo",
+  "@settingsAgeRangeAll": {
+    "description": "Resumen cuando la franja está abierta de par en par (18 a 120), que es como viene de serie."
+  },
+  "settingsAgeRangeSpan": "Desde {from} hasta {to}",
+  "@settingsAgeRangeSpan": {
+    "description": "Resumen de la franja elegida. Frase entera con {from} y {to} DENTRO, no tres cadenas pegadas: en francés e italiano las preposiciones no son las del castellano.",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAgeRangeSpanUp": "Desde {from} hasta {to} y más",
+  "@settingsAgeRangeSpanUp": {
+    "description": "Igual que settingsAgeRangeSpan cuando el tope está arriba del todo: a partir de 80 lo que se quiere decir es \"y más\", no una edad exacta.",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAgeRangeShortUp": "{from} – {to} y más",
+  "@settingsAgeRangeShortUp": {
+    "description": "El resumen corto, en grande, cuando el tope está arriba del todo. Sin el \"y más\" se leería como si a los 81 dejaras de salir.",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAgeRangeMinNote": "Menos de 18 no: quienes tienen de 14 a 17 años están en un espacio aparte y no se cruzan con los adultos.",
+  "@settingsAgeRangeMinNote": {
+    "description": "Por qué el control de un adulto no baja de 18: por debajo está el espacio de los menores (14-17), que no se cruza con el de los adultos."
+  },
+  "settingsAgeRangeMinorFixed": "Como tienes menos de 18, estás en el espacio de 14 a 17 años: sólo te ve gente de esa edad y sólo ves a gente de esa edad. No se puede cambiar. Al cumplir 18 pasarás al de los adultos.",
+  "@settingsAgeRangeMinorFixed": {
+    "description": "Lo que ve un menor (14-17) en «A qué edades sales»: su franja es fija y no hay control que mover."
+  },
+  "moodSoloAdultos": "En el espacio de 14 a 17 años no se pueden poner moods de fiesta ni textos que hablen de alcohol.",
+  "@moodSoloAdultos": {
+    "description": "Cuando un menor (14-17) intenta ponerse un mood de fiesta/after o escribe un texto con alcohol (mood propio, frase de historia, nombre de grupo)."
+  },
+  "profileUnder14": "Para usar moodi tienes que tener al menos 14 años.",
+  "@profileUnder14": {
+    "description": "Alta: la fecha de nacimiento es de alguien con menos de 14 años. Sale debajo del campo y como error del calendario al teclearla."
+  },
+  "profileMinorNotice": "Como tienes menos de 18, entrarás en el espacio de 14 a 17 años, separado del de los adultos, y con el perfil privado de serie. Te recomendamos hablarlo con tu madre, padre o tutor.",
+  "@profileMinorNotice": {
+    "description": "Alta: aviso debajo de la fecha cuando es de alguien de 14 a 17 años. Explica el espacio aparte, el perfil privado de serie y recomienda supervisión parental."
+  },
+  "toastSaved": "Guardado.",
+  "@toastSaved": {
+    "description": "Aviso corto de que algo se ha guardado bien. Genérico: sirve en cualquier pantalla de ajustes."
+  },
+  "toastSaveError": "No se ha podido guardar.",
+  "@toastSaveError": {
+    "description": "Aviso corto de que no se ha podido guardar. Genérico."
+  },
+  "homeMoodActiveUntil": "activo hasta las {time}",
+  "@homeMoodActiveUntil": {
+    "description": "Segunda mitad de esa línea, tras el punto medio: hasta qué hora dura el mood de hoy. {time} ya viene con los dos dígitos (\"09:05\").",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeChangeMood": "Cambiar mood",
+  "@homeChangeMood": {
+    "description": "Píldora de la tarjeta grande que abre la hoja para cambiar de mood. La flecha la pinta la pantalla, no va en el texto."
+  },
+  "chooseMoodTitle": "Elige tu mood",
+  "@chooseMoodTitle": {
+    "description": "Título de la pantalla a la que se llega desde \"Cambiar mood\" y desde la flecha de \"Mis moods\"."
+  },
+  "chooseMoodSubtitle": "{count} moods · o crea el tuyo",
+  "@chooseMoodSubtitle": {
+    "description": "Bajo el título. {count} es cuántos estados tiene el catálogo de verdad, no un número escrito a mano.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseMoodCreateTitle": "Crear tu mood",
+  "@chooseMoodCreateTitle": {
+    "description": "Tarjeta de degradado que abre el constructor de moods propios."
+  },
+  "chooseMoodCreateBody": "Ponle nombre, emoji y color",
+  "@chooseMoodCreateBody": {
+    "description": "Segunda línea de esa tarjeta: dice qué se va a poder hacer dentro."
+  },
+  "chooseMoodPeopleNearby": "{count, plural, =0{Nadie cerca todavía} =1{1 persona cerca} other{{count} personas cerca}}",
+  "@chooseMoodPeopleNearby": {
+    "description": "Bajo el nombre de cada mood de la lista. Cuenta gente de tu alrededor que lo lleva puesto AHORA.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseMoodSave": "Guardar «{name}»",
+  "@chooseMoodSave": {
+    "description": "Botón fijo de abajo. {name} es el mood elegido, con sus comillas: guardar sin decir el qué no dice nada.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseMoodResults": "Resultados",
+  "@chooseMoodResults": {
+    "description": "Rótulo de la lista cuando estás buscando, en lugar de \"Moods más usados\"."
+  },
+  "chooseMoodNoResults": "Nada con ese nombre. Puedes crearlo tú.",
+  "@chooseMoodNoResults": {
+    "description": "Cuando la búsqueda no encuentra nada. Dice la salida (crearlo), que es lo que se quiere hacer justo entonces."
+  },
+  "notificationsMessageCount": "{count, plural, =1{1 mensaje} other{{count} mensajes}}",
+  "@notificationsMessageCount": {
+    "description": "Cuántos mensajes seguidos de la misma conversación resume una fila de Avisos. Se pinta como número en una pastilla; el texto entero es lo que lee un lector de pantalla.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchPeople": "Buscar personas",
+  "@homeSearchPeople": {
+    "description": "Pista del buscador de Home. Home busca PERSONAS; el catálogo de moods se busca en la pantalla de elegir mood, que es otra."
+  },
+  "searchPeopleScope": "Entre la gente que tienes cerca ahora",
+  "@searchPeopleScope": {
+    "description": "Bajo el buscador de personas. Dice el alcance real y no lo promete todo: sólo se puede buscar entre quien ya se puede ver."
+  },
+  "searchPeopleEmpty": "Nadie con ese nombre por aquí.",
+  "@searchPeopleEmpty": {
+    "description": "Cuando la búsqueda de personas no encuentra a nadie."
+  },
+  "searchPeopleHint": "Escribe un nombre para buscar.",
+  "@searchPeopleHint": {
+    "description": "Antes de escribir nada, en la hoja de buscar personas."
+  },
+  "notificationsGroupCount": "{count, plural, =1{1 aviso} other{{count} avisos}}",
+  "@notificationsGroupCount": {
+    "description": "Cuántos avisos iguales resume una fila que NO es de mensajes (cuatro \"X ha aceptado tu solicitud\", por ejemplo). Para los de mensaje está notificationsMessageCount, que cuenta mensajes y no avisos.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personNoContentTitle": "Todavía no ha publicado nada",
+  "@personNoContentTitle": {
+    "description": "Estado vacío al final de la ficha de otra persona, cuando no tiene ni destacadas ni historias de hoy. Sin él quedaban ~450 px de blanco en la pantalla a la que llevan el mapa, la lista y la Home. En tercera persona y sin reproche: describe a esa persona, no le habla, y \"todavía\" deja claro que es un momento, no un rasgo."
+  },
+  "cameraPickInstead": "Puedes elegir una foto que ya tengas.",
+  "@cameraPickInstead": {
+    "description": "Bajo el disparador de la cámara: recuerda que no hace falta hacer la foto ahora. Hasta que existió esta clave no se pintaba ninguna frase ahí."
+  },
+  "searchPeopleTooMany": "Demasiadas búsquedas seguidas. Espera un momento.",
+  "@searchPeopleTooMany": {
+    "description": "El buscador global tiene un freno en el servidor (40 búsquedas por minuto). Antes esto se leía con el error genérico, que no explica nada y parece una avería: dice que es un freno y que se pasa solo."
+  },
+  "musicTabAll": "Todas",
+  "@musicTabAll": {
+    "description": "Primera pestaña del selector de música: el catálogo entero, sin filtrar por género."
+  },
+  "musicGenreLofi": "Lo-fi",
+  "@musicGenreLofi": {
+    "description": "Genero del catalogo de musica. Sustituye a musicGenreChill en los chips: 'Chill' ya es el nombre de un MOMENTO (la fila de pestanas de arriba) y tenerlo dos veces en la misma pantalla significando cosas distintas confunde. Lo-fi es ademas lo que esas pistas son."
+  },
+  "musicGenreDance": "Dance",
+  "@musicGenreDance": {
+    "description": "Genero del catalogo de musica. Sustituye a musicGenreParty en los chips, por lo mismo que musicGenreLofi: 'Fiesta' ya es un MOMENTO."
+  },
+  "musicGenreChill": "Chill",
+  "@musicGenreChill": {
+    "description": "Género del catálogo de música. Los doce géneros son las pestañas del selector."
+  },
+  "musicGenreAmbient": "Ambiente",
+  "@musicGenreAmbient": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenrePiano": "Piano",
+  "@musicGenrePiano": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreClassical": "Clásica",
+  "@musicGenreClassical": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreElectronic": "Electrónica",
+  "@musicGenreElectronic": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreJazz": "Jazz",
+  "@musicGenreJazz": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreRock": "Rock",
+  "@musicGenreRock": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreUrban": "Urbano",
+  "@musicGenreUrban": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreParty": "Fiesta",
+  "@musicGenreParty": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreCinematic": "Cine",
+  "@musicGenreCinematic": {
+    "description": "Género del catálogo de música: banda sonora, música de película."
+  },
+  "musicGenreAcoustic": "Acústica",
+  "@musicGenreAcoustic": {
+    "description": "Género del catálogo de música."
+  },
+  "musicGenreWorld": "Mundo",
+  "@musicGenreWorld": {
+    "description": "Género del catálogo de música: músicas del mundo."
+  },
+  "musicMoodCalm": "Tranquilo",
+  "@musicMoodCalm": {
+    "description": "Ánimo de una pista. El ánimo NO es pestaña: es atajo de búsqueda, porque sólo lo trae una de las dos fuentes del catálogo."
+  },
+  "musicMoodHappy": "Alegre",
+  "@musicMoodHappy": {
+    "description": "Ánimo de una pista (atajo de búsqueda, no pestaña)."
+  },
+  "musicMoodGroovy": "Marchoso",
+  "@musicMoodGroovy": {
+    "description": "Ánimo de una pista (atajo de búsqueda, no pestaña): con marcha, para bailar."
+  },
+  "musicMoodIntense": "Intenso",
+  "@musicMoodIntense": {
+    "description": "Ánimo de una pista (atajo de búsqueda, no pestaña)."
+  },
+  "musicMoodDark": "Oscuro",
+  "@musicMoodDark": {
+    "description": "Ánimo de una pista (atajo de búsqueda, no pestaña)."
+  },
+  "musicMoodMysterious": "Misterioso",
+  "@musicMoodMysterious": {
+    "description": "Ánimo de una pista (atajo de búsqueda, no pestaña)."
+  },
+  "highlightEditAction": "Editar esta destacada",
+  "@highlightEditAction": {
+    "description": "Acción para editar una historia destacada del perfil."
+  },
+  "heartsFromRow": "{name} te ha dado un corazón",
+  "@heartsFromRow": {
+    "description": "Fila de un corazón recibido, con el nombre de quien lo dio. Los corazones dejaron de ser anónimos por encargo del dueño.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "heartsLegacyRow": "{count, plural, =1{1 de antes, sin nombre} other{{count} de antes, sin nombre}}",
+  "@heartsLegacyRow": {
+    "description": "Los corazones ANTIGUOS, juntos en una línea contada. Se dieron cuando la app prometía anonimato y por eso siguen sin nombre: la promesa con la que se dieron se respeta. Sólo cuenta los viejos; los nuevos van uno a uno con heartsFromRow.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "arrobaLabel": "Tu identificador",
+  "@arrobaLabel": {
+    "description": "Rótulo del campo del identificador único (la arroba)."
+  },
+  "arrobaHint": "tunombre",
+  "@arrobaHint": {
+    "description": "Texto de ejemplo dentro del campo de la arroba. Va sin la @: la pinta la pantalla."
+  },
+  "arrobaAyuda": "Es único en moodi y sirve para que te encuentren sin confusiones. Letras, números, punto y guion bajo.",
+  "@arrobaAyuda": {
+    "description": "Línea de ayuda bajo el campo: para qué sirve la arroba y qué caracteres admite."
+  },
+  "arrobaLibre": "Libre. Es como te encontrarán, y no se repite.",
+  "@arrobaLibre": {
+    "description": "La arroba escrita está libre."
+  },
+  "arrobaCogida": "Ya lo tiene otra persona",
+  "@arrobaCogida": {
+    "description": "La arroba escrita ya la tiene otra persona."
+  },
+  "arrobaComprobando": "Comprobando…",
+  "@arrobaComprobando": {
+    "description": "Mientras se pregunta al servidor si la arroba está libre."
+  },
+  "arrobaFalloCorta": "Al menos {min} caracteres",
+  "@arrobaFalloCorta": {
+    "description": "Rechazo: la arroba es más corta que el mínimo. El número va como argumento y no escrito en el texto, para que no se quede viejo si cambia kArrobaMin.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "arrobaFalloLarga": "Como mucho {max} caracteres",
+  "@arrobaFalloLarga": {
+    "description": "Rechazo: la arroba pasa del máximo. El número va como argumento (kArrobaMax).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "arrobaFalloCaracter": "Solo letras sin tilde, números, punto y guion bajo",
+  "@arrobaFalloCaracter": {
+    "description": "Rechazo: lleva un carácter que no se admite."
+  },
+  "arrobaFalloEmpiezaMal": "Tiene que empezar por una letra",
+  "@arrobaFalloEmpiezaMal": {
+    "description": "Rechazo: no empieza por letra."
+  },
+  "arrobaFalloTerminaMal": "No puede terminar en punto ni en guion bajo",
+  "@arrobaFalloTerminaMal": {
+    "description": "Rechazo: termina en punto o en guion bajo."
+  },
+  "arrobaFalloDobleSeparador": "Sin dos puntos ni dos guiones seguidos",
+  "@arrobaFalloDobleSeparador": {
+    "description": "Rechazo: dos puntos o dos guiones bajos seguidos."
+  },
+  "arrobaFalloReservada": "Ese identificador está reservado",
+  "@arrobaFalloReservada": {
+    "description": "Rechazo: es una de las arrobas que se guarda la app."
+  },
+  "arrobaErrorRed": "No se ha podido comprobar. Inténtalo otra vez.",
+  "@arrobaErrorRed": {
+    "description": "No se pudo comprobar la arroba porque falló la red."
+  },
+  "arrobaEspera": "Podrás cambiarlo dentro de {dias} días.",
+  "@arrobaEspera": {
+    "description": "Cuánto falta para poder volver a cambiar la arroba. Se cambia de tarde en tarde a propósito: la arroba es como te encuentra la gente.",
+    "placeholders": {
+      "dias": {
+        "type": "int"
+      }
+    }
+  },
+  "arrobaTuya": "Este ya es el tuyo",
+  "@arrobaTuya": {
+    "description": "La arroba escrita es la que ya tienes puesta: ni libre ni cogida."
+  },
+  "chatRequestsLink": "Solicitudes",
+  "@chatRequestsLink": {
+    "description": "Enlace de la cabecera de Chat que lleva a las solicitudes. Es un enlace, no una fila ni una chapa con el número: el punto rosa de al lado ya dice que hay alguna."
+  },
+  "chatRequestsTitle": "Solicitudes de chat",
+  "@chatRequestsTitle": {
+    "description": "Título de la pantalla de solicitudes de chat."
+  },
+  "chatRequestsEmptyTitle": "Aún no hay solicitudes de chat",
+  "@chatRequestsEmptyTitle": {
+    "description": "Vacío de la pantalla de solicitudes de chat: titular."
+  },
+  "chatRequestsEmptyBody": "Cuando alguien quiera hablar contigo, su solicitud aparecerá aquí. En Ajustes puedes elegir quién puede mandártelas.",
+  "@chatRequestsEmptyBody": {
+    "description": "Vacío de la pantalla de solicitudes de chat. No se limita a decir que no hay ninguna: dice qué controla quien mira, que es a quién deja mandárselas (Ajustes)."
+  },
+  "cameraRecordingSound": "Grabando sonido",
+  "@cameraRecordingSound": {
+    "description": "Aviso sobre el visor mientras se graba vídeo CON sonido. Que se esté grabando audio se dice siempre, no se da por supuesto."
+  },
+  "cameraFlash": "Flash",
+  "@cameraFlash": {
+    "description": "El botón del flash de la cámara. Existe para que el botón tenga NOMBRE: hasta ahora era un icono sin etiqueta, o sea invisible para un lector de pantalla."
+  },
+  "moderacionBloqueo": "Ese mood no se puede publicar. Escríbelo de otra forma: lo va a leer gente que no te conoce.",
+  "@moderacionBloqueo": {
+    "description": "Al guardar un mood con un taco o un insulto. Dice POR QUÉ (lo lee gente que no te conoce) en vez de sólo prohibir: un mood propio se publica y lo ve cualquiera."
+  },
+  "moderacionGrave": "Ese mood va contra las normas de moodi y no se puede publicar.",
+  "@moderacionGrave": {
+    "description": "Al guardar odio, una amenaza o contenido sexual con menores. Aquí no se explica ni se invita a reescribirlo."
+  },
+  "moderacionEscribiendo": "Así no vas a poder publicarlo.",
+  "@moderacionEscribiendo": {
+    "description": "Debajo del campo MIENTRAS se escribe. En voz baja a propósito: todavía no ha pulsado nada y puede estar a media palabra."
+  },
+  "moderacionRetirado": "Hemos retirado tu mood porque no cumplía las normas. Puedes ponerte otro cuando quieras.",
+  "@moderacionRetirado": {
+    "description": "Cuando el mood lo ha retirado el SERVIDOR (se coló por otro camino) y se vuelve a entrar en la app."
+  },
+  "emojiTabShape": "Forma",
+  "@emojiTabShape": {
+    "description": "Pestana del constructor de emoji: la SILUETA del mood (redonda, corazon, llama). Estaba en un mapa provisional dentro de crear_emoji.dart."
+  },
+  "emojiPreviewMap": "Así se ve en el mapa",
+  "@emojiPreviewMap": {
+    "description": "Rotulo de la vista previa del emoji recien construido, tal como se vera de bola en el mapa."
+  },
+  "moderacionNombreRetirado": "Hemos retirado tu nombre porque no cumplía las normas. Elige otro para seguir.",
+  "@moderacionNombreRetirado": {
+    "description": "El servidor ha VACIADO el nombre por incumplir las normas. Se lee en el alta, a donde vuelve sola la app: sin nombre AppUser.isComplete es false y main.dart planta CreateProfileScreen."
+  },
+  "moderacionRetiradoDenuncia": "Varias personas han denunciado tu mood y lo hemos retirado. Si crees que es un error, puedes reclamarlo.",
+  "@moderacionRetiradoDenuncia": {
+    "description": "El mood lo han retirado TRES DENUNCIAS y no el filtro. Es otra frase a proposito: no ha saltado ninguna regla suya, ha saltado gente."
+  },
+  "moderacionReclamar": "Reclamar",
+  "@moderacionReclamar": {
+    "description": "Boton para reclamar un mood retirado por denuncias."
+  },
+  "moderacionReclamaOk": "Te hemos devuelto tu mood. Nadie podrá volver a denunciarlo en {dias} días.",
+  "@moderacionReclamaOk": {
+    "description": "Reclamacion aceptada: se devuelve el mood y queda blindado unos dias contra nuevas denuncias. Los dias van como argumento, no escritos en el texto.",
+    "placeholders": {
+      "dias": {
+        "type": "int"
+      }
+    }
+  },
+  "moderacionReclamaNo": "Ese mood no se puede publicar de todas formas.",
+  "@moderacionReclamaNo": {
+    "description": "Reclamacion que no procede: el filtro ya habia dicho que no, asi que devolver el mood no serviria de nada."
+  },
+  "moderacionDenunciarMood": "Denunciar este mood",
+  "@moderacionDenunciarMood": {
+    "description": "Boton para denunciar el mood de otra persona."
+  },
+  "moderacionDenunciaEnviada": "Gracias. Lo miraremos.",
+  "@moderacionDenunciaEnviada": {
+    "description": "Acuse de recibo tras denunciar. Corto y sin prometer un plazo ni un resultado que no vaya a cumplirse."
+  },
+  "arrobaMasTarde": "Más tarde",
+  "@arrobaMasTarde": {
+    "description": "La salida de la puerta del identificador: se entra en la app sin elegir arroba y se decide despues. Sin esto la puerta encerraba a quien no se decidia."
+  },
+  "notifTagged": "{name} te ha etiquetado en su historia",
+  "@notifTagged": {
+    "description": "Aviso: alguien te ha etiquetado en su historia. El servidor sella el codigo etiquetaRecibida y el nombre; la frase se monta aqui, en el idioma de quien la lee.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "musicMomentParty": "Fiesta",
+  "@musicMomentParty": {
+    "description": "Pestana de MOMENTO del selector de musica. Ojo: hay un genero que tambien se llama Fiesta (musicGenreParty) y son cosas distintas, ver docs."
+  },
+  "musicMomentChill": "Chill",
+  "@musicMomentChill": {
+    "description": "Pestana de MOMENTO. Coincide en palabra con el genero musicGenreChill y no es lo mismo."
+  },
+  "musicMomentSummer": "Verano",
+  "@musicMomentSummer": {
+    "description": "Pestana de MOMENTO: musica de verano."
+  },
+  "musicMomentMelancholy": "Melancolía",
+  "@musicMomentMelancholy": {
+    "description": "Pestana de MOMENTO: musica melancolica."
+  },
+  "musicMomentEnergy": "Energía",
+  "@musicMomentEnergy": {
+    "description": "Pestana de MOMENTO: musica con energia."
+  },
+  "musicMomentCinema": "De peli",
+  "@musicMomentCinema": {
+    "description": "Pestana de MOMENTO: musica de pelicula. Coincide con el genero musicGenreCinematic y tampoco es lo mismo."
+  },
+  "storyTagPeople": "Etiquetar",
+  "@storyTagPeople": {
+    "description": "Boton del editor de historia que abre la hoja de etiquetar."
+  },
+  "storyTagTitle": "Etiquetar a alguien",
+  "@storyTagTitle": {
+    "description": "Titulo de la hoja de etiquetar."
+  },
+  "storyTagSearch": "Buscar",
+  "@storyTagSearch": {
+    "description": "Marcador del buscador de la hoja de etiquetar."
+  },
+  "storyTagNobody": "Todavía no sigues a nadie que te siga.",
+  "@storyTagNobody": {
+    "description": "Vacio de la hoja de etiquetar: no hay ningun seguimiento mutuo todavia."
+  },
+  "storyTagNoMatch": "Nadie con ese nombre.",
+  "@storyTagNoMatch": {
+    "description": "La busqueda de la hoja de etiquetar no encuentra a nadie."
+  },
+  "storyTagLoadError": "No se pudo cargar la lista.",
+  "@storyTagLoadError": {
+    "description": "No se pudo cargar la lista de gente a la que etiquetar."
+  },
+  "storyTagFull": "Como mucho {max} personas.",
+  "@storyTagFull": {
+    "description": "Se ha llegado al tope de personas etiquetadas. El numero va como ARGUMENTO (Repo.kTopeEtiquetas) y no escrito en el texto: escrito, el dia que cambie el tope quedan cinco mentiras.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "storyTagWithOne": "con {name}",
+  "@storyTagWithOne": {
+    "description": "Pie del visor con UNA persona etiquetada. La frase entera en una clave y el nombre dentro: antes eran dos trozos sueltos ('con' + nombre + 'y' + n + 'mas') pegados en el cliente, y eso obliga a que las cinco lenguas ordenen igual.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyTagWithMore": "con {name} y {count} más",
+  "@storyTagWithMore": {
+    "description": "Pie del visor con VARIAS personas etiquetadas: la primera por su nombre y el resto contado.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storyTagRemoveMe": "Quitarme de esta historia",
+  "@storyTagRemoveMe": {
+    "description": "LA SALIDA DE EMERGENCIA de una etiqueta. En primera persona y con el verbo delante: es una accion sobre uno mismo, no una gestion."
+  },
+  "storyTagRemovedMe": "Ya no sales en esta historia",
+  "@storyTagRemovedMe": {
+    "description": "Acuse tras quitarse de una historia."
+  },
+  "storyTagOpenStory": "Ver la historia",
+  "@storyTagOpenStory": {
+    "description": "Boton de la hoja del aviso de etiqueta: abrir la historia."
+  },
+  "musicCatalogCredit": "{tracks} pistas de {artists} artistas · dominio público y CC-BY, uso comercial permitido",
+  "@musicCatalogCredit": {
+    "description": "Pie del selector de musica: cuanto hay y con que licencia. Los dos numeros van como argumento; escritos se quedarian viejos a la primera tanda de pistas. Sustituye a musicCatalogFooter, que solo llevaba uno y no llego a usarse nunca.",
+    "placeholders": {
+      "tracks": {
+        "type": "int"
+      },
+      "artists": {
+        "type": "int"
+      }
+    }
+  },
+  "storyMusicMenuItem": "Música: {title}",
+  "@storyMusicMenuItem": {
+    "description": "Entrada del menu del visor que abre el credito de la musica. Se cita al autor DESDE DONDE SUENA porque media licencia CC-BY se cumple citandolo, y citarlo solo en un documento del repositorio no vale de nada.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "storyMusicTitle": "Música de esta historia",
+  "@storyMusicTitle": {
+    "description": "Titulo de la hoja con el credito de la musica de una historia."
+  },
+  "chooseMoodAllMoods": "Todos los moods",
+  "@chooseMoodAllMoods": {
+    "description": "Rotulo sobre la lista de Elegir mood. Sustituye a chooseMoodTopUsed ('Moods mas usados'): la lista es el CATALOGO ENTERO -1.540 frases- y llamarla 'los mas usados' prometia un recorte que no existe y un dato por frase que hoy tampoco. Va ordenada por uso de FAMILIA, pero eso es el orden, no un filtro."
+  },
+  "sectionHighlightsShort": "Destacadas",
+  "@sectionHighlightsShort": {
+    "description": "Encabezado corto de la fila de destacadas, el de la maqueta. Se usa en el perfil propio Y en la ficha ajena: son la misma fila y no pueden llamarse distinto. No sustituye a sectionHighlights ('Historias destacadas'), que sigue rotulando el selector del editor de portadas, donde hace falta decir que son historias."
+  },
+  "storyEditorMute": "Silenciar el sonido",
+  "@storyEditorMute": {
+    "description": "Boton del editor de historia que apaga el sonido del video. Antes la unica forma de callar un video era ponerle musica, o sea publicar con una cancion que no habias pedido."
+  },
+  "storyEditorUnmute": "Devolver el sonido",
+  "@storyEditorUnmute": {
+    "description": "El mismo boton cuando el video ya esta silenciado: devuelve el sonido del sitio."
+  },
+  "storyEditorMusicMutes": "Con música, el sonido del vídeo se apaga",
+  "@storyEditorMusicMutes": {
+    "description": "Aviso al poner musica sobre un video: la cancion apaga el sonido original. Antes se hacia en silencio y la voz de quien salia desaparecia sin avisar."
+  },
+  "profileEditAction": "EDITAR",
+  "@profileEditAction": {
+    "description": "Accion de la pastilla del mood en el perfil propio. Edita EL MOOD, no el perfil."
+  },
+  "profileBackgroundEdit": "Cambiar tu fondo",
+  "@profileBackgroundEdit": {
+    "description": "Rotulo del lapiz de la cabecera del perfil. Abre la hoja del fondo (color o foto)."
+  },
+  "profileBackgroundTitle": "El fondo de tu perfil",
+  "@profileBackgroundTitle": {
+    "description": "Titulo de la hoja que deja elegir entre un color y una foto de fondo."
+  },
+  "profileBackgroundColor": "Elegir un color",
+  "@profileBackgroundColor": {
+    "description": "Fila de la hoja del fondo que abre la paleta de siempre."
+  },
+  "profileBackgroundPhoto": "Poner una foto",
+  "@profileBackgroundPhoto": {
+    "description": "Fila de la hoja del fondo cuando todavia no hay foto."
+  },
+  "profileBackgroundPhotoChange": "Cambiar la foto",
+  "@profileBackgroundPhotoChange": {
+    "description": "La misma fila cuando ya hay una foto puesta."
+  },
+  "profileBackgroundPhotoRemove": "Quitar la foto",
+  "@profileBackgroundPhotoRemove": {
+    "description": "Solo sale si hay foto. Al quitarla vuelve el color elegido, que siempre existe."
+  },
+  "profileBackgroundUploading": "Subiendo la foto…",
+  "@profileBackgroundUploading": {
+    "description": "Aviso mientras sube la foto de fondo."
+  },
+  "profileFondoFrame": "Encuadra tu foto",
+  "@profileFondoFrame": {
+    "description": "Titulo del editor de encuadre del fondo."
+  },
+  "profileFondoHint": "Arrastra la foto para colocarla y usa la barra para acercarla",
+  "@profileFondoHint": {
+    "description": "Pista del editor de encuadre. Nombra el raton y la barra a proposito: en escritorio no hay pellizco de dos dedos."
+  },
+  "profileFondoReset": "Centrar",
+  "@profileFondoReset": {
+    "description": "Devuelve la foto de fondo al centro y sin acercar."
+  },
+  "profilePhotoChange": "Cambiar tu foto",
+  "@profilePhotoChange": {
+    "description": "Rotulo del boton de camara sobre el avatar del perfil."
+  },
+  "profileEmptyStoriesCta": "Publica tu primera historia",
+  "@profileEmptyStoriesCta": {
+    "description": "Invitacion del perfil propio cuando todavia no hay ninguna historia."
+  },
+  "moderacionDenunciaQuePasa": "Si tres personas distintas lo denuncian, se le retira el mood y nada más: no se le bloquea ni se le expulsa, y podrá reclamarlo si fue un error.",
+  "@moderacionDenunciaQuePasa": {
+    "description": "Lo que pasa al denunciar un mood. Tiene que decir la VERDAD y nada mas: si promete mas de lo que hace, la gente denunciara esperando otra cosa."
+  },
+  "moderacionDenunciaConfirmar": "Denunciar el mood",
+  "@moderacionDenunciaConfirmar": {
+    "description": "Boton que confirma la denuncia, detras de la explicacion."
+  },
+  "notifGrupoInvitacion": "{quien} te ha invitado a {nombre}",
+  "@notifGrupoInvitacion": {
+    "description": "Aviso: te han invitado a un grupo. {nombre} es el del GRUPO y {quien} la persona.",
+    "placeholders": {
+      "quien": {
+        "type": "String"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGrupoMensaje": "{quien} en {nombre}: {extracto}",
+  "@notifGrupoMensaje": {
+    "description": "Aviso: alguien ha escrito en un grupo. Se agrupa uno por grupo; si hay mas de uno se le pega detras notifGrupoMensajeMas.",
+    "placeholders": {
+      "quien": {
+        "type": "String"
+      },
+      "nombre": {
+        "type": "String"
+      },
+      "extracto": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGrupoMensajeMas": "y {n} más",
+  "@notifGrupoMensajeMas": {
+    "description": "La coleta del aviso de grupo cuando hay mas de un mensaje sin leer. Aqui el numero SI dice algo: son mensajes que quedan por leer.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGrupoUnido": "{quien} se ha unido a {nombre}",
+  "@notifGrupoUnido": {
+    "description": "Aviso: alguien ha entrado en tu grupo. Solo le llega a quien manda. Trae un contador que NO se pinta: 'Ana se ha unido, y 3 mas' no quiere decir nada, es un hecho y no una cuenta de cosas por leer.",
+    "placeholders": {
+      "quien": {
+        "type": "String"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGrupoExpulsado": "Ya no estás en {nombre}",
+  "@notifGrupoExpulsado": {
+    "description": "Aviso: te han echado de un grupo. NO dice quien lo hizo, y es a proposito: dentro del grupo el rastro si lleva nombre -a la vista de todos, que es lo que hace que echar tenga coste social- pero quien ya esta fuera no puede hacer nada con ese dato.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGrupoAdmin": "Ahora administras {nombre}",
+  "@notifGrupoAdmin": {
+    "description": "Aviso: te han nombrado administrador de un grupo.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGrupoMando": "{nombre} es tuyo: se fue quien lo creó",
+  "@notifGrupoMando": {
+    "description": "Aviso: heredas el grupo porque se fue quien lo creo. Distinto de notifGrupoAdmin aunque se parezcan: aqui NO te ha nombrado nadie, y conviene que se note porque heredar una responsabilidad sin enterarte es injusto.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "resumenMesTitle": "Tu mes",
+  "@resumenMesTitle": {
+    "description": "Fila de Ajustes > Cuenta que abre el resumen del mes. Va al lado del archivo de historias y no en Privacidad: es tu material guardado, no un ajuste de quien ve que. El texto sale de RT.tituloCorto en core/resumen_textos.dart, que es el fichero puente."
+  },
+  "nearbyA11yOpenProfileToFollow": "Abre el perfil de {name} para poder escribirle",
+  "@nearbyA11yOpenProfileToFollow": {
+    "description": "Rotulo del boton apagado de una fila de Cerca cuando esa persona solo acepta solicitudes de quien la sigue. Lleva a su ficha, que es donde esta Seguir: en la lista no va, porque seguir es una decision sobre el perfil.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoWay": "Aquí no se puede compartir la tarjeta",
+  "@shareNoWay": {
+    "description": "Aviso cuando el aparato no ofrece ninguna forma de compartir la tarjeta."
+  },
+  "resumenTituloCorto": "Tu mes",
+  "@resumenTituloCorto": {
+    "description": "Resumen del mes · rotulo pequeno de la portada, encima del nombre del mes."
+  },
+  "resumenTuMes": "Tu {mes}",
+  "@resumenTuMes": {
+    "description": "Resumen del mes · portada. {mes} es el nombre del mes ya traducido (\"agosto\"). En posesivo a proposito: un mes es un calendario, \"tu agosto\" es algo que le paso a alguien.",
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "resumenPortadaPie": "Así fue",
+  "@resumenPortadaPie": {
+    "description": "Resumen del mes · pie de la portada."
+  },
+  "resumenHoraTitulo": "Tus noches empiezan a las",
+  "@resumenHoraTitulo": {
+    "description": "Resumen del mes · tarjeta de la hora. Debajo va la hora, redondeada a la media hora."
+  },
+  "resumenFraseTitulo": "Lo que más escribiste",
+  "@resumenFraseTitulo": {
+    "description": "Resumen del mes · tarjeta de la frase mas repetida."
+  },
+  "resumenFraseVeces": "{n, plural, one{Una noche} other{{n} noches}}",
+  "@resumenFraseVeces": {
+    "description": "Resumen del mes · cuantas noches se repitio esa frase. {n} es el numero de noches.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resumenNocheTitulo": "Tu noche más larga",
+  "@resumenNocheTitulo": {
+    "description": "Resumen del mes · tarjeta de la noche mas movida."
+  },
+  "resumenNocheCosas": "{n} cosas en una sola noche",
+  "@resumenNocheCosas": {
+    "description": "Resumen del mes · cuantas cosas (moods + historias) hubo esa noche. {n} es el total.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resumenCorazonesTitulo": "Corazones que te dieron",
+  "@resumenCorazonesTitulo": {
+    "description": "Resumen del mes · tarjeta de corazones recibidos."
+  },
+  "resumenCorazonesPie": "Y sigues sin saber de quién",
+  "@resumenCorazonesPie": {
+    "description": "Resumen del mes · pie de la tarjeta de corazones. Los corazones son anonimos y esto lo recuerda."
+  },
+  "resumenMoodTitulo": "Tu mood del mes",
+  "@resumenMoodTitulo": {
+    "description": "Resumen del mes · tarjeta final, el mood que mas se repitio."
+  },
+  "resumenMoodVeces": "{n} veces",
+  "@resumenMoodVeces": {
+    "description": "Resumen del mes · cuantas veces se puso ese mood. {n} es el numero.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resumenSinTitulo": "Este mes no hay resumen",
+  "@resumenSinTitulo": {
+    "description": "Resumen del mes · cuando no se llega al umbral y no hay resumen que ensenar."
+  },
+  "resumenSinPie": "Sal, y el que viene sí.",
+  "@resumenSinPie": {
+    "description": "Resumen del mes · pie de \"no hay resumen\". Sin cifras ni cuanto ha faltado: eso seria un reproche."
+  },
+  "resumenCompartir": "Compartir",
+  "@resumenCompartir": {
+    "description": "Resumen del mes · boton de compartir la tarjeta."
+  },
+  "resumenCambiarMusica": "Otra canción",
+  "@resumenCambiarMusica": {
+    "description": "Resumen del mes · boton para cambiar la cancion de fondo."
+  },
+  "resumenCargando": "Montando tu mes…",
+  "@resumenCargando": {
+    "description": "Resumen del mes · mientras se montan las tarjetas."
+  },
+  "signupEmailTitle": "Confirma tu correo",
+  "@signupEmailTitle": {
+    "description": "Título del paso 1 del alta: confirmar la dirección de correo."
+  },
+  "signupEmailBody": "Ábrelo y entras solo, sin volver aquí. Sin confirmarlo no podríamos devolverte la cuenta si pierdes la contraseña.",
+  "@signupEmailBody": {
+    "description": "Bajo el título del paso 1: qué pasa al abrir el enlace y por qué hace falta."
+  },
+  "signupEmailSentTo": "Te hemos mandado el enlace a",
+  "@signupEmailSentTo": {
+    "description": "Rótulo pequeño de la tarjeta del paso 1, encima de la dirección."
+  },
+  "signupEmailWrong": "Si está mal escrito, [[cambiar]]. Mira también en spam.",
+  "@signupEmailWrong": {
+    "description": "Bajo la dirección, en el paso 1. [[cambiar]] es el enlace para corregir la dirección."
+  },
+  "signupEmailChangeLink": "cámbialo",
+  "@signupEmailChangeLink": {
+    "description": "El enlace de dentro de signupEmailWrong: corregir la dirección."
+  },
+  "signupEmailWaiting": "Esperando a que abras el enlace…",
+  "@signupEmailWaiting": {
+    "description": "Botón en reposo del paso 1: la pantalla está esperando a que se abra el enlace."
+  },
+  "signupEmailNotArrived": "¿No te ha llegado?",
+  "@signupEmailNotArrived": {
+    "description": "Pregunta de la última línea del paso 1, antes del enlace de reenviar."
+  },
+  "signupEmailResend": "Reenviar",
+  "@signupEmailResend": {
+    "description": "Enlace para volver a mandar el correo de confirmación."
+  },
+  "signupEmailResent": "Te lo hemos vuelto a mandar. Mira también en spam.",
+  "@signupEmailResent": {
+    "description": "Aviso tras reenviar el correo de confirmación."
+  },
+  "signupEmailConfirmed": "Confirmado",
+  "@signupEmailConfirmed": {
+    "description": "En la fila verde del paso 2: la dirección ya está confirmada."
+  },
+  "signupStepOf": "{paso} de {total}",
+  "@signupStepOf": {
+    "description": "Contador de pasos del alta, arriba a la derecha.",
+    "placeholders": {
+      "paso": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "signupWhoTitle": "¿Quién eres?",
+  "@signupWhoTitle": {
+    "description": "Título del paso 2 del alta."
+  },
+  "signupWhoSubtitle": "Lo justo para existir en moodi. La foto y lo que quieras contar se ponen dentro.",
+  "@signupWhoSubtitle": {
+    "description": "Bajo el título del paso 2: por qué se pide tan poco."
+  },
+  "signupChangeEmailTitle": "Cambiar la dirección",
+  "@signupChangeEmailTitle": {
+    "description": "Título del aviso al tocar «cámbialo» en el paso 1."
+  },
+  "signupChangeEmailBody": "Volvemos a empezar: esta cuenta aún no está confirmada, así que no hay nada que perder. Tendrás que escribir el correo bueno y elegir la contraseña otra vez.",
+  "@signupChangeEmailBody": {
+    "description": "Cuerpo del aviso de cambiar la dirección: se rehace el alta desde el principio."
+  },
+  "signupChangeEmailCta": "Empezar de nuevo",
+  "@signupChangeEmailCta": {
+    "description": "Botón que confirma rehacer el alta con otra dirección."
+  },
+  "signupChangeEmailFailed": "No se ha podido. Sal con la flecha de arriba y crea la cuenta con el correo bueno.",
+  "@signupChangeEmailFailed": {
+    "description": "Si no se pudo deshacer la cuenta sin confirmar: la salida es la flecha de arriba."
+  },
+  "feedbackTitle": "Enviar comentarios",
+  "@feedbackTitle": {
+    "description": "Cabecera de la pantalla de comentarios dentro de la app (ajustes > Ayuda y contacto)."
+  },
+  "feedbackSubtitle": "Cuéntanos qué mejorarías o qué no funciona. Lo leemos nosotros, sin salir de la app.",
+  "@feedbackSubtitle": {
+    "description": "Explicación bajo el título de la pantalla de comentarios."
+  },
+  "feedbackHint": "Escribe aquí tus comentarios…",
+  "@feedbackHint": {
+    "description": "Pista del campo de texto de comentarios."
+  },
+  "feedbackSend": "Enviar",
+  "@feedbackSend": {
+    "description": "Botón que envía los comentarios."
+  },
+  "toastFeedbackThanks": "Gracias por tus comentarios.",
+  "@toastFeedbackThanks": {
+    "description": "Aviso flotante tras enviar comentarios."
+  },
+  "toastFeedbackError": "No se pudo enviar. Reintenta.",
+  "@toastFeedbackError": {
+    "description": "Aviso flotante si falla el envío de comentarios."
+  }
+}

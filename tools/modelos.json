@@ -1,0 +1,202 @@
+[
+  {
+    "nombre": "corona",
+    "titulo": "Crown",
+    "autor": "Poly by Google",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/0seQ0mn72s5",
+    "url": "https://static.poly.pizza/91ea8a96-88d1-4ccf-b4b7-3c9012c220b5.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "gafas",
+    "titulo": "Glasses",
+    "autor": "iPoly3D",
+    "licencia": "CC0",
+    "ficha": "https://poly.pizza/m/LYEp20yfFh",
+    "url": "https://static.poly.pizza/03bbb311-4de2-4a0c-93ba-e478141d5310.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "orejas-gato",
+    "titulo": "Cat ears",
+    "autor": "Poly by Google",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/197Gkpt6GNV",
+    "url": "https://static.poly.pizza/b9cbea1a-f7f9-4c5e-914e-59153e34de35.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": false
+  },
+  {
+    "nombre": "aureola",
+    "titulo": "Halo",
+    "autor": "Poly by Google",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/5jiuuz7sOV_",
+    "url": "https://static.poly.pizza/7ad8b58a-48f6-444c-930d-05342b8f17fb.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "corona-quaternius",
+    "titulo": "Crown",
+    "autor": "Quaternius",
+    "licencia": "CC0 1.0",
+    "ficha": "https://poly.pizza/m/i0PZVuVlYv",
+    "url": "https://static.poly.pizza/1381b02a-8310-437b-a2a7-82cab0a94a4c.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": false
+  },
+  {
+    "nombre": "gafas-fiesta",
+    "titulo": "Party Glasses",
+    "autor": "iPoly3D",
+    "licencia": "CC0",
+    "ficha": "https://poly.pizza/m/tPrk0HHagr",
+    "url": "https://static.poly.pizza/0151e9cf-453f-4d2e-a867-a1ebb9835a15.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": false
+  },
+  {
+    "nombre": "orejas-conejo",
+    "titulo": "Bunny ears",
+    "autor": "Poly by Google",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/8JXxwJPbL6K",
+    "url": "https://static.poly.pizza/d56f8a17-d846-4b8d-9528-fb40a5993cfa.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "sombrero",
+    "titulo": "Top Hat",
+    "autor": "Olivia Wynn",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/5D_ieYZ0HUp",
+    "url": "https://static.poly.pizza/44995fa8-7b97-40dd-9b06-e4b6184ab9c3.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "auriculares",
+    "titulo": "Cascos",
+    "autor": "moodi (geometría propia, tools/piezas3d.mjs)",
+    "licencia": "propia",
+    "ficha": "tools/piezas3d.mjs → cascos",
+    "generador": "cascos",
+    "vistas": {
+      "izq2": -62,
+      "izq": -32,
+      "frente": 0,
+      "der": 32,
+      "der2": 62
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "auriculares-polypizza",
+    "titulo": "Headphones",
+    "autor": "CreativeTrio",
+    "licencia": "CC0",
+    "ficha": "https://poly.pizza/m/PSsWSIAYIL",
+    "url": "https://static.poly.pizza/b72a848f-b4c6-40fb-ada7-69c4c524bd27.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": false
+  },
+  {
+    "nombre": "perro-orejas",
+    "titulo": "Orejas de perro",
+    "autor": "moodi (geometría propia, tools/piezas3d.mjs)",
+    "licencia": "propia",
+    "ficha": "tools/piezas3d.mjs → perroOrejas",
+    "generador": "perroOrejas",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "perro-nariz",
+    "titulo": "Nariz de perro",
+    "autor": "moodi (geometría propia, tools/piezas3d.mjs)",
+    "licencia": "propia",
+    "ficha": "tools/piezas3d.mjs → perroNariz",
+    "generador": "perroNariz",
+    "lado": 256,
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "perro-lengua",
+    "titulo": "Lengua de perro",
+    "autor": "moodi (geometría propia, tools/piezas3d.mjs)",
+    "licencia": "propia",
+    "ficha": "tools/piezas3d.mjs → perroLengua",
+    "generador": "perroLengua",
+    "lado": 256,
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": true
+  },
+  {
+    "nombre": "cuerno",
+    "titulo": "Bull horn",
+    "autor": "Poly by Google",
+    "licencia": "CC-BY 3.0",
+    "ficha": "https://poly.pizza/m/a47Cj9TMSSu",
+    "url": "https://static.poly.pizza/665354b2-d053-4460-9ede-5a8864df67ed.glb",
+    "vistas": {
+      "izq": -32,
+      "frente": 0,
+      "der": 32
+    },
+    "empaquetar": false
+  }
+]

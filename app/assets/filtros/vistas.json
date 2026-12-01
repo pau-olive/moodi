@@ -1,0 +1,49 @@
+{
+ "auriculares": {
+  "izq2": -62,
+  "izq": -32,
+  "frente": 0,
+  "der": 32,
+  "der2": 62
+ },
+ "perro-orejas": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "perro-nariz": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "perro-lengua": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "corona": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "gafas": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "aureola": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "orejas-conejo": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ },
+ "sombrero": {
+  "izq": -32,
+  "frente": 0,
+  "der": 32
+ }
+}

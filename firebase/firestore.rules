@@ -1,0 +1,1908 @@
+rules_version = '2';
+
+// moodi — por defecto denegar; conceder lo mínimo.
+// Invariantes: no hay chat sin una solicitud de mood detrás (aceptada por quien
+// la recibe, o nacida ya aceptada porque quien escribe SIGUE al destinatario —
+// ver `entraDirecto`), el bloqueo es bidireccional, los chats sólo los crean las
+// Cloud Functions, y el corazón es anónimo: nadie puede leer, ni deducir, quién
+// dio uno.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isSelf(u) { return signedIn() && uid() == u; }
+    // ⚠️ A PRUEBA DE FICHA QUE NO EXISTE. `get()` sobre un documento ausente
+    // devuelve null, y `null.data` NO da `false`: revienta la evaluación entera
+    // («Null value error») y la regla deniega. Devolver un mapa vacío es lo que
+    // hace que `.get('campo', porDefecto)` siga funcionando y conteste lo que
+    // toca: quien no tiene ficha no tiene mood, no es privado y no tiene el chat
+    // cerrado. Ver `docs/seguridad.md` §17 — esto tumbó el alta el 21-ago-2026.
+    function userData(u) {
+      return get(/databases/$(db)/documents/users/$(u)) == null
+          ? {}
+          : get(/databases/$(db)/documents/users/$(u)).data;
+    }
+
+    // ── LA EDAD: DESDE LOS 14, EN DOS MUNDOS ─────────────────────────────
+    //
+    // Hasta el 11-nov-2026 moodi era sólo para mayores de 18. Desde entonces
+    // se entra con 14 (LOPDGDD art. 7: desde los 14 el menor consiente él mismo
+    // el tratamiento de sus datos), pero en DOS MUNDOS ESTANCOS: `menor`
+    // (14-17) y `adulto` (18+). Un menor sólo ve, encuentra y contacta a
+    // menores; un adulto, sólo a adultos. Ver la cabecera de
+    // firebase/functions/mundos.js.
+    //
+    // La misma cifra vive en `_tieneEdadMinima` (app/lib/screens/onboarding.dart)
+    // porque el cliente ya la aplica en el selector de fecha; sin esto, un
+    // cliente hecho a mano se la saltaría. `timestamp.date(...)` construye la
+    // fecha de "hoy hace N años"; nacer ese día o antes es tenerlos cumplidos.
+    function tieneAnos(birthDate, n) {
+      return birthDate <= timestamp.date(request.time.year() - n, request.time.month(), request.time.day());
+    }
+    function esMayorDeEdad(birthDate) { return tieneAnos(birthDate, 18); }
+    function tieneEdadMinima(birthDate) { return tieneAnos(birthDate, 14); }
+    // El mundo que corresponde a una fecha de nacimiento que ya pasa de 14.
+    function mundoDeNacimiento(birthDate) {
+      return esMayorDeEdad(birthDate) ? 'adulto' : 'menor';
+    }
+
+    // ── EL MUNDO DE QUIEN PIDE, Y EL DE LOS DEMÁS ───────────────────────
+    //
+    // `users/{u}.mundo` lo escribe SÓLO el servidor (`mundos.sellarMundoDe`) y
+    // estas reglas no dejan que el cliente lo ponga ni lo cambie (ver `create`
+    // y `update` de `users`). El token trae lo mismo en la reclamación `mundo`
+    // (y la edad en `edad`), sellada también por el servidor.
+    //
+    // FALLAR CERRADO. Lo contrario de lo que hacía la edad hasta hoy («sin
+    // sello no se filtra»): quien no tiene mundo conocido no ve a nadie.
+    //  · Del token: la reclamación `mundo`; si no está (tokens sellados antes
+    //    de que existiera), se deduce de `edad`; y sin ninguna de las dos, null.
+    //  · `miMundo()` exige ADEMÁS que el token y la ficha digan lo mismo. Es lo
+    //    que cierra la hora que tarda en renovarse el token de quien acaba de
+    //    cumplir 18: la ficha ya dice `adulto`, el token aún `menor`, y mientras
+    //    no cuadren no se ve a nadie (en vez de seguir viendo a los menores).
+    //    Cuesta un `get` de la propia ficha, que casi todas las reglas de abajo
+    //    ya abrían (`notBlocked`, `tieneMood`) y que dentro de una evaluación se
+    //    resuelve una sola vez.
+    //  · `mismoMundo(otro)`: tu mundo contra el de la ficha del otro. Sin
+    //    `mundo` en esa ficha, no.
+    function mundoDeEdad(edad) {
+      return edad >= 18 ? 'adulto' : (edad >= 14 ? 'menor' : null);
+    }
+    function mundoDelToken() {
+      return request.auth.token.get('mundo', null) in ['menor', 'adulto']
+          ? request.auth.token.mundo
+          : (request.auth.token.get('edad', null) is number
+              ? mundoDeEdad(request.auth.token.edad)
+              : null);
+    }
+    function miMundo() {
+      return signedIn()
+          && mundoDelToken() != null
+          && userData(uid()).get('mundo', null) == mundoDelToken()
+        ? mundoDelToken() : null;
+    }
+    // ── LO QUE UN MENOR NO PUEDE PONERSE: FIESTA, AFTER Y ALCOHOL ─────────
+    //
+    // Pau, 11-nov-2026: «quita los moods de fiesta a menores». Los moods base
+    // `fiesta` y `after` y cualquier texto que nombre alcohol o garito quedan
+    // sólo para ADULTOS confirmados; un menor —o alguien de quien no se sabe el
+    // mundo— no los puede escribir (falla cerrado). Lo mismo aplican la app
+    // (`core/menores.dart`) y el servidor (`moodPermitido` en
+    // functions/mundos.js).
+    //
+    // El patrón es EL MISMO carácter a carácter en los tres sitios (lo vigila
+    // `app/test/menores_test.dart`). Va sobre `lower()` y sin quitar tildes,
+    // que las reglas no saben: las variantes con tilde van dentro del patrón.
+    function conAlcohol(t) {
+      return t is string
+          && t.lower().matches('(?s).*(^|[^a-z0-9áéíóúüñ])(copas?|copichuelas?|cañas?|cañitas?|birras?|birrita|cerve[a-záéíóúñ]*|vinos?|vinitos?|vinac[oa]s?|vermu[a-záéíóúñ]*|vermú[a-záéíóúñ]*|chupitos?|cubatas?|cubalibres?|botell[oó]n[a-záéíóúñ]*|botell[ií]n[a-záéíóúñ]*|alcohol[a-záéíóúñ]*|tequilas?|garitos?|resac[a-záéíóúñ]*|discotecas?|afters?|whisk[a-záéíóúñ]*|vodka|ginebra|gin|gintonics?|mojitos?|sangr[ií]as?|kalimotxo|calimocho|c[oó]ctel[a-záéíóúñ]*|cocktails?|pubs?|borrach[a-záéíóúñ]*|cerveceo|bebercio|copeo|priva|privar|barra)([^a-z0-9áéíóúüñ]|$).*');
+    }
+    function moodApto(mundo, base, texto) {
+      return mundo == 'adulto'
+          || (!(base in ['fiesta', 'after']) && !conAlcohol(texto));
+    }
+
+    function mismoMundo(otro) {
+      return miMundo() != null && userData(otro).get('mundo', null) == miMundo();
+    }
+
+    // Reciprocidad del handoff (S13): el mood se pide cada día y sin mood no
+    // ves a nadie ni apareces para nadie. `moodExpiresAt` en el pasado cuenta
+    // como no tener mood — es el mismo criterio que `AppUser.activeMood`.
+    function tieneMood(u) {
+      return userData(u).get('currentMood', null) != null
+          && userData(u).get('moodExpiresAt', request.time) > request.time;
+    }
+
+    // OJO CON EL CAMPO QUE NO ESTÁ. Antes esto leía `.blocked` a pelo, y una
+    // ficha sin ese campo hace que la regla dé ERROR y deniegue. Daba igual
+    // mientras `notBlocked` sólo se usaba al CREAR cosas (quien escribe siempre
+    // tiene ficha completa), pero desde que también guarda el `get` de
+    // `users/{u}` se aplica a CUALQUIER ficha que alguien mire — incluidas las
+    // de antes de que existiera el bloqueo, que no lo llevan. Con
+    // `get('blocked', [])` la ausencia significa lo que de verdad significa: no
+    // has bloqueado a nadie.
+    // ── LA LISTA DE BLOQUEO, A PRUEBA DE FICHA QUE NO EXISTE ─────────────
+    //
+    // `userData(u)` hace `get(...).data`, y sobre un documento QUE NO EXISTE
+    // `get()` devuelve null: `.data` sobre null revienta la evaluación entera
+    // y la regla deniega con «Null value error», no con un `false` limpio.
+    //
+    // Eso tumbó el ALTA el 21-ago-2026: la primera lectura de toda cuenta nueva
+    // es su PROPIA ficha, que todavía no existe, y la app moría con «No se pudo
+    // iniciar». El `.get('blocked', [])` cubría el CAMPO ausente; esto cubre el
+    // DOCUMENTO ausente, que es otra cosa y es la que faltaba.
+    //
+    // Y no cuesta una lectura más: los `get()` a la MISMA ruta dentro de una
+    // evaluación se resuelven una sola vez, así que el ternario no dobla el
+    // presupuesto de documentos (el tope de 10 que ya vigilan `etiquetas` y
+    // `likes`). Comprobado con `qa/etiquetas-reglas.mjs` y `qa/seguir-reglas.mjs`.
+    //
+    // Quien no tiene ficha no ha bloqueado a nadie y nadie le ha bloqueado a él:
+    // la lista vacía es la respuesta correcta, no un apaño.
+    function bloqueadosDe(u) {
+      return userData(u).get('blocked', []);
+    }
+
+    function notBlocked(other) {
+      return !(uid() in bloqueadosDe(other))
+          && !(other in bloqueadosDe(uid()));
+    }
+
+    // ── Seguir y perfil privado ─────────────────────────────────────────
+    //
+    // Por norma TODO EL MUNDO es público: `profilePrivate` no existe en las
+    // cuentas de antes, y no estar es ser público. Sólo lo enciende quien
+    // quiere, desde Ajustes.
+    //
+    // Privado NO es invisible: la ficha (`users/{u}`) se sigue leyendo entera,
+    // que es lo que hace falta para que Cerca funcione y para poder decidir si
+    // seguir a alguien. Lo que se cierra es el CONTENIDO.
+    // La franja de edad a la que sales: dos enteros, dentro de los topes y en
+    // orden. `get(campo, ...)` a los dos lados para que valga también en la
+    // ficha que todavía no los tiene (una cuenta anterior a esto que edite su
+    // bio no puede quedarse bloqueada por un campo que nunca escribió).
+    // El color personal: uno de la paleta cerrada, o ninguno. La lista está en
+    // `ColorPerfil`, en app/lib/core/color_perfil.dart; si allí se añade uno,
+    // hay que añadirlo aquí — y por eso están los dos sitios nombrados.
+    // ⚠️ ESTA LISTA ES LA DE `ColorPerfil` (app/lib/core/color_perfil.dart) Y
+    // TIENE QUE SER LA MISMA. No es una copia de adorno: el color de partida de
+    // una cuenta nueva NO lo elige nadie, sale de su uid
+    // (`ColorPerfil.porUid`), así que una clave que esté en la app y no aquí no
+    // es un caso raro — le toca a una cuenta de cada tantas, al azar, y a esa
+    // le deniega el `create` entero.
+    //
+    // Es exactamente lo que pasó: los seis últimos colores se añadieron a la
+    // app el 21-ago-2026 («pon más colores») y aquí no. Desde entonces, **6 de
+    // cada 16 altas (37 %) morían con `permission-denied`** y en pantalla salía
+    // «No se pudo crear el perfil», sin más pista. Medido el 1-sep-2026 con
+    // tres altas seguidas: `marino` y `marron` denegadas, `rojo` bien.
+    function colorDePaleta(d) {
+      return d.get('colorPerfil', 'violeta') in
+        ['violeta','azul','turquesa','verde','oliva','naranja','rojo','rosa','ciruela','grafito',
+         'marino','pizarra','bosque','mostaza','marron','vino'];
+    }
+
+    function franjaValida(d) {
+      return d.get('verMeEdadMin', 18) is int
+          && d.get('verMeEdadMax', 120) is int
+          && d.get('verMeEdadMin', 18) >= 18
+          && d.get('verMeEdadMax', 120) <= 120
+          && d.get('verMeEdadMin', 18) <= d.get('verMeEdadMax', 120);
+    }
+
+    // LA FRANJA DE CADA MUNDO. La de un menor está CLAVADA a 14-17 (no la puede
+    // abrir ni a un adulto ni a nadie); la de un adulto es la de siempre,
+    // configurable dentro de 18-120 (`franjaValida`).
+    //
+    // Que las dos franjas NO SE TOQUEN es lo que sostiene la regla de `list` de
+    // abajo: la consulta de Cerca filtra por la franja con la edad del token,
+    // así que un adulto (18+) nunca encaja en la franja de un menor (máx. 17) y
+    // un menor (máx. 17) nunca encaja en la de un adulto (mín. 18).
+    function franjaDelMundo(d, mundo) {
+      return mundo == 'menor'
+          ? (d.get('verMeEdadMin', 0) == 14 && d.get('verMeEdadMax', 0) == 17)
+          : (mundo == 'adulto' && franjaValida(d));
+    }
+    // El mundo de una ficha que ya existe: el sellado, o —si aún no lo lleva,
+    // en el rato entre el alta y el disparador— el que sale de su fecha.
+    function mundoDeFicha(d) {
+      return d.get('mundo', null) in ['menor', 'adulto']
+          ? d.mundo : mundoDeNacimiento(d.birthDate);
+    }
+
+    function perfilPrivado(u) {
+      return userData(u).get('profilePrivate', false) == true;
+    }
+
+    // ¿`quien` sigue a `aQuien`, aceptado? El id determinista "{from}_{to}" es
+    // lo que permite resolverlo con un `get` y sin recorrer nada.
+    function sigueA(quien, aQuien) {
+      return exists(/databases/$(db)/documents/follows/$(quien + '_' + aQuien))
+          && get(/databases/$(db)/documents/follows/$(quien + '_' + aQuien)).data.state == 'activo';
+    }
+
+    // ── Quién te puede ESCRIBIR ─────────────────────────────────────────
+    //
+    // Segundo interruptor de Privacidad, INDEPENDIENTE del perfil privado.
+    // Por norma el chat está ABIERTO: `chatSoloSeguidores` no existe en las
+    // cuentas de antes, y no estar es tenerlo abierto — igual que con
+    // `profilePrivate`. Los cuatro estados se combinan libremente.
+    //
+    // Y sigue la misma línea que separa VER de HABLAR: seguir sirve para ver,
+    // la solicitud de mood para hablar. Esto no convierte seguir en permiso de
+    // chat; sólo deja que cada uno exija ESE trámite antes de recibir una
+    // solicitud.
+    function chatCerrado(u) {
+      return userData(u).get('chatSoloSeguidores', false) == true;
+    }
+
+    // Con el chat cerrado, sólo pasan dos casos, y los dos son señal de
+    // interés YA declarada por una de las partes:
+    //
+    //  · quien te SIGUE (`sigueA(uid(), u)`): es literalmente lo que anuncia el
+    //    interruptor;
+    //  · a quien TÚ sigues (`sigueA(u, uid())`): si has seguido a alguien ya has
+    //    dicho que te interesa, y cerrarle la puerta a que te escriba dejaría
+    //    el ajuste en una trampa — le sigues, ve tu contenido, y no te puede
+    //    decir nada. Además evita el punto muerto de dos cuentas cerradas que
+    //    se siguen sin poder empezar.
+    //
+    // Un "sigue" PENDIENTE no cuenta: `sigueA` exige `state == 'activo'`, así
+    // que pedir seguir a un privado no abre por la puerta de atrás lo que ese
+    // privado aún no ha aceptado.
+    //
+    // Coste: dos `get` de `follows` como mucho, y la ficha del destinatario ya
+    // la abre `notBlocked`. Son escrituras sueltas (crear UNA solicitud), no
+    // listados, así que el tope de 10 documentos por consulta —el que rompió la
+    // tira de historias— no se acerca ni de lejos. Y NO se ha copiado ningún
+    // sello tipo `autorPrivado` a otra colección justamente porque aquí no hay
+    // ninguna consulta de `list` implicada: `likes` sólo se lista por
+    // `fromUser`/`toUser` (los tuyos), y esas reglas no miran esto.
+    function puedeEscribirA(u) {
+      return !chatCerrado(u) || sigueA(uid(), u) || sigueA(u, uid());
+    }
+
+    // ── VÍA DIRECTA: seguir abre conversación ───────────────────────────
+    //
+    // Cambio de fondo del 15-ago-2026. Hasta ahora la solicitud de mood era el
+    // ÚNICO camino a un chat. Ahora hay dos, y el que decide cuál es el
+    // seguimiento:
+    //
+    //  · si SIGUES a alguien, le abres conversación DIRECTAMENTE, sin pedir
+    //    permiso y sin que tenga que aceptar nada;
+    //  · si no, sigue haciendo falta la solicitud de mood de siempre.
+    //
+    // El directo lo da seguir en UN solo sentido —quien sigue escribe a quien
+    // es seguido— y no al revés, que es lo que dijo el dueño ("seguidores
+    // entran directo"). Que alguien te siga NO te da el directo hacia él: su
+    // interés le abre a ÉL la puerta hacia ti, no a ti hacia él. Al revés
+    // sería que seguir a alguien le diera permiso para escribirte, o sea,
+    // convertir el botón de seguir en un botón de invadir.
+    //
+    // `sigueA` exige `state == 'activo'`: un "sigue" PENDIENTE de que un perfil
+    // privado lo acepte NO abre chat directo. Es el mismo cuidado que arriba y
+    // se comprueba en `qa/chat-cerrado-reglas.mjs`.
+    //
+    // Ojo con lo que NO cambia: el chat en sí se sigue creando SÓLO desde una
+    // Cloud Function (`chats` sigue con `create: if false`). Lo que se abre
+    // aquí es la puerta de la SOLICITUD, que nace ya aceptada; el resto del
+    // camino es exactamente el de siempre. Así no hay que darle al cliente
+    // permiso para escribir documentos de `chats`, que es donde viven `mode`,
+    // `users` y `unread` — un cliente hecho a mano se fabricaría una
+    // conversación con quien quisiera.
+    function entraDirecto(u) {
+      return sigueA(uid(), u);
+    }
+
+    // ── Ver el contenido de alguien SIN mirar su ficha ──────────────────
+    //
+    // Antes esto se resolvía con un `get` a `users/{autor}` para saber si era
+    // privado. No se puede: Firestore corta a 10 los documentos que una regla
+    // abre POR CONSULTA, y la tira de historias pide 30 uids de golpe con un
+    // `whereIn`. La consulta entera se denegaba y Home decía "nadie de aquí
+    // cerca ha publicado nada" con 43 personas en la lista (medido contra el
+    // emulador: n=10 → 200, n=20 → 403).
+    //
+    // Ahora cada apunte lleva copiado `autorPrivado`. Y hacen falta DOS reglas,
+    // no una, porque `get` y `list` no son lo mismo:
+    //
+    //  · `get` mira UN documento y lo tiene delante: se puede leer el campo, y
+    //    no llevarlo cuenta como público (los apuntes de antes del interruptor).
+    //  · `list` NO tiene los documentos delante. Una regla de lista se
+    //    comprueba contra la CONSULTA, no contra lo que devuelve: sólo se sabe
+    //    lo que la consulta acota. Por eso aquí se lee `resource.data.autorPrivado`
+    //    A PELO, sin valor por defecto. Es la diferencia entre que funcione y
+    //    que sea un colador: con `get('autorPrivado', false)` el motor da por
+    //    bueno el defecto —el campo no está acotado— y DEJA LEER EL CONTENIDO
+    //    PRIVADO DE CUALQUIERA. Comprobado contra el emulador; ver
+    //    `qa/autor-privado-reglas.mjs`.
+    //
+    // Consecuencia para el cliente: la tira tiene que pedir
+    // `.where('autorPrivado', isEqualTo: false).where('userId', whereIn: [...])`.
+    // Así el motor puede demostrar la regla con lo que la consulta acota, no
+    // abre ni un documento, y el `whereIn` vuelve a ser de 30 sin límite
+    // ninguno. El contenido de los privados a los que sigues se pide aparte,
+    // por sus uids y en tandas de 10 como mucho: ahí sí hay un documento por
+    // autor (el del seguimiento) y el tope de 10 vuelve a contar.
+    function puedeVerApunte(d) {
+      return signedIn()
+          && (uid() == d.userId
+              || ((d.get('autorPrivado', false) == false
+                   // El contenido PÚBLICO de un menor lleva `autorPrivado: true`
+                   // siempre y su apertura real en `abiertoMenores` (ver
+                   // `selloDeAutorCuadra`, más abajo).
+                   || d.get('abiertoMenores', false) == true
+                   || sigueA(uid(), d.userId))
+                  // EL BLOQUEO (docs/seguridad.md §5). Aquí sí cabe `notBlocked`:
+                  // un `get` es de un documento suelto y mira las fichas EN VIVO,
+                  // así que se cierra en el momento de bloquear. En el `list`
+                  // no cabe (dos `get` por documento): ahí va `bp`, abajo.
+                  && notBlocked(d.userId)
+                  // LOS DOS MUNDOS, mirando las fichas EN VIVO (las dos ya las
+                  // ha abierto `notBlocked`: no cuesta nada más).
+                  && mismoMundo(d.userId)));
+    }
+
+    // Y un último camino para las listas que NO acotan `autorPrivado`: mirar
+    // al autor, como se hacía antes. Es lo que mantiene en pie la galería de
+    // una ficha concreta (`where userId == X`), que es de un autor solo y ahí
+    // un `get` no molesta.
+    //
+    // El ORDEN importa, y es el de lo que cuesta cada cosa:
+    //  · si la consulta acota `autorPrivado == false`, se demuestra ahí mismo
+    //    y no se abre NI UN documento — de ahí que la tira pueda pedir 30,
+    //    o 300;
+    //  · un privado al que sigues cuesta un documento (el del seguimiento), así
+    //    que caben ~10 por consulta;
+    //  · y sólo si nada de eso vale se mira la ficha del autor, que es el `get`
+    //    caro que empezó todo esto. Pedir muchos autores sin el filtro vuelve a
+    //    chocar con el tope de 10, y eso es a propósito: la consulta buena es
+    //    la de arriba.
+    //
+    // ── Y LOS DOS MUNDOS, SIN ROMPER LAS VERSIONES PUBLICADAS ───────────
+    //
+    // La tira de las versiones ya publicadas pide `autorPrivado == false` y
+    // nada más. Para que eso siga funcionando SIN pedirles un filtro nuevo, y a
+    // la vez un adulto no pueda listar nada de un menor, el contenido de un
+    // menor lleva SIEMPRE `autorPrivado: true` (su apertura real va en
+    // `abiertoMenores`). Así `autorPrivado == false` IMPLICA «el autor es
+    // adulto», y basta con exigir que quien lista también lo sea. Los menores
+    // piden lo suyo con `abiertoMenores == true`, que sólo lleva el contenido de
+    // menores. Las dos implicaciones las garantiza `selloDeAutorCuadra` al
+    // crear (y el servidor al resellar), y ninguna de las dos se puede tocar
+    // después.
+    //
+    // Las dos primeras ramas miran el mundo en el TOKEN, no en tu ficha. Es a
+    // propósito y está medido: en una lista el motor evalúa esa rama antes de
+    // mirar documento alguno, y abrir tu ficha ahí gasta uno de los 10
+    // documentos de CADA consulta — la tanda de 10 privados seguidos de las
+    // versiones publicadas (`_kPrivadosPorConsulta`) pasaba a denegarse
+    // entera. El token sólo se queda viejo en un sentido (menor → adulto al
+    // cumplir 18), así que:
+    //  · rama de adultos: un token que dice «adulto» es de un adulto;
+    //  · rama de menores: un token que dice «menor» puede ser de alguien que
+    //    cumplió 18 hace menos de una hora, y por eso ESA rama sí abre la ficha
+    //    (`miMundo()`). La pagan sólo los menores, que sólo usan la app nueva
+    //    (las publicadas no dejan registrarse por debajo de 18), y allí la
+    //    tanda es de 9.
+    //
+    // El tercer camino tiene dos ramas y cada una prueba el mundo con lo que ya
+    // tiene abierto, para no gastar un documento más por autor:
+    //  · SEGUIDOS: un seguimiento sólo nace entre personas del mismo mundo
+    //    (regla de `follows` + `onLikeCreated`), y quien cambia de mundo al
+    //    cumplir 18 pierde en ese mismo paso los que cruzaban (`cortarPuentes`
+    //    en `functions/mundos.js`). Así que el seguimiento activo YA demuestra
+    //    el mismo mundo; se exige además un mundo en el token (falla cerrado
+    //    sin sello). Mirar la ficha del autor aquí costaría un documento por
+    //    seguido y bajaría el tope de ~10 a ~5 por consulta.
+    //  · GALERÍA de una ficha pública: ya se abre la ficha del autor para ver
+    //    si es privado, y `mismoMundo` mira su mundo en ese mismo `get`.
+    function puedeListarApunte(d) {
+      return signedIn()
+          && (uid() == d.userId
+              || (((d.autorPrivado == false && mundoDelToken() == 'adulto')
+                   || (mundoDelToken() != null && sigueA(uid(), d.userId))
+                   || (mundoDelToken() == 'menor' && d.abiertoMenores == true
+                       && miMundo() == 'menor')
+                   || (!perfilPrivado(d.userId) && mismoMundo(d.userId)))
+                  && noMeBloqueo(d.userId)));
+    }
+
+    // ── EL BLOQUEO EN LAS LISTAS, SIN ABRIR NI UN DOCUMENTO ─────────────
+    //
+    // `bp` («bloqueado por») es una reclamación del token con los uids de
+    // quien te ha bloqueado; la sella el servidor (`onBloqueoCambiado`, en
+    // functions/bloqueos.js) y nadie se la puede poner ni quitar. Como la
+    // edad, viene resuelta con la petición: no cuesta ningún `get` y el motor
+    // la demuestra con lo que la consulta acota (`userId ==` o `userId in
+    // [...]`). Si la tira pidiera un uid que te ha bloqueado, la consulta
+    // entera se denegaría — pero la tira sale de Cerca, que ya quita a quien
+    // te bloqueó (`watchNearby`). Comprobado contra un emulador aparte el
+    // 6-nov-2026. Cuesta lo que tarde en renovarse el token (una hora como
+    // mucho); el `get` de arriba se cierra al instante.
+    function noMeBloqueo(autor) {
+      return !(autor in request.auth.token.get('bp', []));
+    }
+
+    // El apunte tiene que decir la VERDAD sobre su autor. Se comprueba al
+    // crearlo (una escritura suelta: aquí un `get` no cuesta nada) y no se
+    // puede tocar después — ni en `fotos` (el `update` sólo deja `principal` y
+    // `destacada`) ni en `destacados`. Sin esto, cualquiera se pondría
+    // `autorPrivado: false` siendo privado y enseñaría su contenido a todos, o
+    // se lo pondría `true` a lo ya publicado. Al cambiar el interruptor los
+    // reescribe el servidor (`onPrivacidadCambiada`), que se salta las reglas.
+    //
+    // Desde el 11-nov-2026 el sello dice también el MUNDO del autor, con la
+    // forma de `mundos.selloAutor` (firebase/functions/mundos.js):
+    //  · adulto: `autorPrivado` = su privacidad; `autorMundo` 'adulto' u omitido
+    //    (las versiones publicadas no lo mandan, y omitido es adulto); y NUNCA
+    //    `abiertoMenores`;
+    //  · menor: `autorPrivado` SIEMPRE true, `autorMundo: 'menor'` y su
+    //    privacidad real en `abiertoMenores` (true = perfil público).
+    // Sin mundo conocido, no se publica nada.
+    function selloDeAutorCuadra() {
+      return request.resource.data.autorPrivado is bool
+          && (miMundo() == 'menor'
+              ? (request.resource.data.autorPrivado == true
+                 && request.resource.data.get('autorMundo', null) == 'menor'
+                 && request.resource.data.get('abiertoMenores', null) == !perfilPrivado(uid()))
+              : (miMundo() == 'adulto'
+                 && request.resource.data.autorPrivado == perfilPrivado(uid())
+                 && request.resource.data.get('autorMundo', 'adulto') == 'adulto'
+                 && !('abiertoMenores' in request.resource.data)));
+    }
+
+    match /users/{u} {
+      // `get` (una ficha concreta) se mantiene abierto a cualquier sesión: de
+      // ahí salen el nombre y el mood de una conversación ya abierta, y cerrarlo
+      // dejaría los chats sin cabecera.
+      //
+      // `list` (recorrer la colección) es OTRA cosa: es exactamente la consulta
+      // de gente cercana. Sin mood vivo no se concede, y así "sin mood no ves a
+      // nadie" deja de ser una comprobación del cliente y pasa a ser del
+      // servidor. La excepción es la lista de bloqueados (S64): ahí cada
+      // documento devuelto está en TU lista de bloqueo, cosa que la consulta de
+      // Cerca no cumple, así que no abre ninguna puerta.
+      //
+      // La parte LEJANA del mapa (más de 500 m, anónima) se calcula en la
+      // callable `radarLejano`, que devuelve recuentos por zona sin uid ni
+      // coordenadas. Si algún día alguien la reimplementa leyendo `users` desde
+      // el cliente, habrá roto la promesa aunque la pantalla siga pintando lo
+      // mismo.
+      //
+      // ⚠️ Y esta regla NO lo impide: quien esté dentro puede recorrer `users`
+      // y llevarse el `lat`/`lng` exacto de gente que en pantalla sale como
+      // zona anónima. La app no lo hace —`watchNearby` pide sólo una caja
+      // alrededor de tu posición, ver `kCajaLat` en `data/repo.dart`—, pero es
+      // el cliente quien se porta bien, no el servidor quien lo obliga.
+      //
+      // Se intentó obligarlo aquí y NO SE PUEDE, comprobado contra el emulador
+      // el 11-ago-2026 (no volver a intentarlo sin leer esto):
+      //
+      //  · Con la caja en números FIJOS la regla funciona: la consulta con caja
+      //    devuelve sus documentos y la consulta sin caja se deniega. O sea que
+      //    el mecanismo (condición sobre `resource.data` en un `list`) es bueno.
+      //  · En cuanto uno solo de los cuatro límites sale de `userData(uid())`
+      //    —tu propia posición, que es lo único que hace útil la caja— la
+      //    consulta se deniega SIEMPRE, con caja y sin ella: `evaluation error
+      //    … for 'list'`. Un valor traído con `get()` no vale para comparar
+      //    contra `resource.data` en una consulta de lista.
+      //  · El síntoma en pantalla es el peor posible: Cerca sale VACÍA y parece
+      //    que no hay nadie. Ya pasó una vez.
+      //
+      // Si algún día hay que obligarlo de verdad, el sitio no es este fichero:
+      // es servir también Cerca desde una callable que devuelva la distancia ya
+      // en tramos (como hace `radarLejano` con las zonas), a cambio de perder
+      // la lista en vivo. Eso es una decisión de producto, no de las reglas.
+      //
+      // ── Y EL BLOQUEO TAMBIÉN CIERRA LA FICHA ───────────────────────────
+      //
+      // `get` estaba abierto a cualquier sesión, así que alguien a quien has
+      // BLOQUEADO seguía pudiendo leerte la ficha entera —nombre, biografía,
+      // foto, mood de hoy, ciudad, contadores— con sólo pedir su documento por
+      // id. Bloquear cerraba el chat, la solicitud de mood y el corazón, pero
+      // no lo primero que hace quien te molesta: mirarte.
+      //
+      // `notBlocked` es bidireccional (lo mismo que ya aplican `likes`,
+      // `hearts` y `follows`): ni el que bloqueó ve al bloqueado ni al revés.
+      // Cuesta DOS accesos a documento —las dos fichas—, y aquí eso no importa:
+      // un `get` es de un documento suelto, no de una consulta, así que el tope
+      // de 10 por consulta ni se acerca.
+      //
+      // ⚠️ ESTO NO SE PUEDE BAJAR AL `list` DE ABAJO. Una regla de lista se
+      // comprueba documento a documento, así que `notBlocked` ahí serían dos
+      // `get` POR CADA UNO de los devueltos: con más de cinco personas cerca la
+      // consulta entera se deniega y Cerca —y la tira de historias— se quedan
+      // vacías sin explicación. Es exactamente el fallo que ya se pagó una vez
+      // con `sigueA` dentro de `puedeListarApunte`, y está contado ahí arriba.
+      // Que un bloqueado no salga en la LISTA se filtra en el cliente, como
+      // hasta ahora; lo que esta línea cierra es la puerta de atrás, que es
+      // pedir la ficha por id.
+      //
+      // Y TAMPOCO SE PUEDE CON EL TOKEN, como sí se hace en `fotos` y
+      // `destacados` (`noMeBloqueo`). Probado contra un emulador aparte el
+      // 6-nov-2026, para que nadie vuelva a gastar la tarde:
+      //  · en una regla de `list` el comodín `{u}` llega NULO y
+      //    `resource.id` / `resource['__name__']` no existen, así que no hay
+      //    con qué comparar la reclamación `bp`;
+      //  · copiar el uid a un campo y exigir un `not-in` en la consulta NO
+      //    sirve: el motor da por buena la regla con CUALQUIER `not-in`
+      //    (`uid not-in ['Q']` dejaba pasar al que estaba en `bp`).
+      // Cerrar de verdad la lista exige servir Cerca desde una callable (que
+      // ya filtra el bloqueo en los dos sentidos, como `radarLejano`); es el
+      // mismo paso que sacar `lat`/`lng` de `users` (seguridad.md §16).
+      //
+      // ── Y LOS DOS MUNDOS ───────────────────────────────────────────────
+      //
+      // Una ficha de menor sólo la lee un menor, y una de adulto sólo un
+      // adulto (`mismoMundo`: tu mundo —token y ficha de acuerdo— contra el
+      // `mundo` de la ficha pedida). Sin mundo conocido por cualquiera de los
+      // dos lados, no. Es la puerta de atrás más directa: pedir por id la ficha
+      // de alguien que has encontrado por otro sitio (una arroba, un enlace).
+      // No cuesta nada más: las dos fichas ya las abre `notBlocked`.
+      allow get: if signedIn() && (uid() == u || (notBlocked(u) && mismoMundo(u)));
+      //
+      // ── LA FRANJA DE EDAD A LA QUE SALE CADA UNO ───────────────────────
+      //
+      // El ajuste "a qué edades quiero salir" se aplica AQUÍ, y no sólo en la
+      // pantalla: si viviera en la app, cualquiera se lo saltaría con un
+      // cliente propio y la promesa sería falsa. Cada documento devuelto tiene
+      // que aceptar la edad de quien consulta.
+      //
+      // La edad sale del TOKEN y no de la ficha de quien mira, y eso no es
+      // rebuscamiento: en un `list`, un valor traído con `get()` NO se puede
+      // comparar contra `resource.data` (es lo mismo que está explicado arriba
+      // para la caja de coordenadas; se probó y la consulta se deniega
+      // siempre). Lo que sí vale es `request.auth.token`, que viene resuelto
+      // con la petición. Quien sella esa reclamación es el servidor
+      // (`sellarEdad` en functions/index.js) y nadie más: no se puede uno
+      // escribir la edad que le convenga.
+      //
+      // SIN SELLO NO SE FILTRA. Las cuentas anteriores a esto no lo llevan, y
+      // dejarlas sin Cerca sería mucho peor que no filtrarles. Y no abre
+      // ninguna puerta: el sello no se lo puede quitar nadie a sí mismo.
+      //
+      // La lista de BLOQUEADOS se queda fuera del filtro, como ya estaba: sus
+      // documentos se devuelven por estar en TU lista, no por estar cerca.
+      //
+      // ── LOS DOS MUNDOS EN LA LISTA (11-nov-2026) ───────────────────────
+      //
+      // Aquí no se puede pedir `resource.data.mundo == …`: una regla así exige
+      // que la CONSULTA filtre por `mundo`, y ninguna versión publicada lo hace
+      // (la 1.0.4 monta Cerca con esta lista; la 1.0.5 ya usa `cercaDe`, pero
+      // sigue listando para el Bluetooth y los bloqueados). Se romperían todas.
+      //
+      // Lo que sí se puede, y separa los mundos igual de bien, es la FRANJA:
+      //  · la de un menor está clavada a 14-17 y la de un adulto nunca baja de
+      //    18 (lo garantizan `create` y `update`, y el servidor al cambiar a
+      //    alguien de mundo). Las dos franjas no se tocan;
+      //  · la consulta tiene que traer la franja con la edad del TOKEN, así que
+      //    un adulto (18+) no encaja nunca en la de un menor y al revés.
+      // Y ahora se FALLA CERRADO: lo que antes era «sin sello no se filtra» es
+      // «sin sello no se lista». Hace falta la edad en el token, que cuadre con
+      // su mundo, y que ese mundo sea el de tu ficha (`miMundo()`): sin eso,
+      // nada. Así tampoco sirve el token viejo de quien acaba de cumplir 18.
+      //
+      // La lista de BLOQUEADOS (Ajustes) es la consulta por ids
+      // (`documentId in [...]`): ahí el motor SÍ resuelve `{u}` documento a
+      // documento, y por eso cabe mirar el mundo de cada uno en su ficha
+      // (`mismoMundo(u)`, un `get` por bloqueado). Hace falta porque quien
+      // cambia de mundo al cumplir 18 conserva su lista —quitársela sería
+      // desbloquear—, y esas fichas del otro mundo ya no las puede leer. El
+      // precio: con más de ~9 bloqueados la consulta de las versiones viejas
+      // choca con el tope de 10 documentos; la app nueva lee esas fichas de una
+      // en una con `get` y no tiene tope.
+      allow list: if signedIn()
+        && miMundo() != null
+        && ((u in userData(uid()).blocked && mismoMundo(u))
+            || (tieneMood(uid())
+                && request.auth.token.get('edad', null) is number
+                && mundoDeEdad(request.auth.token.edad) == miMundo()
+                && resource.data.verMeEdadMin <= request.auth.token.edad
+                && resource.data.verMeEdadMax >= request.auth.token.edad));
+
+      allow create: if isSelf(u)
+        // ── LA COORDENADA TIENE QUE SER UNA COORDENADA ──────────────────
+        //
+        // Hasta ahora `lat`/`lng` no se comprobaban de ninguna manera: un
+        // cliente hecho a mano se escribía la posición que quisiera, incluidos
+        // números fuera de rango o cosas que ni son números. Eso es lo que
+        // permite el teletransporte por edición y lo que debilita el radio de
+        // los planes (auditoría, `docs/seguridad.md` §16.2).
+        //
+        // Y hay que decir con la misma claridad QUÉ NO ARREGLA, porque leído
+        // por encima parece más de lo que es: valida que una coordenada es una
+        // coordenada, **no que sea la tuya**. Teletransportarse a una
+        // coordenada válida sigue valiendo. El cierre de verdad es sacar
+        // `lat`/`lng` de `users` y servir Cerca por una invocable que compruebe
+        // que el centro de la consulta eres tú; esto es un badén, no el muro.
+        //
+        // Se descartó a propósito la "puerta de velocidad" (comparar con la
+        // posición anterior) y las razones están en §16.2: en el ALTA no hay
+        // posición anterior, para vigilar otro punto no hace falta mover una
+        // cuenta —se crea otra en doce segundos— y esperar no es un freno, es
+        // un horario. Encima dejaría fuera de Cerca a quien viaje de verdad en
+        // tren o en avión, sin que entienda por qué.
+        && (!('lat' in request.resource.data)
+            || (request.resource.data.lat is number
+                && request.resource.data.lat >= -90
+                && request.resource.data.lat <= 90))
+        && (!('lng' in request.resource.data)
+            || (request.resource.data.lng is number
+                && request.resource.data.lng >= -180
+                && request.resource.data.lng <= 180))
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 20
+        && request.resource.data.birthDate is timestamp
+        // Desde los 14 (antes, 18). Por debajo, el alta se deniega.
+        && tieneEdadMinima(request.resource.data.birthDate)
+        // EL MUNDO NO LO ESCRIBE EL CLIENTE: lo sella el servidor
+        // (`onUsuarioCreado` → `mundos.sellarMundoDe`) a partir de la fecha. Si
+        // el cliente pudiera ponerlo, un adulto se declararía menor y entraría
+        // en el mundo de los menores. `mayoriaAt` (cuándo cumple 18) lo mismo.
+        && !('mundo' in request.resource.data)
+        && !('mayoriaAt' in request.resource.data)
+        && request.resource.data.city is string
+        && request.resource.data.blocked == []
+        && request.resource.data.consentAt is timestamp
+        // Nadie estrena cuenta con corazones puestos a mano. Ni con
+        // seguidores, ni con seguidos, ni con "me gusta": los tres contadores
+        // los lleva el servidor (ver `onSeguirCreado` y `onMeGustaCreado` en
+        // firebase/functions/index.js) y valen justo lo que valgan las
+        // relaciones de verdad.
+        && request.resource.data.get('heartsCount', 0) == 0
+        && request.resource.data.get('seguidoresCount', 0) == 0
+        && request.resource.data.get('seguidosCount', 0) == 0
+        && request.resource.data.get('likesCount', 0) == 0
+        // La franja de edad a la que sales. Se EXIGE al crear, y no se deja
+        // opcional, porque la consulta de Cerca filtra por estos dos campos:
+        // una ficha sin ellos se caería de la lista y esa persona no existiría
+        // para nadie. Nace sin filtrar DENTRO DE SU MUNDO: 18 a 120 un adulto,
+        // 14 a 17 un menor (y la de un menor ya no se mueve de ahí).
+        && (mundoDeNacimiento(request.resource.data.birthDate) == 'menor'
+            ? (request.resource.data.verMeEdadMin == 14
+               && request.resource.data.verMeEdadMax == 17
+               // UN MENOR NACE CON EL PERFIL PRIVADO. Por defecto, no para
+               // siempre: luego lo cambia desde Ajustes si quiere.
+               && request.resource.data.get('profilePrivate', false) == true)
+            : (franjaValida(request.resource.data)
+               && request.resource.data.verMeEdadMin == 18
+               && request.resource.data.verMeEdadMax == 120))
+        // El color personal, uno de la paleta y sólo de la paleta. No es
+        // capricho: encima va texto blanco, y cada color de la lista está
+        // comprobado a 4,5:1 contra el blanco (test/color_perfil_test.dart).
+        // Un cliente hecho a mano que se ponga un amarillo flúor dejaría su
+        // propio nombre ilegible para todo el que lo mire.
+        && colorDePaleta(request.resource.data)
+        // ── EL IDENTIFICADOR ÚNICO (la arroba) ───────────────────────────
+        //
+        // La ficha NACE SIN ARROBA, y eso es a propósito. La arroba no se
+        // escribe aquí ni desde ningún cliente: la pone la callable
+        // `reservarArroba` (firebase/functions/arrobas.js) con credenciales de
+        // servidor, y sólo después de haber creado el documento
+        // `arrobas/{clave}` en la misma transacción. Ese documento es el que
+        // garantiza que no haya dos iguales: un id no puede existir dos veces.
+        //
+        // Si el cliente pudiera escribir `arroba` en su propia ficha, la
+        // colección de reserva no serviría de nada: cualquiera se pondría la de
+        // otro en su ficha y las pantallas —que leen la ficha— se la
+        // enseñarían a todo el mundo. La suplantación no necesitaría más.
+        //
+        // El orden del alta es, por tanto: **primero la ficha, después la
+        // arroba**. Es el mismo orden que se corrigió el 14-ago-2026 con
+        // `private/contacto`: si falla el segundo paso queda una cuenta sin
+        // arroba —que se pide otra vez—, y no una arroba reservada sin cuenta
+        // detrás.
+        && !('arroba' in request.resource.data)
+        && !('arrobaClave' in request.resource.data)
+        && !('arrobaAt' in request.resource.data)
+        // Y por el mismo motivo que la arroba: el mood propio es texto libre
+        // que leen desconocidos, y lo escribe la invocable que lo filtra. Una
+        // ficha no NACE con uno puesto.
+        && !('moodPropio' in request.resource.data)
+        // Un menor no estrena la cuenta con un mood de fiesta/after ni con un
+        // estado con alcohol (ver `moodApto`).
+        && moodApto(mundoDeNacimiento(request.resource.data.birthDate),
+                    request.resource.data.get('currentMood', ''),
+                    request.resource.data.get('currentEstado', ''));
+
+      // birthDate inmutable: no se puede "hacerse mayor" editando.
+      // `heartsCount` ya NO existe: un contador público de corazones recibidos
+      // se puede vigilar en vivo y delata el instante en que a alguien le llega
+      // uno. El guardia se queda para que nadie se lo invente; los corazones
+      // recibidos son privados y viven en `heartHits`.
+      // Mood inventado por el usuario (emoji + frase). Es texto libre que ven
+      // otras personas, así que el tope de longitud lo pone el servidor: que lo
+      // ponga sólo el cliente es no ponerlo. El emoji cabe en 8 bytes de sobra
+      // (una secuencia con ZWJ y tono de piel).
+      allow update: if isSelf(u)
+        && request.resource.data.birthDate == resource.data.birthDate
+        // El mundo y el reloj de la mayoría de edad son del servidor: ni se
+        // ponen, ni se cambian, ni se quitan desde el cliente (ausente contra
+        // ausente pasa; ausente contra escrito a mano, no).
+        && request.resource.data.get('mundo', null) == resource.data.get('mundo', null)
+        && request.resource.data.get('mayoriaAt', null) == resource.data.get('mayoriaAt', null)
+        // ── LA COORDENADA TIENE QUE SER UNA COORDENADA ──────────────────
+        //
+        // Hasta ahora `lat`/`lng` no se comprobaban de ninguna manera: un
+        // cliente hecho a mano se escribía la posición que quisiera, incluidos
+        // números fuera de rango o cosas que ni son números. Eso es lo que
+        // permite el teletransporte por edición y lo que debilita el radio de
+        // los planes (auditoría, `docs/seguridad.md` §16.2).
+        //
+        // Y hay que decir con la misma claridad QUÉ NO ARREGLA, porque leído
+        // por encima parece más de lo que es: valida que una coordenada es una
+        // coordenada, **no que sea la tuya**. Teletransportarse a una
+        // coordenada válida sigue valiendo. El cierre de verdad es sacar
+        // `lat`/`lng` de `users` y servir Cerca por una invocable que compruebe
+        // que el centro de la consulta eres tú; esto es un badén, no el muro.
+        //
+        // Se descartó a propósito la "puerta de velocidad" (comparar con la
+        // posición anterior) y las razones están en §16.2: en el ALTA no hay
+        // posición anterior, para vigilar otro punto no hace falta mover una
+        // cuenta —se crea otra en doce segundos— y esperar no es un freno, es
+        // un horario. Encima dejaría fuera de Cerca a quien viaje de verdad en
+        // tren o en avión, sin que entienda por qué.
+        && (!('lat' in request.resource.data)
+            || (request.resource.data.lat is number
+                && request.resource.data.lat >= -90
+                && request.resource.data.lat <= 90))
+        && (!('lng' in request.resource.data)
+            || (request.resource.data.lng is number
+                && request.resource.data.lng >= -180
+                && request.resource.data.lng <= 180))
+        // ── EL MOOD PROPIO NO LO ESCRIBE EL CLIENTE ────────────────────────
+        //
+        // Lo pone la invocable `ponerMoodPropio` (functions/moderacion.js), que
+        // filtra las palabras ANTES de escribir. Antes esto comprobaba tipo y
+        // longitud, y esa era toda la defensa de la regla: quedaba una ventana
+        // de ~1 s entre que el cliente escribía el texto y el disparador lo
+        // retiraba — un cartel que leen desconocidos a 500 m.
+        //
+        // Y la regla NO puede hacer el trabajo del filtro: no sabe quitar
+        // tildes, deshacer `p0rn0`, resolver un homoglifo cirílico ni recorrer
+        // una lista de palabras. Así que aquí sólo se exige que NO CAMBIE.
+        // Ver `docs/moderacion.md` §9.
+        && request.resource.data.get('moodPropio', null) == resource.data.get('moodPropio', null)
+        // Ni ponerse uno después. El mundo sale de SU ficha (el campo `mundo`
+        // o, si aún no lo tiene, la fecha), sin un `get` de más. Se mira sólo
+        // cuando CAMBIA el mood o el estado: si no, un menor que arrastrara un
+        // `fiesta` de antes de esta regla (o sembrado) no podría ni cambiarse
+        // la bio, y el arreglo es justo ponerse otro mood, que sí se mira.
+        && (!request.resource.data.diff(resource.data).affectedKeys()
+                .hasAny(['currentMood', 'currentEstado'])
+            || moodApto(mundoDeFicha(resource.data),
+                        request.resource.data.get('currentMood', ''),
+                        request.resource.data.get('currentEstado', '')))
+        && request.resource.data.name.size() <= 20
+        // Perfil privado: un bool y nada más. No hace falta permiso aparte —
+        // es un campo tuyo en tu ficha— pero sí que sea del tipo que las demás
+        // reglas dan por hecho al leerlo con `get('profilePrivate', false)`.
+        && (!('profilePrivate' in request.resource.data)
+            || request.resource.data.profilePrivate is bool)
+        // Y lo mismo con el chat cerrado: un bool y nada más, porque
+        // `puedeEscribirA` lo lee dando por hecho el tipo.
+        && (!('chatSoloSeguidores' in request.resource.data)
+            || request.resource.data.chatSoloSeguidores is bool)
+        && request.resource.data.get('heartsCount', 0) == resource.data.get('heartsCount', 0)
+        // Los tres contadores de la ficha (seguidores, seguidos y "me gusta")
+        // son AGREGADOS, no preferencias: mismo trato que `heartsCount`. El
+        // cliente los lee —salen en su perfil— pero no los escribe, ni los
+        // sube, ni los borra. Quien los mueve es el servidor con
+        // `FieldValue.increment`, que pasa por encima de estas reglas.
+        //
+        // El `get(campo, 0)` a los dos lados hace que la comprobación valga
+        // también para la cuenta que todavía no tiene el campo: ausente contra
+        // ausente es 0 == 0, y ausente contra un número escrito a mano no.
+        // Quitar un contador que ya existía tampoco cuela, por lo mismo.
+        //
+        // Y son PÚBLICOS a propósito, que es una decisión de producto y no un
+        // descuido: `users` se lee entero con `get`, así que el número de
+        // seguidores de alguien se puede mirar desde su ficha, como en
+        // cualquier app de esto. Lo que sigue sin poderse mirar es QUIÉNES son:
+        // los documentos de `follows` sólo los leen las dos partes. Y el
+        // corazón de persona no entra aquí de ninguna manera: es anónimo, su
+        // recuento vive en `heartHits` y sólo lo ve quien lo recibe.
+        && request.resource.data.get('seguidoresCount', 0) == resource.data.get('seguidoresCount', 0)
+        && request.resource.data.get('seguidosCount', 0) == resource.data.get('seguidosCount', 0)
+        && request.resource.data.get('likesCount', 0) == resource.data.get('likesCount', 0)
+        // La franja SÍ es una preferencia (al revés que los contadores): la
+        // cambia su dueño desde Ajustes. Lo único que no se le deja es
+        // sacarla de sus topes ni ponerla del revés — y el mínimo nunca baja
+        // de 18, que es la misma cifra de `esMayorDeEdad`: no hay a quién
+        // salirle por debajo.
+        //
+        // Con los dos mundos, depende del de la ficha: la de un MENOR está
+        // clavada a 14-17 (ni se abre a adultos ni se cierra), y la de un
+        // adulto sigue como estaba. Es lo que mantiene las dos franjas sin
+        // tocarse, que es en lo que se apoya la regla de `list`.
+        && franjaDelMundo(request.resource.data, mundoDeFicha(resource.data))
+        && colorDePaleta(request.resource.data)
+        // La arroba, CONGELADA para su propio dueño. Mismo trato que los
+        // contadores de arriba y por un motivo más fuerte: aquéllos son
+        // agregados que el servidor recalcula, ésta es la identidad. Cambiarla
+        // es la callable `reservarArroba` y nada más — es la única que puede
+        // mirar `arrobas/{clave}` y escribir las dos cosas a la vez.
+        //
+        // El `get(campo, null)` a los dos lados vale también para la ficha que
+        // todavía no la tiene (las ~140 cuentas anteriores a esto): ausente
+        // contra ausente pasa, ausente contra un valor escrito a mano no. Y
+        // quitarse la propia arroba editando tampoco cuela, por lo mismo:
+        // dejaría el documento de `arrobas` apuntando a una ficha que ya no
+        // dice ser suya, y a nadie le sirve.
+        && request.resource.data.get('arroba', null) == resource.data.get('arroba', null)
+        && request.resource.data.get('arrobaClave', null) == resource.data.get('arrobaClave', null)
+        && request.resource.data.get('arrobaAt', null) == resource.data.get('arrobaAt', null)
+        // ── LA POSICIÓN: QUE UNA COORDENADA SEA UNA COORDENADA ─────────────
+        //
+        // Hasta hoy `lat`/`lng` no se validaban de ninguna manera: entraba una
+        // cadena, un booleano o un 999. Eso ensucia todo lo que las lee
+        // (`radarLejano` las filtra por `typeof`, pero la caja de Cerca no) y
+        // debilita el radio de los grupos.
+        //
+        // Lo que esto SÍ hace: garantizar el tipo y el rango.
+        // Lo que NO hace, y hay que decirlo para que nadie se confíe: NO
+        // comprueba que la posición sea la TUYA. Teletransportarse a una
+        // coordenada válida sigue valiendo, y por eso no se ha puesto aquí
+        // ninguna «puerta de velocidad»: se esquiva creando una cuenta nueva y
+        // colocándola donde sea (no hay posición anterior con la que comparar),
+        // o simplemente esperando. Medido en `qa/seguridad-teletransporte.mjs`.
+        // El cierre de verdad es sacar las coordenadas de `users`; ver
+        // `docs/seguridad.md` §14.
+        && (!('lat' in request.resource.data)
+            || request.resource.data.lat == null
+            || (request.resource.data.lat is number
+                && request.resource.data.lat >= -90
+                && request.resource.data.lat <= 90))
+        && (!('lng' in request.resource.data)
+            || request.resource.data.lng == null
+            || (request.resource.data.lng is number
+                && request.resource.data.lng >= -180
+                && request.resource.data.lng <= 180));
+
+      // Sólo la callable deleteAccount borra.
+      allow delete: if false;
+
+      match /private/{doc} {
+        allow read, write: if isSelf(u);
+      }
+
+      // ── EL RESUMEN DEL MES ────────────────────────────────────────────
+      //
+      // Lo lee su dueño y lo escribe SÓLO el servidor. Y por eso NO puede
+      // colgar de `private/`, que es `read, write: if isSelf(u)`: ahí su
+      // propio dueño podría reescribirse el resumen, y un resumen que se
+      // puede falsificar no es un resumen — es un campo de texto.
+      //
+      // Mismo patrón que `heartHits` y `notifications`: el interesado lee, el
+      // servidor escribe.
+      //
+      // ⚠️ Y si algún día esto se sirve por una invocable, la invocable tiene
+      // que repetir el `isSelf`: el SDK de admin NO pasa por estas reglas.
+      // Ver la REGLA DE ORO en `docs/seguridad.md`.
+      match /resumen/{mes} {
+        allow read: if isSelf(u);
+        allow write: if false;
+      }
+
+      // El cajón de moods propios guardados. **Sólo su dueño**, ni leer ni
+      // escribir nadie más: lo que llevas puesto lo ve quien tienes cerca
+      // (`users.moodPropio`), pero los que te has ido inventando y guardando
+      // son tuyos y de nadie más.
+      //
+      // El tope de la frase se repite aquí por lo mismo que arriba: que lo
+      // ponga sólo el cliente es no ponerlo. El de cuántos caben (20) no se
+      // puede comprobar en una regla —no se puede contar una colección— y se
+      // queda en la pantalla: es comodidad, no seguridad.
+      match /misMoods/{id} {
+        allow read, delete: if isSelf(u);
+        allow create, update: if isSelf(u)
+          && request.resource.data.texto is string
+          && request.resource.data.texto.size() > 0
+          && request.resource.data.texto.size() <= 24
+          && request.resource.data.emoji is string
+          && request.resource.data.emoji.size() <= 32
+          && request.resource.data.base is string
+          && request.resource.data.get('comp', {}) is map;
+      }
+    }
+
+    // ── LAS ARROBAS: dónde vive de verdad la unicidad ───────────────────
+    //
+    // `arrobas/{clave}` → `{ arroba, uid, estado, creadoAt, liberadaAt }`.
+    //
+    // El id del documento **es** el identificador (su esqueleto, ver
+    // `claveArroba` en firebase/functions/arrobas.js), y ahí está toda la
+    // gracia: un documento no puede existir dos veces, así que dos personas
+    // escribiendo la misma arroba a la vez chocan contra el mismo id y sólo
+    // una gana. No hay ninguna comprobación previa en la que confiar; lo dice
+    // la base de datos.
+    //
+    // ── `get` SÍ, `list` NO ─────────────────────────────────────────────
+    //
+    // `get` abierto a cualquier sesión es LO QUE HACE FALTA para que el campo
+    // del alta pueda decir "libre" o "cogida" mientras se escribe. Y es la
+    // razón de que esto sea una colección aparte y no un campo de `users`:
+    // `users` no se puede recorrer sin mood vigente y con tope de documentos
+    // por consulta, así que comprobar una arroba mirando la lista de gente NO
+    // era posible. Aquí se pregunta por UN id exacto y se acabó.
+    //
+    // `list` en falso, y no es simetría tonta: con `list` se recorre la
+    // colección entera y se saca el mapa completo arroba→uid de toda la app,
+    // que es el listín de personas por otro camino —justo lo que
+    // `buscarPersonas` frena con su tope de 40 por minuto. Preguntando de una
+    // en una, adivinando, se llega a lo mismo pero pagando una lectura por
+    // intento; recorriendo, sale gratis.
+    //
+    // ── Escribir: NADIE ─────────────────────────────────────────────────
+    //
+    // Ni crear, ni cambiar, ni borrar. Sólo la callable `reservarArroba`, que
+    // va con credenciales de servidor y se salta estas reglas. Con `create`
+    // abierto al cliente, cualquiera acapararía las arrobas buenas de una
+    // tacada o le robaría la suya a otro escribiendo encima; con `delete`
+    // abierto, se vaciaría la cuarentena de alguien para quedársela. Las dos
+    // cosas se cierran de la única forma que se cierran de verdad.
+    match /arrobas/{clave} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // ── EL CATÁLOGO DE MOODS, ORDENADO POR USO ────────────────────────────
+    //
+    // Lo escribe SÓLO el servidor (`recuentoCatalogo`). Del cliente se lee, y
+    // aquí `list` SÍ, al revés que en `paises`: son seis documentos —uno por
+    // familia— y la pantalla de elegir mood los quiere todos. No hay nada de
+    // nadie dentro: frases, recuentos y, de los moods inventados, CUÁNTAS
+    // personas distintas los han usado. Nunca quiénes (ver `catalogo.js`, (d)).
+    match /catalogo/{familia} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // El registro de moods inventados, del que sale ese recuento. NADIE lo lee
+    // desde un cliente: cada fila lleva el uid de quien se puso el mood, así que
+    // listarlo sería «quién ha escrito qué», que es justo lo que el catálogo NO
+    // reparte. Lo escribe la callable `ponerMoodPropio` con credenciales de
+    // servidor, no el cliente.
+    match /moodsPropios/{id} {
+      allow read, write: if false;
+    }
+
+    // Los textos retirados (filtro o denuncias). Cerrado del todo: leerlo sería
+    // una lista de qué se puede colar y qué no, y escribirlo sería poder retirar
+    // el mood de otro — o desbloquear el propio.
+    match /moodsRetirados/{clave} {
+      allow read, write: if false;
+    }
+
+    // ── EL RESUMEN DE MOODS POR PAÍS ──────────────────────────────────────
+    //
+    // Lo escribe SÓLO el servidor (`recuentoPaises`, cada 10 min, con el SDK de
+    // admin, que no pasa por aquí). Del cliente sólo se lee, y para eso hace
+    // falta sesión: es un dato del producto, no una página pública.
+    //
+    // `get` sí y `list` NO, a propósito. La pantalla pide el documento de tu
+    // país (o `GLOBAL`), que es UNO. Dejar listar la colección entera sería
+    // repartir el mapa de en qué países hay gente de moodi y cuánta —un censo
+    // por países en una sola consulta— a cambio de nada que la app necesite.
+    //
+    // Aquí no hay nada de nadie: son recuentos agregados, sin uid, sin nombres
+    // y sin posiciones. El país NO se enseña en pantalla; es cómo se agrupa.
+    match /paises/{codigo} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Historial de posiciones. Cada uno escribe el suyo y NADIE lo lee desde
+    // un cliente: un histórico de ubicaciones consultable sería un rastreador,
+    // justo lo que el producto promete no ser. Sólo el servidor (admin) entra.
+    match /positions/{id} {
+      allow create: if signedIn() && request.resource.data.userId == uid();
+      allow read, update, delete: if false;
+    }
+
+    // Fotos de perfil e historias.
+    //
+    // Aquí sólo vive el APUNTE (url, ruta, tipo, caducidad); el fichero está en
+    // Storage y lo guardan sus propias reglas (`storage.rules`). Se lee con
+    // sesión porque son fotos hechas para enseñarse: el perfil propio y la ficha
+    // que ven los demás. Escribir, sólo lo tuyo.
+    match /fotos/{id} {
+      // Con el perfil privado, las fotos (y por tanto las historias) sólo las
+      // ve quien te sigue. Las tuyas las ves siempre. Ver `puedeVerApunte`.
+      //
+      // OJO: esto cierra la puerta del SERVIDOR. Las pantallas que pintan
+      // historias —`historia.dart`, `home_historias.dart`, el visor y la fila
+      // de Cerca— tienen que dejar de pedirlas para no quedarse con un hueco o
+      // un error donde antes había una tira. Eso vive en ficheros de otro
+      // agente y está anotado en el resumen del encargo.
+      allow get: if puedeVerApunte(resource.data);
+      allow list: if puedeListarApunte(resource.data);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && selloDeAutorCuadra()
+        && request.resource.data.kind in ['perfil', 'historia']
+        // ── SÓLO LOS CAMPOS QUE ESCRIBE LA APP (docs/seguridad.md §6) ────
+        //
+        // Sin esto entraba cualquier campo inventado (`verificado`,
+        // `userIdReal`, texto libre…) y, lo peor, `destacada: true` de
+        // nacimiento: una historia que se salva de la purga sin que nadie la
+        // haya destacado. La lista es la de `subirFotoPerfil` y
+        // `publicarHistoria` en app/lib/data/repo.dart; si allí se añade un
+        // campo, hay que añadirlo AQUÍ o el `create` entero se denegará.
+        // (`unaVez` y `etiquetas` no están a propósito: los pone el servidor.)
+        && request.resource.data.keys().hasOnly([
+             'userId', 'url', 'path', 'kind', 'autorPrivado', 'autorMundo',
+             'abiertoMenores', 'createdAt',
+             'principal', 'expiresAt', 'destacada', 'archivar', 'mood',
+             'moodPropio', 'frase', 'soloCerca', 'musicaUrl', 'musicaTitulo',
+             'musicaInicio', 'musicaDuracion', 'videoUrl', 'videoPath',
+             'videoDuracion', 'sinSonido'])
+        // La historia de un menor tampoco lleva fiesta/after ni alcohol: ni en
+        // su mood, ni en la frase, ni en el mood propio copiado.
+        && moodApto(miMundo(), request.resource.data.get('mood', ''),
+                    request.resource.data.get('frase', ''))
+        && moodApto(miMundo(), request.resource.data.get('moodPropio', {}).get('base', ''),
+                    request.resource.data.get('moodPropio', {}).get('texto', ''))
+        // Publicar NO destaca: destacar es un acto aparte (el `update`).
+        && request.resource.data.get('destacada', false) == false
+        // Y `principal` es cosa de la galería de fotos de perfil.
+        && (!('principal' in request.resource.data)
+            || (request.resource.data.principal is bool
+                && (request.resource.data.kind == 'perfil'
+                    || request.resource.data.principal == false)))
+        // Una historia de VER UNA VEZ no la apunta el cliente: la escribe la
+        // callable `publicarHistoriaUnaVez` con credenciales de servidor, que es
+        // lo que garantiza que sus bytes nunca pasen por una URL con token. Si
+        // el cliente pudiera poner `unaVez`, se fabricaría un sobre cerrado con
+        // una foto suya ya subida y con token — o sea, ninguna promesa.
+        && !('unaVez' in request.resource.data)
+        // Y `etiquetas` tampoco: es el ESPEJO de la colección `etiquetas`, lo
+        // lleva el servidor con `arrayUnion`/`arrayRemove` y ningún cliente lo
+        // toca. Este `create` no tiene `hasOnly` —cualquier campo inventado
+        // entra—, así que sin esta línea un cliente hecho a mano se pondría a
+        // sí mismo la gente que quisiera en el pie de su historia, sin mutuo,
+        // sin aviso y sin que nadie pudiera quitarse. El `update` ya está a
+        // salvo por su `hasOnly(['principal','destacada'])`.
+        && !('etiquetas' in request.resource.data)
+        && request.resource.data.url is string
+        && request.resource.data.path is string
+        // La ruta tiene que caer dentro de TU carpeta del bucket. Si no, se
+        // podría apuntar un documento propio a un fichero ajeno y hacer que el
+        // trigger de borrado te lo cargara.
+        && request.resource.data.path.matches('users/' + uid() + '/.*')
+        // VÍDEO. `url`/`path` siguen siendo obligatorios y llevan LA PORTADA;
+        // el vídeo es un segundo fichero con su propia ruta. Si viene, se le
+        // exige exactamente lo mismo que a la portada —incluido que la ruta
+        // caiga en TU carpeta— porque lo que sostiene ese `matches` es el
+        // borrado en cascada: sin él se podría apuntar el documento propio a un
+        // fichero ajeno y hacer que `onFotoDeleted` se lo cargara.
+        && (!('videoUrl' in request.resource.data)
+            || (request.resource.data.videoUrl is string
+                && request.resource.data.videoUrl.size() > 0
+                && request.resource.data.videoPath is string
+                && request.resource.data.videoPath.matches('users/' + uid() + '/.*')))
+        // Y al revés: nada de dejar una ruta de vídeo sin vídeo, que sería un
+        // borrado apuntando a un fichero que el documento no declara usar.
+        && (!('videoPath' in request.resource.data) || 'videoUrl' in request.resource.data)
+        // Una historia caduca a las 24 h y punto: el cliente sella la fecha,
+        // pero no puede sellarla en el año que viene y tener una historia
+        // eterna. El margen de 1 h absorbe relojes desajustados.
+        && (request.resource.data.kind == 'perfil'
+            || (request.resource.data.expiresAt is timestamp
+                && request.resource.data.expiresAt <= request.time + duration.value(25, 'h')))
+        // `archivar` (guardar en el archivo privado al caducar) se sella aquí y
+        // ya no se puede tocar — ver el `update`. Sólo se admite booleano.
+        && (!('archivar' in request.resource.data) || request.resource.data.archivar is bool);
+
+      // Sólo se puede cambiar de opinión sobre dos cosas: cuál es la principal
+      // y si la historia se guarda en el perfil. La ruta y la caducidad no se
+      // tocan — si `expiresAt` fuera editable, "24 h" no significaría nada.
+      //
+      // Y `destacada` se toca mientras la historia está VIVA o mientras esté
+      // ARCHIVADA (`archivar: true`, sellado al publicarla). Los agujeros que
+      // cierra eso, pensando como quien quiere saltárselo:
+      //
+      //  · Destacar a posteriori una que NO archivaste. Esa historia caducada
+      //    está esperando a que la purga la borre; marcarla destacada en esa
+      //    ventana la revive para siempre — justo lo que las 24 h prometen que
+      //    no pasa. Se rechaza: si no la guardaste a tiempo, se fue.
+      //  · Desmarcar una destacada ya caducada que NO está archivada.
+      //    `expireStories` le quita el `expiresAt` al destacarla, que es lo que
+      //    la saca de la purga. Si encima se pudiera poner `destacada: false`,
+      //    quedaría un apunte sin caducidad y sin destacar: invisible en el
+      //    perfil, fuera de la consulta de la purga y con su fichero en el
+      //    bucket para siempre. La única salida es `delete`, y el cliente avisa
+      //    antes de usarla.
+      //
+      // Con `archivar: true` ninguno de los dos aplica: el apunte sobrevive por
+      // sí mismo, no porque esté destacado, así que destacarlo y dejar de
+      // destacarlo es ir y venir entre el archivo y el perfil sin dejar
+      // huérfanos. Y no revive nada — ya estaba fuera de la purga porque lo
+      // pidió su dueño al publicarla. Es lo que permite montar una carpeta de
+      // destacados con historias de días pasados.
+      //
+      // `archivar` NO está en la lista de campos editables, y es deliberado:
+      // ponerlo después sería exactamente el rescate de la purga que el primer
+      // punto prohíbe. Se decide al publicar y no se cambia.
+      //
+      // `principal` es cosa de la galería, así que se ata a las fotos de
+      // perfil: nada de colar una historia como avatar.
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        // Una de ver una vez NO se puede destacar: destacarla la libraría de la
+        // purga y dejaría su fichero en el bucket para siempre, que es
+        // exactamente lo contrario de lo que promete.
+        && resource.data.get('unaVez', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['principal', 'destacada'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['destacada'])
+            || (resource.data.kind == 'historia'
+                && (('expiresAt' in resource.data && resource.data.expiresAt > request.time)
+                    || resource.data.get('archivar', false) == true)))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['principal'])
+            || resource.data.kind == 'perfil');
+
+      allow delete: if signedIn() && resource.data.userId == uid();
+    }
+
+    // Quién ha visto una historia. Lo escribe SÓLO el servidor
+    // (`abrirHistoriaUnaVez` para las de ver una vez, `verHistoria` para las
+    // normales), nunca el cliente: si pudiera escribirlo, cualquiera se
+    // fabricaría "vistas" que no pasaron.
+    //
+    // Lectura, dos casos y sólo dos:
+    //  · cada uno lee ÚNICAMENTE el suyo (`resource.data.uid == uid()`) — es lo
+    //    que usa `historiasVistasProvider` para saber "¿ya he abierto ésta de
+    //    ver una vez?", con un `collectionGroup` que ya filtra por su propio
+    //    uid.
+    //  · el DUEÑO de la historia puede leer (y listar) TODAS las vistas de su
+    //    propia foto — es "quién ha visto tu historia" (`historia.dart`,
+    //    deslizar hacia arriba). Sólo aplica bajo `fotos/{id}`, que es donde
+    //    vive esta subcolección de verdad; el resto de la ruta comodín se
+    //    queda con el primer caso.
+    match /fotos/{fid}/vistas/{v} {
+      allow read: if signedIn()
+        && (resource.data.uid == uid() || get(/databases/$(db)/documents/fotos/$(fid)).data.userId == uid());
+      allow write: if false;
+    }
+    match /{ruta=**}/vistas/{v} {
+      allow read: if signedIn() && resource.data.uid == uid();
+      allow write: if false;
+    }
+
+    // Quién le ha dado ME GUSTA a una historia (S·MeGusta). Mismo trato que las
+    // vistas de arriba, con una diferencia: esto SÍ lo escribe el cliente.
+    //
+    // Puede, porque el id del documento es el uid de quien lo da: cada uno sólo
+    // puede crear y borrar el suyo, y no hay forma de fabricar el me gusta de
+    // otro. Las vistas no podían — allí el cliente afirmaría que un tercero le
+    // ha visto la historia sin que ese tercero hubiera hecho nada.
+    //
+    // Lectura, los dos mismos casos y sólo esos:
+    //  · el suyo (el documento cuyo id es su uid), que es como el visor sabe si
+    //    pintar el corazón lleno o vacío;
+    //  · el DUEÑO de la historia, que lista todos — es la sección "Me gusta" del
+    //    panel de estadísticas. Nadie más ve esa lista.
+    match /fotos/{fid}/megusta/{l} {
+      allow read: if signedIn()
+        && (l == uid() || get(/databases/$(db)/documents/fotos/$(fid)).data.userId == uid());
+      allow create: if signedIn()
+        && l == uid()
+        && request.resource.data.uid == uid()
+        // Sólo a historias de tu mundo (ver `mismoMundo`). El nombre y la foto
+        // que van aquí los lee el dueño de la historia.
+        && mismoMundo(get(/databases/$(db)/documents/fotos/$(fid)).data.userId)
+        && request.resource.data.keys().hasOnly(['uid', 'nombre', 'photoUrl', 'at'])
+        && request.resource.data.nombre is string
+        // La hora la sella el servidor: si la pusiera el cliente, la lista del
+        // dueño saldría ordenada por lo que a cada uno le apeteciera.
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && l == uid();
+      // Quitar y volver a dar es borrar y crear. Nada que actualizar.
+      allow update: if false;
+    }
+    match /{ruta=**}/megusta/{l} {
+      allow read: if signedIn() && l == uid();
+      allow write: if false;
+    }
+
+    // Historial de moods: sólo escritura propia, lectura para analítica server.
+    match /moods/{id} {
+      allow create: if signedIn() && request.resource.data.userId == uid()
+        && moodApto(miMundo(), request.resource.data.get('mood', ''),
+                    request.resource.data.get('estado', ''));
+      allow read, update, delete: if false;
+    }
+
+    // Corazones. Son SÓLO un contador y, sobre todo, son ANÓNIMOS: quien lo
+    // recibe no puede saber de quién viene. Por eso este documento —que sí
+    // lleva remite, porque el id es "{from}_{to}"— lo lee ÚNICAMENTE quien lo
+    // dio, para pintarlo lleno y poder retirarlo. Al receptor le llega otra
+    // cosa: un recibo sin remite (`heartHits`), y con retardo.
+    //
+    // `createdAt == request.time` no es cosmético: de esa fecha sale la franja
+    // de revelado del recibo. Si el cliente pudiera fecharlo en el pasado, su
+    // corazón se revelaría al instante y el retardo —lo único que impide atar
+    // "me ha subido el contador justo después de mirarle" con una persona—
+    // dejaría de servir para nada.
+    // SEGUIR. Nada que ver con `likes`, que es la solicitud de mood y es lo
+    // que abre conversación: seguir sólo sirve para VER EL CONTENIDO de
+    // alguien. Que estén separados aquí es lo que garantiza que seguir no
+    // habilite el chat ni al revés.
+    //
+    // Tampoco pide `tieneMood()`, y es a propósito: el mood es la moneda de
+    // Cerca (a quién ves hoy), y seguir es una relación que dura. Exigir mood
+    // para seguir mezclaría los dos ejes.
+    //
+    // El id es "{from}_{to}", así que comparar el id con el `from` es lo que
+    // impide fabricar el "sigue" de otra persona: nadie puede escribir un
+    // documento cuyo id empiece por un uid que no es el suyo.
+    match /follows/{id} {
+      allow create: if signedIn()
+        && request.resource.data.from == uid()
+        && id == uid() + '_' + request.resource.data.to
+        && request.resource.data.to != uid()
+        && request.resource.data.createdAt == request.time
+        && notBlocked(request.resource.data.to)
+        // Sólo dentro de tu mundo: un adulto no sigue a un menor ni al revés.
+        && mismoMundo(request.resource.data.to)
+        // El estado NO lo elige quien sigue: lo dicta la privacidad del
+        // seguido. A un perfil público se le sigue y ya; a uno privado se le
+        // PIDE. Sin esto, cualquiera se colaría en un perfil privado mandando
+        // 'activo' desde un cliente hecho a mano.
+        && request.resource.data.state ==
+             (perfilPrivado(request.resource.data.to) ? 'pendiente' : 'activo');
+
+      // Lo leen los dos y sólo los dos: quien sigue (para pintar su botón) y
+      // quien es seguido (para ver sus solicitudes y sus seguidores). Seguir no
+      // es anónimo —al contrario que el corazón—, pero tampoco es público.
+      //
+      // Y quien va a seguir puede preguntar por SU propio documento aunque aún
+      // no exista (`seguir()` mira antes de escribir). Sin este caso, la regla
+      // desreferenciaba un `resource` nulo y daba permission-denied justo al
+      // seguir a alguien nuevo. Sólo con el id que empieza por su uid: a un
+      // tercero, poder leer la AUSENCIA de `A_B` le diría si A sigue a B.
+      allow read: if signedIn()
+        && (resource == null
+              ? id.matches(uid() + '_.+')
+              : (uid() == resource.data.from || uid() == resource.data.to));
+
+      // ACEPTAR, y sólo eso: lo hace quien es seguido, sólo desde 'pendiente',
+      // y sin poder tocar ningún otro campo. Si se pudieran tocar, aceptar
+      // valdría para reescribir de quién era la solicitud.
+      allow update: if signedIn()
+        && uid() == resource.data.to
+        && resource.data.state == 'pendiente'
+        && request.resource.data.state == 'activo'
+        // Una solicitud que quedara de antes de cambiar de mundo no se acepta.
+        && mismoMundo(resource.data.from)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'acceptedAt']);
+
+      // Dejar de seguir / cancelar la solicitud (quien sigue), y rechazarla o
+      // quitarse un seguidor de encima (quien es seguido).
+      allow delete: if signedIn()
+        && (uid() == resource.data.from || uid() == resource.data.to);
+    }
+
+    // ── ETIQUETAR PERSONAS EN UNA HISTORIA ──────────────────────────────
+    //
+    // Una etiqueta es un dato DE DOS PERSONAS, y por eso vive en dos sitios:
+    //
+    //  · aquí, `etiquetas/{fotoId}_{etiquetado}`, que es la RELACIÓN: id
+    //    determinista calcado de `follows` (una etiqueta por historia y
+    //    persona, imposible fabricar la de otro, resoluble con un `get` sin
+    //    recorrer nada), y que sólo leen las dos partes;
+    //  · y `fotos/{id}.etiquetas`, el ESPEJO de uids que ve quien mira la
+    //    historia, escrito SÓLO por el servidor (`onEtiquetaCreada` /
+    //    `onEtiquetaBorrada`), igual que `seguidoresCount` o `autorPrivado`.
+    //
+    // Por qué no basta el array dentro de `fotos`: la consulta "¿dónde salgo
+    // yo?" sería un `arrayContains` sobre `fotos`, y eso cae en
+    // `puedeListarApunte`, que hace un `get` por documento — o sea tope de 10
+    // documentos por consulta, el mismo que dejó la tira de historias vacía.
+    // Con la colección aparte es `where('etiquetado', '==', yo)`: una sola
+    // igualdad, una regla que sólo mira `resource.data`, CERO `get` y sin tope.
+    //
+    // DECISIONES DEL DUEÑO (21-ago-2026), y lo que cada una significa aquí:
+    //
+    //  · SIN aprobación previa: la etiqueta se ve en cuanto se publica, así que
+    //    no hay `estado` que cambiar y `update` está cerrado del todo. Lo que
+    //    compensa esa decisión es que al etiquetado le llega el aviso al
+    //    instante y que QUITARSE es un `delete` suyo, sin pedirle permiso a
+    //    nadie y sin avisar al autor (ver `onEtiquetaBorrada`).
+    //  · SÓLO ENTRE SEGUIMIENTO MUTUO, y es un límite DURO: vive aquí, en el
+    //    servidor, no en la pantalla. Los dos `sigueA` exigen `state ==
+    //    'activo'`, así que una solicitud pendiente no vale.
+    //  · La etiqueta SOBREVIVE al destacar la historia: no hay ningún
+    //    disparador que la tire, y por eso `esHistoriaMiaViva` sólo se
+    //    comprueba al CREARLA.
+    //
+    // Tope de 5 por historia: NO se puede comprobar aquí (una regla no cuenta
+    // documentos de una colección) y por eso lo aplica `onEtiquetaCreada`, que
+    // mira el espejo dentro de una transacción y borra la que sobra. Es el
+    // servidor quien lo impone, no la pantalla.
+    //
+    // Coste en accesos a documento del `create`, que es lo que hay que vigilar
+    // (el tope son 10): 2 de `notBlocked`, 2 por cada `sigueA` (son `exists` +
+    // `get`) y 1 de la foto = 7. No se acerca. Y es una ESCRITURA suelta, no un
+    // listado.
+    function esHistoriaMiaViva(f) {
+      return f.userId == uid()
+          && f.kind == 'historia'
+          && f.get('expiresAt', request.time) > request.time
+          // Una historia de ver una vez no tiene visor donde pintar la
+          // etiqueta ni forma de quitársela mirándola: no se etiqueta.
+          && f.get('unaVez', false) == false;
+    }
+
+    match /etiquetas/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['fotoId', 'autor', 'etiquetado', 'createdAt'])
+        && request.resource.data.autor == uid()
+        && request.resource.data.etiquetado is string
+        && request.resource.data.etiquetado != uid()
+        // El id determinista es lo que impide fabricar la etiqueta de otro y lo
+        // que garantiza "una por historia y persona".
+        && id == request.resource.data.fotoId + '_' + request.resource.data.etiquetado
+        && request.resource.data.createdAt == request.time
+        // ── EL LÍMITE DURO, Y AHORA ES OTRO ────────────────────────────
+        //
+        // Hasta el 21-ago-2026 aquí se exigía DOBLE SEGUIMIENTO: sólo se podía
+        // etiquetar a quien te sigue y a quien sigues. Se abre por decisión del
+        // dueño («he de poder mencionar lo que me dé la gana»): se puede
+        // mencionar a cualquiera.
+        //
+        // Lo que NO se abre, y es lo que sostiene todo lo demás: **el bloqueo**.
+        // `notBlocked` mira los DOS sentidos —ni a quien te bloqueó, ni a quien
+        // bloqueaste tú—, así que quien bloquea deja de ser mencionable por esa
+        // persona para siempre. Cuando cualquiera puede etiquetar a cualquiera,
+        // el bloqueo pasa de ser una preferencia a ser la única defensa que le
+        // queda a alguien, y por eso vive AQUÍ, en el servidor, y no en la hoja
+        // que elige a quién etiquetar. Comprobado en `qa/etiquetas-reglas.mjs`.
+        //
+        // Y sigue habiendo dos frenos que no se han tocado: el tope de
+        // etiquetas por historia (`onEtiquetaCreada` retira las que sobran) y
+        // que la historia tiene que ser TUYA y estar viva. Sin el primero,
+        // «cualquiera» significa media ciudad en una sola historia.
+        && notBlocked(request.resource.data.etiquetado)
+        // Y LOS DOS MUNDOS: «cualquiera» es cualquiera de tu mundo. Un adulto
+        // no menciona a un menor ni al revés.
+        && mismoMundo(request.resource.data.etiquetado)
+        // Y la historia es TUYA y está viva.
+        && esHistoriaMiaViva(get(/databases/$(db)/documents/fotos/$(request.resource.data.fotoId)).data);
+
+      // Sólo las dos partes, igual que `follows`. Lo que ve quien MIRA la
+      // historia es el espejo de `fotos`, no esto.
+      allow read: if signedIn()
+        && (uid() == resource.data.autor || uid() == resource.data.etiquetado);
+
+      // No hay nada que actualizar: sin aprobación no hay estado. Y cerrarlo
+      // del todo es lo que impide que "editar" sirva para reescribir de quién
+      // era la etiqueta.
+      allow update: if false;
+
+      // QUITARSE. Cualquiera de los dos, en cualquier momento, sin
+      // confirmación y sin que el otro tenga que aceptar nada. Para el
+      // etiquetado esto es la salida de emergencia de toda la función, así que
+      // no lleva ni una condición más de las imprescindibles.
+      allow delete: if signedIn()
+        && (uid() == resource.data.autor || uid() == resource.data.etiquetado);
+    }
+
+    match /hearts/{id} {
+      allow create: if signedIn()
+        && request.resource.data.fromUser == uid()
+        && id == uid() + '_' + request.resource.data.toUser
+        && request.resource.data.toUser != uid()
+        && request.resource.data.createdAt == request.time
+        // Sin mood no ves a nadie: tampoco puedes darle un corazón a nadie.
+        && tieneMood(uid())
+        && notBlocked(request.resource.data.toUser)
+        // Ni un corazón cruza de mundo.
+        && mismoMundo(request.resource.data.toUser);
+
+      // SÓLO el remitente. Antes lo leía también el receptor y eso era la fuga:
+      // con una consulta por `toUser` tenía la lista entera de quién le había
+      // dado un corazón. Tampoco vale un `get` a pelo del id "{alguien}_{yo}":
+      // sin ser el `fromUser` la lectura se deniega exista o no el documento,
+      // así que no queda ni oráculo de existencia.
+      allow read: if signedIn() && uid() == resource.data.fromUser;
+
+      // Sólo se da o se quita; no se edita. `counted` es cosa del servidor.
+      allow update: if false;
+      allow delete: if signedIn() && uid() == resource.data.fromUser;
+    }
+
+    // Recibo ANÓNIMO de corazón: lo único que ve quien lo recibe.
+    //
+    // No lleva remite y no lo puede llevar: dentro sólo hay `toUser` y
+    // `revealAt`. El id es aleatorio a propósito —uno del tipo "{from}_{to}"
+    // sería el remite escrito en la puerta— y lo escribe sólo el servidor.
+    //
+    // `revealAt` es el cuarto de hora siguiente al corazón, y hasta que no
+    // llega las reglas ni dejan leer el recibo. Eso es lo que rompe la
+    // correlación temporal: el contador ya no sube en el mismo segundo en que
+    // alguien te mira, y los corazones de una franja aparecen juntos.
+    match /heartHits/{id} {
+      allow read: if signedIn()
+        && resource.data.toUser == uid()
+        && resource.data.revealAt <= request.time;
+      allow write: if false;
+    }
+
+    // Libro del servidor: un recibo por par y para siempre, aunque el corazón
+    // se dé, se quite y se vuelva a dar. Ningún cliente lo lee ni lo escribe
+    // —la clave es "{from}_{to}", así que leerlo sería leer el remite—.
+    match /heartLedger/{id} {
+      allow read, write: if false;
+    }
+
+    // likeId determinista "{from}_{to}" ⇒ una solicitud activa por par y sentido.
+    match /likes/{id} {
+      allow create: if signedIn()
+        && request.resource.data.fromUser == uid()
+        && id == uid() + '_' + request.resource.data.toUser
+        && request.resource.data.toUser != uid()
+        // Misma reciprocidad: la solicitud de mood sale de una fila de Cerca,
+        // y sin mood propio esa fila no debería existir.
+        && tieneMood(uid())
+        && notBlocked(request.resource.data.toUser)
+        // LOS DOS MUNDOS: ninguna solicitud de mood (ni la vía directa) entre
+        // un menor y un adulto. Es la puerta de todo chat.
+        && mismoMundo(request.resource.data.toUser)
+        // LOS DOS CAMINOS, y el estado de nacimiento es lo que los distingue:
+        //
+        //  · 'pending' es la solicitud de siempre — hay que poder escribirle
+        //    (ver `puedeEscribirA`), y la abre o no quien la recibe;
+        //  · 'accepted' es la VÍA DIRECTA — nace ya aceptada porque no hay nada
+        //    que aceptar, y sólo la puede usar quien SIGUE al destinatario.
+        //
+        // Escribir 'accepted' sin seguirle se deniega aquí, que es lo único que
+        // importa: si esto sólo viviera en la pantalla, un cliente hecho a mano
+        // pondría 'accepted' a pelo y se saltaría la solicitud de cualquiera.
+        // Y ningún otro estado nace: 'ignored' de salida no significa nada.
+        && ((request.resource.data.status == 'pending'
+             && puedeEscribirA(request.resource.data.toUser))
+            || (request.resource.data.status == 'accepted'
+                && entraDirecto(request.resource.data.toUser)))
+        // Mensaje corto y OPCIONAL que se manda con la solicitud. El tope lo
+        // pone el servidor, no sólo la hoja que lo escribe (ver `models.dart`,
+        // `kMensajeMoodMaxLen`).
+        && (!('mensaje' in request.resource.data)
+            || (request.resource.data.mensaje is string && request.resource.data.mensaje.size() <= 140));
+
+      allow read: if signedIn()
+        && (uid() == resource.data.fromUser || uid() == resource.data.toUser);
+
+      // Sólo el receptor acepta o ignora.
+      allow update: if signedIn()
+        && uid() == resource.data.toUser
+        && request.resource.data.status in ['accepted', 'ignored']
+        // Una solicitud de antes de cambiar de mundo no se acepta (ignorarla
+        // tampoco hace falta: `mundos.cortarPuentes` ya la ha retirado).
+        && mismoMundo(resource.data.fromUser)
+        && request.resource.data.fromUser == resource.data.fromUser
+        && request.resource.data.toUser == resource.data.toUser;
+
+      // Quien la envió puede RETIRARLA mientras siga pendiente. Sin esto, la
+      // ficha se quedaba con un botón apagado y ninguna salida. Una vez
+      // aceptada ya no: de ella cuelga la conversación.
+      allow delete: if signedIn()
+        && uid() == resource.data.fromUser
+        && resource.data.status == 'pending';
+    }
+
+    match /chats/{chatId} {
+      allow read: if signedIn() && uid() in resource.data.users;
+      // Los crea la Function al aceptarse el mood. Nunca el cliente.
+      allow create, delete: if false;
+      // El cliente sólo puede marcar que lo ha abierto / resetear su unread.
+      // `origen`, `abiertoPor` y `aceptadoPor` —de dónde viene la conversación,
+      // quién la abrió y quién aceptó la solicitud— tampoco están en la lista,
+      // y por eso no se pueden falsear: los sella el servidor al crear el chat
+      // (`createChat`) y de ahí sale la nota del principio del hilo. Si el
+      // cliente pudiera escribirlos, cualquiera podría hacer pasar por "te
+      // sigue y te ha escrito" un chat que nació de una solicitud, o al revés,
+      // o ponerse del lado que le conviniera de una solicitud ajena.
+      // `mode` queda deliberadamente FUERA de esta lista: de ese campo depende
+      // que un mensaje se borre o no, así que sólo lo escribe la callable
+      // `setChatMode`. Si el cliente pudiera tocarlo, podría poner el chat en
+      // fijo un instante, mandar, y guardarse lo que el otro creía temporal.
+      allow update: if signedIn()
+        && uid() in resource.data.users
+        && request.resource.data.users == resource.data.users
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['opened', 'unread']);
+
+      // ¿El mensaje trae foto? Sólo la NORMAL, la que se ve en el hilo.
+      function traeFoto() {
+        return request.resource.data.keys().hasAny(['fotoUrl', 'fotoPath']);
+      }
+
+      // ¿El mensaje trae NOTA DE VOZ? Los tres campos van juntos o no va
+      // ninguno, por lo mismo que la foto: un mensaje que apuntara a un fichero
+      // ajeno haría que borrarlo se llevara por delante el audio de otro.
+      function traeAudio() {
+        return request.resource.data.keys().hasAny(['audioUrl', 'audioPath', 'audioMs']);
+      }
+
+      function audioDeChatOk() {
+        return request.resource.data.get('audioUrl', '') is string
+            && request.resource.data.get('audioUrl', '').size() > 0
+            && request.resource.data.get('audioMs', 0) is int
+            && request.resource.data.get('audioMs', 0) > 0
+            && request.resource.data.get('audioPath', '').matches('users/' + uid() + '/audio/.*');
+      }
+
+      function traeVideo() {
+        return request.resource.data.keys().hasAny(['videoUrl', 'videoPath', 'videoDuracion']);
+      }
+
+      // Una foto normal necesita las dos cosas, y la ruta tiene que caer en TU
+      // carpeta de chat. Si no, se podría apuntar un mensaje a un fichero ajeno
+      // y hacer que el borrado del mensaje se lo cargara.
+      function fotoDeChatOk() {
+        return request.resource.data.get('fotoUrl', '') is string
+            && request.resource.data.get('fotoUrl', '').size() > 0
+            && request.resource.data.get('fotoPath', '').matches('users/' + uid() + '/chat/.*');
+      }
+
+      // Un VÍDEO del chat son DOS ficheros: la portada (que va en `fotoUrl`/
+      // `fotoPath`, o sea, es una foto normal a todos los efectos) y el vídeo.
+      // Se exige la portada a propósito: sin ella, la burbuja de siempre —que
+      // pinta `fotoUrl`— se quedaría en blanco. Y la ruta del vídeo tiene que
+      // caer en TU carpeta de chat, por lo mismo que la de la foto.
+      function videoDeChatOk() {
+        return fotoDeChatOk()
+            && request.resource.data.get('videoUrl', '') is string
+            && request.resource.data.get('videoUrl', '').size() > 0
+            && request.resource.data.get('videoPath', '').matches('users/' + uid() + '/chat/.*')
+            && request.resource.data.get('videoDuracion', 0) is int;
+      }
+
+      // El otro de la conversación (siempre son dos).
+      function otroDelChat() {
+        return get(/databases/$(db)/documents/chats/$(chatId)).data.users[0] == uid()
+            ? get(/databases/$(db)/documents/chats/$(chatId)).data.users[1]
+            : get(/databases/$(db)/documents/chats/$(chatId)).data.users[0];
+      }
+
+      match /messages/{mId} {
+        // LOS DOS MUNDOS también aquí: un chat entre mundos no nace (lo impiden
+        // `likes` y `createChat`), pero uno de antes de cumplir 18 podría quedar
+        // a medio borrar (`mundos.cortarPuentes`). Ni se lee ni se escribe. El
+        // `get` del chat es el mismo documento para todos los mensajes, así que
+        // la consulta del hilo no paga uno por mensaje.
+        allow read: if signedIn()
+          && uid() in get(/databases/$(db)/documents/chats/$(chatId)).data.users
+          && mismoMundo(otroDelChat());
+
+        // El modo NO lo elige quien escribe: tiene que ser exactamente el de
+        // la conversación en ese momento. Así el remitente no puede marcar
+        // como fijo un mensaje de un hilo temporal (se salvaría del borrado)
+        // ni como temporal uno de un hilo fijo (se lo borraría al otro).
+        // `hasOnly` cierra la puerta a colar campos que sólo pone el servidor,
+        // como `kind: 'system'`.
+        //
+        // Y el reparto de las FOTOS, que es lo mismo llevado un paso más allá:
+        // el cliente sólo puede escribir una foto NORMAL. La lista de
+        // `hasOnly` deja fuera `unaVez`, `abiertaAt`, `caducaAt` y `caducadaAt`,
+        // así que una foto de ver una vez NO la puede crear un cliente: la
+        // escribe la callable `enviarFotoUnaVez` con credenciales de servidor.
+        // Ése es el candado del modo: nadie puede mandar algo marcado como de
+        // ver una vez sin pasar por el servidor, y —lo que de verdad importa—
+        // nadie puede mandar una foto de ver una vez y quitarle la marca para
+        // quedársela, ni marcar como de ver una vez una foto normal ajena.
+        allow create: if signedIn()
+          && uid() in get(/databases/$(db)/documents/chats/$(chatId)).data.users
+          && mismoMundo(otroDelChat())
+          && request.resource.data.sender == uid()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 1000
+          // O texto, o foto, o nota de voz: un mensaje sin ninguna de las
+          // tres cosas, no.
+          && (request.resource.data.text.size() > 0 || fotoDeChatOk() || audioDeChatOk())
+          && (!traeFoto() || fotoDeChatOk())
+          && (!traeVideo() || videoDeChatOk())
+          && (!traeAudio() || audioDeChatOk())
+          && request.resource.data.mode ==
+               get(/databases/$(db)/documents/chats/$(chatId)).data.get('mode', 'fijo')
+          && request.resource.data.keys().hasOnly([
+               'sender', 'text', 'createdAt', 'read', 'mode', 'fotoUrl', 'fotoPath',
+               'videoUrl', 'videoPath', 'videoDuracion',
+               'audioUrl', 'audioPath', 'audioMs',
+             ]);
+
+        // Sigue cerrado, y ahora además sostiene el "una vez es una vez": si el
+        // cliente pudiera escribir `abiertaAt` podría desmarcarlo y volver a
+        // abrir. Abrir es una callable que hace la comprobación y el borrado en
+        // una transacción.
+        allow update, delete: if false;
+      }
+    }
+
+    // El receptor lee y marca leídos los suyos; los crea la Function.
+    match /notifications/{id} {
+      allow read: if signedIn() && resource.data.toUser == uid();
+      allow update: if signedIn() && resource.data.toUser == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create, delete: if false;
+    }
+
+    // Historias destacadas AGRUPADAS (S·Highlights): un "destacado" con nombre
+    // y portada es sólo una lista de `fotoIds` que ya son historias con
+    // `destacada: true` (ver `fotos/{id}`) — agrupar es una capa encima del
+    // archivo de siempre, no un almacén de fotos aparte. Se lee con sesión
+    // porque, como las destacadas sueltas, se enseñan también en la ficha
+    // ajena (S30).
+    match /destacados/{id} {
+      // Mismo criterio que las fotos: un destacado es contenido, y lleva
+      // copiado si su autor es privado para no tener que ir a buscarlo.
+      allow get: if puedeVerApunte(resource.data);
+      allow list: if puedeListarApunte(resource.data);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && selloDeAutorCuadra()
+        // Sólo los campos de `crearDestacado` (app/lib/data/repo.dart): nada
+        // de campos inventados. Si allí se añade uno, hay que añadirlo aquí.
+        && request.resource.data.keys().hasOnly([
+             'userId', 'autorPrivado', 'autorMundo', 'abiertoMenores',
+             'nombre', 'fotoIds', 'portadaFotoId',
+             'portadaFotoUrl', 'portadaUrl', 'createdAt', 'archivada'])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 24
+        && request.resource.data.fotoIds is list;
+
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        && request.resource.data.userId == uid()
+        // `autorPrivado` no se toca desde un cliente: lo pone el `create` con
+        // el valor de verdad y lo reescribe el servidor cuando cambia el
+        // interruptor. Aquí `fotos` lo tiene resuelto con su `hasOnly`.
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['autorPrivado', 'autorMundo', 'abiertoMenores'])
+        && (!('nombre' in request.resource.data)
+            || (request.resource.data.nombre is string
+                && request.resource.data.nombre.size() > 0
+                && request.resource.data.nombre.size() <= 24))
+        && (!('fotoIds' in request.resource.data) || request.resource.data.fotoIds is list)
+        && (!('archivada' in request.resource.data) || request.resource.data.archivada is bool);
+
+      allow delete: if signedIn() && resource.data.userId == uid();
+    }
+
+    match /feedback/{id} {
+      allow create: if signedIn()
+        && request.resource.data.fromUser == uid()
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000;
+      allow read, update, delete: if false;
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.fromUser == uid()
+        && request.resource.data.targetUser != uid();
+      allow read, update, delete: if false;
+    }
+
+    // ── GRUPOS (S·Grupos) ──────────────────────────────────────────────
+    //
+    // Pegado tal cual de `firebase/grupos.rules.borrador`, que es a su vez la
+    // copia de `docs/grupos.md` §5.2 y lo que revisó seguridad. Si se cambia
+    // aquí, cambiar allí: son el mismo texto en dos sitios a propósito, para
+    // que la pantalla y las reglas se puedan escribir en paralelo sin que un
+    // agente tenga que esperar al otro.
+    // ── GRUPOS ──────────────────────────────────────────────────────────────
+    //
+    // La pertenencia NO es un array dentro del grupo: es un documento aparte con
+    // id determinista, y se comprueba con `exists`. Un array de uids es tan
+    // legible como el documento que lo lleva, y este documento acabará teniendo
+    // lectores que no son miembros. Además sale más barato: 1 acceso en vez de 1.
+    function esMiembro(g) {
+      return exists(/databases/$(db)/documents/miembrosGrupo/$(g + '_' + uid()));
+    }
+    // Mismo cuidado que `userData`, y por el mismo motivo: un `grupoId`
+    // inventado —o un grupo ya borrado con documentos sueltos detrás— hacía
+    // reventar la evaluación en vez de denegar limpiamente.
+    function grupoData(g) {
+      return get(/databases/$(db)/documents/grupos/$(g)) == null
+          ? {}
+          : get(/databases/$(db)/documents/grupos/$(g)).data;
+    }
+    // `.creador` se lee SIEMPRE con `.get(...)`: sobre el mapa vacío, el acceso
+    // directo volvería a reventar, que es justo lo que se está quitando.
+    function mandaEn(g) {
+      return uid() == grupoData(g).get('creador', '')
+          || uid() in grupoData(g).get('admins', []);
+    }
+
+    match /grupos/{g} {
+      // Sólo sus miembros. Quien tiene una invitación NO lee el grupo: la tarjeta
+      // de la invitación se pinta con las copias selladas dentro de la propia
+      // invitación (`nombre`, `mood`, `miembrosCount`), que es el mismo patrón que
+      // `autorPrivado` en las fotos y evita abrir este documento a nadie más.
+      allow get: if signedIn() && esMiembro(g);
+
+      // NUNCA se recorre. La calle (fase 3) listará `sesionesGrupo`, que sólo
+      // lleva copias inocuas y ni un uid.
+      allow list: if false;
+
+      // Lo crea y lo mantiene la invocable. Misma postura que `chats`.
+      allow create, delete: if false;
+
+      // El cliente sólo resetea su propio `unread`. `nombre`, `admins`, `creador`,
+      // `miembrosCount` y `dormido` quedan fuera a propósito: de ellos depende
+      // quién manda y quién entra, así que sólo los escribe el servidor.
+      allow update: if signedIn() && esMiembro(g)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unread']);
+
+      match /mensajes/{m} {
+        allow read: if signedIn() && esMiembro(g);
+
+        // ── RESPONDER ────────────────────────────────────────────────────
+        //
+        // Tres campos, y los tres van juntos o no va ninguno: `respondeA` (el
+        // id citado), `respondeTexto` (COPIA corta de lo que decía) y
+        // `respondeAutor` (COPIA del nombre).
+        //
+        // Se COPIAN en vez de resolverse leyendo el mensaje citado porque si
+        // no, la burbuja haría una lectura POR CITA para pintarse: un hilo con
+        // veinte respuestas serían veinte lecturas en cada repintado. Mismo
+        // patrón que `autorPrivado` en las fotos. El precio es que la cita no
+        // cambia si el original se borra, y eso aquí es lo correcto: una cita
+        // es lo que se dijo entonces.
+        //
+        // El tope de 120 NO es cosmético: sin él, `respondeTexto` es un segundo
+        // campo de texto libre de 1000 caracteres por mensaje, o sea una puerta
+        // para saltarse la moderación, que sólo mira `text`.
+        function respondeOk() {
+          return request.resource.data.respondeA is string
+              && request.resource.data.respondeA.size() > 0
+              && request.resource.data.respondeA.size() <= 64
+              && request.resource.data.respondeTexto is string
+              && request.resource.data.respondeTexto.size() <= 120
+              && request.resource.data.respondeAutor is string
+              && request.resource.data.respondeAutor.size() <= 60;
+        }
+        function traeRespuesta() {
+          return request.resource.data.keys()
+            .hasAny(['respondeA', 'respondeTexto', 'respondeAutor']);
+        }
+
+        allow create: if signedIn() && esMiembro(g)
+          && request.resource.data.sender == uid()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && (!traeRespuesta() || respondeOk())
+          // `hasOnly` cierra la puerta a colar `kind: 'system'`, que es lo que
+          // firma los avisos del hilo ("X ha sido expulsado por Y").
+          //
+          // ⚠️ `actor` NO ESTÁ EN LA LISTA, y es deliberado. El borrador lo
+          // incluía; se ha dejado fuera al aplicarlo porque abría dos agujeros
+          // a la vez (21-ago-2026, ver `docs/seguridad.md` §23):
+          //
+          //  · es el NOMBRE que se pinta en cada burbuja, y lo sella el
+          //    servidor SÓLO si el cliente no lo trae (`onMensajeGrupoCreado`:
+          //    `if (autor && !m.actor)`). Dejar escribirlo es dejar FIRMAR UN
+          //    MENSAJE CON EL NOMBRE DE OTRO;
+          //  · y es texto libre sin tope, o sea la misma puerta a la
+          //    moderación que `respondeTexto` cierra tres líneas más arriba.
+          //
+          // El cliente no lo manda nunca (`grupos_repo.dart` escribe `sender`,
+          // `text` y `createdAt` y nada más), así que quitarlo no rompe nada:
+          // el servidor lo escribe después con credenciales de admin, que no
+          // pasan por aquí.
+          && request.resource.data.keys().hasOnly([
+               'sender', 'text', 'createdAt',
+               'respondeA', 'respondeTexto', 'respondeAutor',
+             ]);
+
+        // ── BORRAR EL TUYO ───────────────────────────────────────────────
+        //
+        // `resource.data.sender` — lo que está ESCRITO EN EL DOCUMENTO— y no
+        // nada que mande el cliente: si se mirara lo que manda, cualquiera
+        // borraría el mensaje de otro diciendo que es suyo.
+        //
+        // Dos consecuencias QUERIDAS:
+        //  · los avisos del sistema no se pueden borrar: los firma
+        //    `sender: 'system'`, que no es el uid de nadie, así que la
+        //    condición no se cumple nunca para ellos — y por eso el rastro de
+        //    una expulsión no se puede tapar;
+        //  · ni los administradores borran mensajes ajenos. En un grupo
+        //    permanente, un admin que puede borrar lo que dijo otro es un admin
+        //    que puede reescribir lo que pasó. Echar deja rastro; borrar sería
+        //    lo contrario.
+        //
+        // `update` se queda CERRADO: editar un mensaje ya publicado se salta la
+        // moderación (el filtro corre al crear) y deja la cita de quien te
+        // respondió apuntando a algo que ya no dijiste.
+        allow delete: if signedIn() && resource.data.sender == uid();
+        allow update: if false;
+      }
+    }
+
+    // ── LA PERTENENCIA. Aquí está el candado de «no te meten» ───────────────
+    match /miembrosGrupo/{id} {
+      allow create: if signedIn()
+        && id == request.resource.data.grupoId + '_' + uid()
+        && request.resource.data.uid == uid()        // ← nadie fabrica la de otro
+        && request.resource.data.joinedAt == request.time
+        // Hay que tener una invitación PENDIENTE. Rechazarla cierra la puerta:
+        // el documento se queda en 'rechazada' y esta condición ya no se cumple.
+        // El `exists` va DELANTE del `get` a propósito: sin invitación, `get()`
+        // devuelve null y la regla reventaba en vez de denegar. Aquí el
+        // resultado era el mismo (no entras), pero el error tapa la causa y el
+        // día que este orden cambie deja de ser inofensivo.
+        && exists(/databases/$(db)/documents/invitacionesGrupo/$(id))
+        && get(/databases/$(db)/documents/invitacionesGrupo/$(id)).data.estado == 'pendiente'
+        && !exists(/databases/$(db)/documents/vetadosGrupo/$(id))
+        // Y el grupo tiene que existir: no se entra en un grupo que no está, y
+        // sin esto `grupoData(...)` sobre un id inventado reventaba la
+        // evaluación. Con el mapa vacío, `.get('creador', uid())` cae en uno
+        // mismo, y `notBlocked(yo)` es cierto: por eso hace falta el `exists`.
+        && exists(/databases/$(db)/documents/grupos/$(request.resource.data.grupoId))
+        && notBlocked(grupoData(request.resource.data.grupoId).get('creador', uid()))
+        // LOS DOS MUNDOS: el grupo es del mundo de quien lo creó (`mundo`, lo
+        // sella `crearGrupo`) y sólo entra gente de ese mundo. Un grupo sin el
+        // sello (anterior al relleno) no admite a nadie más: falla cerrado.
+        && miMundo() != null
+        && grupoData(request.resource.data.grupoId).get('mundo', null) == miMundo();
+
+      // «¿En qué grupos estoy?» — una igualdad sobre `uid`, CERO `get`, sin tope.
+      allow read: if signedIn() && resource.data.uid == uid();
+
+      allow update: if false;
+
+      // Salir (tú, siempre) o expulsar (creador y administradores).
+      // Al creador no lo expulsa nadie: `mandaEn` lo autoriza, y esta condición lo
+      // desautoriza para ese caso concreto. Y un admin no toca a otro admin.
+      allow delete: if signedIn()
+        && (uid() == resource.data.uid
+            || (mandaEn(resource.data.grupoId)
+                && resource.data.uid != grupoData(resource.data.grupoId).get('creador', '')
+                && (uid() == grupoData(resource.data.grupoId).get('creador', '')
+                    || !(resource.data.uid in grupoData(resource.data.grupoId).get('admins', [])))));
+    }
+
+    // ── LA INVITACIÓN ───────────────────────────────────────────────────────
+    match /invitacionesGrupo/{id} {
+      // La escribe la invocable `invitarAGrupo`: tiene que sellar las copias
+      // (nombre, mood, miembrosCount) y comprobar el bloqueo, el veto y el tope.
+      allow create: if false;
+      allow read: if signedIn()
+        && (resource.data.para == uid() || resource.data.de == uid());
+      // RECHAZAR, y sólo eso, y sólo quien la recibe. No se borra: quedarse en
+      // 'rechazada' es lo que impide que te reinviten cuarenta veces (§3.3).
+      allow update: if signedIn() && resource.data.para == uid()
+        && resource.data.estado == 'pendiente'
+        && request.resource.data.estado == 'rechazada'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']);
+      // La consume el servidor al aceptarse; quien invitó puede retirarla.
+      allow delete: if signedIn() && resource.data.de == uid()
+        && resource.data.estado == 'pendiente';
+    }
+
+    // ── EL VETO ─────────────────────────────────────────────────────────────
+    match /vetadosGrupo/{id} {
+      // Lo pone `expulsarDeGrupo` y lo levanta el creador, las dos por invocable:
+      // hay que borrar la pertenencia y dejar el aviso en el hilo en la misma
+      // transacción, y eso no lo puede hacer el cliente.
+      allow read: if signedIn() && resource.data.uid == uid();
+      allow write: if false;
+    }
+
+  }
+}

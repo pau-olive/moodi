@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="moodi">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>moodi</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* El emulador de Auth inyecta este aviso fijo abajo y tapa la barra de
+       pestañas: lo movemos arriba y lo hacemos discreto (sigue visible). */
+    .firebase-emulator-warning {
+      top: 0 !important; bottom: auto !important;
+      font-size: 10px !important; padding: 2px 6px !important;
+      border: 0 !important; opacity: .75; pointer-events: none;
+    }
+
+    /* ── Y en el enlace de presentación, fuera del todo ──────────────────
+       `?entra=demo` es el enlace que se le pasa a alguien para que vea la
+       app (ver `_entrarComoDemoSiLoPideLaUrl` en `lib/main.dart`). Delante
+       de un cliente, una franja roja en inglés diciendo «Running in emulator
+       mode. Do not use with production credentials» no avisa de nada: sólo
+       dice que lo que está mirando no es el producto.
+
+       Se quita SÓLO ahí. Quien entre por la URL de siempre —o sea, quien
+       desarrolla y quien hace QA, que es a quien va dirigido el aviso— lo
+       sigue viendo. */
+    .firebase-emulator-warning { display: none !important; }
+  </style>
+  <script>
+    // El aviso no desaparece: se muda a la consola, que es donde lo mira quien
+    // va a meter una contraseña de verdad en una app de pruebas. En pantalla no
+    // avisaba a nadie: al cliente que se está creando una cuenta sólo le decía,
+    // en inglés y en rojo, que lo que tiene delante no es el producto.
+    console.warn(
+      'moodi: esta app habla con el EMULADOR de Firebase. No metas aquí ' +
+      'ninguna contraseña que uses de verdad.');
+  </script>
+</head>
+<body>
+  <!-- Limpiaparabrisas.
+       Las versiones viejas de moodi registraban el service worker de Flutter,
+       que cachea la app entera. Quien entró una vez se quedaba con aquella
+       versión para siempre: el servidor sirve lo nuevo y el navegador enseña lo
+       viejo, y desde fuera parece que no hemos tocado nada. Ya se compila sin
+       service worker, pero eso no desregistra el que la gente tenga puesto: hay
+       que echarlo desde aquí. Una sola recarga, con centinela para no entrar en
+       bucle. -->
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.getRegistrations().then(async function (regs) {
+        if (!regs.length) return;
+        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        if (window.caches) {
+          var claves = await caches.keys();
+          await Promise.all(claves.map(function (k) { return caches.delete(k); }));
+        }
+        if (!sessionStorage.getItem('moodi_cache_limpia')) {
+          sessionStorage.setItem('moodi_cache_limpia', '1');
+          location.reload();
+        }
+      }).catch(function () {});
+    })();
+  </script>
+  <!-- MediaPipe Face Landmarker: detección de cara para los filtros de
+       realidad aumentada de S70 en web (ML Kit no tiene soporte web). Ver
+       mediapipe_bridge.js y core/filtros_web.dart. -->
+  <script type="module" src="mediapipe_bridge.js"></script>
+  <!-- EL DPR REDONDEADO (25-ago-2026).
+       El rectangulo del color del papel que sale en el mapa al ampliar solo lo
+       ve el dueno, y su maquina tiene UNA cosa que ninguna otra: un
+       `devicePixelRatio` de 1.7999999523162842 — fraccionario y con error de
+       coma flotante—. Nueve causas descartadas con medida (teselas en disco,
+       huecos servidos, errores de red, reconstruir el mapa, repintar la escena
+       entera, lienzos apilados, `TileLayer.reset`, el rango de teselas que se
+       pinta, bloques de huecos en la rejilla completa) y ninguna era.
+       Con un dpr asi, cada conversion entre pixeles logicos y fisicos arrastra
+       un resto, y el mapa es lo que mas conversiones encadena. Aqui no se busca
+       DONDE muerde: se le quita el filo redondeando al entero mas cercano antes
+       de que Flutter lo lea. Cuesta rasterizar a 2x en vez de a 1,8x, que en una
+       GPU de verdad no se nota, y el tamano en pantalla no cambia: el dpr solo
+       escala el bufer, no la maqueta.
+       Se apaga con `?dpr=0` para poder comparar sin recompilar. Si algun dia se
+       encuentra la causa de verdad, esto sobra. -->
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('dpr') === '0') return;
+      var d = window.devicePixelRatio;
+      if (!d || Math.abs(d - Math.round(d)) < 0.001) return;  // ya es entero
+      var r = Math.round(d) || 1;
+      try {
+        Object.defineProperty(window, 'devicePixelRatio', {
+          configurable: true,
+          get: function () { return r; },
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+  <!-- EL CHIVATO (`?diag=1`), 25-ago-2026.
+       Para el rectangulo en blanco del mapa. Descartado ya, con medida: no
+       faltan teselas en disco, el servidor no sirve huecos de mas, no hay
+       errores de red, y ni reconstruir el mapa ni repintar la escena lo curan.
+       Lo que queda solo se ve desde dentro del navegador del dueno.
+       Ensena dos cosas: el lienzo (si su bufer no cuadra con su caja, Chrome
+       esta estirando un fotograma de otro tamano) y, sobre todo, LAS TESELAS
+       que se piden — a que nivel de zoom y con que tamano vuelven. 67 bytes es
+       el hueco transparente; 0 transferidos es que venia de la cache. Con eso,
+       una sola captura dice si el rectangulo es un hueco servido o un hueco
+       pintado. -->
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('diag') !== '1') return;
+      var caja = document.createElement('div');
+      caja.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483647;' +
+        'background:#000;color:#0f0;font:11px/1.35 monospace;padding:6px 8px;' +
+        'white-space:pre;pointer-events:none;max-width:100vw';
+      document.body.appendChild(caja);
+
+      var fotogramas = 0;
+      requestAnimationFrame(function f() { fotogramas++; requestAnimationFrame(f); });
+
+      // Por nivel de zoom: cuantas teselas se han pedido, cuantas volvieron
+      // vacias y cuantas de la cache. Se reinicia cada 5 s para que lo que se
+      // lea sea lo que esta pasando AHORA y no el historial de la sesion.
+      var porZ = {}, huecas = [];
+      new PerformanceObserver(function (lista) {
+        lista.getEntries().forEach(function (e) {
+          var m = /\/teselas\/(\d+)\/(\d+)\/(\d+)\.png/.exec(e.name);
+          if (!m) return;
+          var z = m[1];
+          var r = porZ[z] || (porZ[z] = { n: 0, vacias: 0, cache: 0 });
+          r.n++;
+          if (e.encodedBodySize > 0 && e.encodedBodySize <= 200) {
+            r.vacias++;
+            if (huecas.length < 3) huecas.push(m[1] + '/' + m[2] + '/' + m[3]);
+          }
+          if (e.transferSize === 0 && e.decodedBodySize > 0) r.cache++;
+        });
+      }).observe({ type: 'resource', buffered: true });
+
+      // Los lienzos de Flutter viven dentro de un shadow DOM: sin bajar por cada
+      // `shadowRoot` se cuentan CERO y parece que la app no pinta en ninguno.
+      function lienzos() {
+        var out = [];
+        (function baja(raiz) {
+          raiz.querySelectorAll('*').forEach(function (el) {
+            if (el.tagName === 'CANVAS') out.push(el);
+            if (el.shadowRoot) baja(el.shadowRoot);
+          });
+        })(document);
+        return out;
+      }
+
+      var vueltas = 0;
+      setInterval(function () {
+        // **Que build se esta ejecutando.** Cinco publicaciones seguidas con
+        // «sigue exactamente igual» y ni una forma de saber si el navegador
+        // tenia el codigo nuevo o arrastraba el viejo. El peso de
+        // `main.dart.js` distingue un build de otro sin tener que inyectar
+        // nada al compilar.
+        var mj = performance.getEntriesByType('resource').filter(function (e) {
+          return /main\.dart\.js/.test(e.name);
+        })[0];
+        var t = ['build ' + (mj ? (mj.decodedBodySize || mj.transferSize) : '?') +
+                 '   ventana ' + innerWidth + 'x' + innerHeight +
+                 '  dpr ' + (Math.round(devicePixelRatio * 1000) / 1000) +
+                 '  fps~' + fotogramas];
+        fotogramas = 0;
+        lienzos().forEach(function (c, i) {
+          var r = c.getBoundingClientRect();
+          var estira = (c.width !== Math.round(r.width * devicePixelRatio) ||
+                        c.height !== Math.round(r.height * devicePixelRatio));
+          t.push('lienzo' + i + ' buf ' + c.width + 'x' + c.height +
+                 '  caja ' + Math.round(r.width) + 'x' + Math.round(r.height) +
+                 (estira ? '   <<< ESTIRADO' : ''));
+        });
+        var zs = Object.keys(porZ).sort(function (a, b) { return a - b; });
+        t.push(zs.length ? 'teselas (z: pedidas/vacias/cache)' : 'teselas: ninguna');
+        zs.forEach(function (z) {
+          var r = porZ[z];
+          t.push('  z' + z + ': ' + r.n + '/' + r.vacias + '/' + r.cache +
+                 (r.vacias ? '   <<< HUECOS SERVIDOS' : ''));
+        });
+        if (huecas.length) t.push('  huecas: ' + huecas.join(' '));
+        caja.textContent = t.join('\n');
+        if (++vueltas % 10 === 0) { porZ = {}; huecas = []; }
+      }, 500);
+    })();
+  </script>
+</body>
+</html>
